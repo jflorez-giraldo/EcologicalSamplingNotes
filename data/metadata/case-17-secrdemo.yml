@@ -1,0 +1,24 @@
+dataset:
+  title: "SECR Models Fitted to Demonstration Data"
+  version: "secr 5.6.1"
+  source_url: "https://cran.r-project.org/package=secr"
+  accessed: "2026-12-12"
+  license: "GPL (>= 2), package secr"
+  citation: "secr::secrdemo"
+  raw_files: ["package:secr/secrdemo"]
+study:
+  purpose: "Distinguir abundancia cerrada y densidad espacial."
+  target_population: "Población ficticia del ejemplo Density."
+  sampling_frame: "Red de detectores simulada."
+  sampling_unit: "Detector y ocasión."
+  observation_unit: "Captura individual con detector conocido."
+  selection_mechanism: "Detección espacial simulada."
+  observation_process: "Historias espaciales de captura de 76 individuos."
+  geographic_scope: "Escenario ficticio."
+  temporal_scope: "Cinco ocasiones."
+processing:
+  script: "scripts/puente/analisis.R"
+  output_files: []
+  exclusions: []
+  transformations: ["Predicción con el modelo preajustado secrdemo.0"]
+  missing_data: "No se imputan coordenadas ni se combinan casos."

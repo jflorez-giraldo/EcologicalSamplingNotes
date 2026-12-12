@@ -1,4 +1,10 @@
 ---
+references:
+  - {"author":[{"family":"Krebs","given":"Charles J."}],"edition":"2","id":"krebs1999ecological","issued":{"date-parts":[[1999]]},"publisher":"Benjamin/Cummings","publisher-place":"Menlo Park, CA","title":"Ecological methodology","type":"book"}
+  - {"author":[{"family":"Begon","given":"Michael"},{"family":"Townsend","given":"Colin R."},{"family":"Harper","given":"John L."}],"edition":"4","id":"begon2006ecology","issued":{"date-parts":[[2006]]},"publisher":"Blackwell Publishing","publisher-place":"Malden, MA","title":"Ecology: From individuals to ecosystems","title-short":"Ecology","type":"book"}
+  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"McDonald","given":"Lyman L."},{"family":"Thomas","given":"Dana L."},{"family":"McDonald","given":"Trent L."},{"family":"Erickson","given":"Wallace P."}],"edition":"2","id":"manly2002resource","issued":{"date-parts":[[2002]]},"publisher":"Kluwer Academic Publishers","publisher-place":"Dordrecht","title":"Resource selection by animals: Statistical design and analysis for field studies","title-short":"Resource selection by animals","type":"book"}
+  - {"author":[{"family":"Dormann","given":"Carsten F."},{"family":"Gruber","given":"Bernd"},{"family":"Fründ","given":"Jochen"}],"container-title":"R News","id":"dormann2008bipartite","issue":"2","issued":{"date-parts":[[2008]]},"page":"8-11","title":"Introducing the bipartite package: Analysing ecological networks","title-short":"Introducing the bipartite package","type":"article-journal","volume":"8"}
+lang: es
 title: "Uso de recursos e interacciones ecológicas"
 subtitle: "Selección, competencia, depredación y redes tróficas"
 execute:
@@ -9,7 +15,22 @@ execute:
   error: false
 ---
 
-{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesiones 7 y 8 · ¿Del uso compartido se deduce competencia?
+
+**Laboratorio Python y R con rpy2.** Primero compare las razones de selección del bosque con la disponibilidad y mida el solapamiento de Pianka. Después confronte las simulaciones de competencia y depredación con la conectancia de la red. Proponga una observación que permita distinguir mecanismos.
+:::
+
+El capítulo anterior describió comunidades como patrones de composición. Este
+capítulo pregunta por los procesos que podrían generar esos patrones. La
+diferencia es crucial: un índice de solapamiento, una asociación espacial o una
+matriz de vínculos no prueban por sí solos competencia, depredación ni selección.
+La secuencia avanza en cuatro frentes —uso de recursos, competencia, depredación y
+redes tróficas— y en cada uno separa el estimando, el supuesto y el mecanismo. Las
+simulaciones se presentan como escenarios explícitos, no como evidencia de campo.
+El lector debe terminar con un criterio para decidir qué observación adicional
+distinguiría una hipótesis de otra.
 
 Las interacciones no se observan todas de la misma manera. Una localización de un
 animal informa uso; un ensayo de alimentación informa consumo bajo condiciones
@@ -445,6 +466,8 @@ stopifnot(audit_web[c("missing", "nonbinary", "self_links")] == 0)
 web
 ```
 
+Para dibujar el flujo de energía orientamos las flechas desde el recurso hacia el consumidor. Por tanto, `web["rana", "insecto"] = 1` se dibuja como insecto $\rightarrow$ rana. Si un programa interpreta las filas como origen de las flechas, entréguele `t(web)`. Verifique la orientación siguiendo la energía desde el pasto.
+
 El grado de entrada aquí es el número de recursos de un consumidor (generalidad),
 y el grado de salida es el número de consumidores de un recurso (vulnerabilidad).
 Con $S$ taxones, sin autoconsumo posible, $C=L/[S(S-1)]$. Otra convención usa
@@ -524,15 +547,24 @@ periodo, o modelar explícitamente detección.
   matriz, la resolución taxonómica y los vínculos detectados.
 - Simulación, estimación y observación deben rotularse por separado.
 
+**Hacia el siguiente paso.** A lo largo del libro, cada capítulo aisló un tipo de
+decisión: definir población y estimando, elegir un diseño, controlar detección,
+modelar dependencia, comparar comunidades o proponer mecanismos. El capítulo final
+ya no introduce un método nuevo. Pide integrar esas decisiones en un solo proyecto
+con datos reales, desde la pregunta hasta una conclusión defendible. Allí se verá
+si el hilo narrativo del curso se convirtió en una práctica de investigación.
+
 ## Actividad propuesta
 
 1. Cambie la disponibilidad del bosque entre 0.30 y 0.50, redistribuyendo la
    diferencia entre matorral y pastizal. Grafique cómo cambia $w_{bosque}$.
-2. Simule competencia con $\alpha_{12}=1.4$ y $\alpha_{21}=0.5$ desde tres
-   condiciones iniciales. Distinga exclusión estable de dependencia inicial.
+2. Con `competition_sensitivity`, separe el cambio debido al paso de integración
+   del cambio debido a los coeficientes de competencia. Contraste el resultado
+   final con el equilibrio analítico. ¿Cuál discrepancia tiene lectura biológica?
+
 3. Compare residuos de respuestas funcionales tipo I y II para `feeding`; evite
    decidir solo con $R^2$ y discuta saturación y límites biológicos.
-4. Añada el vínculo `halcon -> insecto`, recalcule niveles y omnivoría y explique
+4. Examine el vínculo hipotético insecto → halcón (fila `halcon`, columna `insecto`), recalcule niveles y omnivoría y explique
    por qué una sola interacción altera más que el número de vínculos.
 5. Diseñe un estudio capaz de separar competencia de respuestas compartidas al
    ambiente. Defina unidad, réplica, manipulación o serie, observación e

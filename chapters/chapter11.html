@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Fundamentos estadísticos, métodos de campo y proyectos reproducibles para el estudio de poblaciones, comunidades e interacciones biológicas.">
 
-<title>13&nbsp; Riqueza, diversidad y composición de comunidades – Muestreo ecológico</title>
+<title>14&nbsp; Riqueza, diversidad y composición de comunidades – Muestreo en poblaciones biológicas</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -92,17 +92,18 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/chapter11-interacciones.html" rel="next">
-<link href="../chapters/chapter10.html" rel="prev">
+<link href="../chapters/chapter07.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3fee61de2b36a07911a09d94e160f21d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d3b3b8266ffb05029a0c57108f7d0529.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f95d08478d6d2965eb675d4638296471.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c0aea8dca4d041ed563638369f28b19a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -163,17 +164,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter10.html">Parte V — Poblaciones y comunidades</a></li><li class="breadcrumb-item"><a href="../chapters/chapter11.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter11.html">Unidad 7 — Comunidades y utilización de recursos</a></li><li class="breadcrumb-item"><a href="../chapters/chapter11.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,10 +185,10 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Muestreo ecológico</a> 
+      <a href="../">Muestreo en poblaciones biológicas</a> 
         <div class="sidebar-tools-main">
     <a href="../ecological-sampling.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
@@ -227,18 +228,15 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Catálogo de datos reales</span></a>
+ <span class="menu-text">Catálogo de datos</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte I — Fundamentos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1 — Del marco al estimador</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter01.html" class="sidebar-item-text sidebar-link">
@@ -261,13 +259,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte II — Métodos de campo</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unidad 2 — Parcelas y métodos de campo</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter03.html" class="sidebar-item-text sidebar-link">
@@ -290,46 +285,56 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte III — Estimación de poblaciones</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3 — Experimentos e intervenciones</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Remoción, captura-recaptura e índices de abundancia</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span></a>
+  <a href="../chapters/chapter08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estudios comparativos, intervenciones y sesgos</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte IV — Comparación y seguimiento</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4 — Selección y estudios transversales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estudios comparativos, intervenciones y sesgos</span></span></a>
+  <a href="../chapters/chapter08-transversal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Laboratorio transversal. Selección y prevalencia en NHANES</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5 — Cohortes, casos y controles y supervivencia</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter08-epidemiologia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Diseños epidemiológicos y tiempo hasta evento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseños epidemiológicos y tiempo hasta evento</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6 — Poblaciones, detección y dinámica</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -338,104 +343,98 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monitoreo ecológico y análisis de tendencias</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Remoción, captura-recaptura e índices de abundancia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Parte V — Poblaciones y comunidades</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7 — Comunidades y utilización de recursos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter11.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8 — Interacciones y proyecto integrador</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter11-interacciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte VI — Síntesis</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Proyecto completo de muestreo ecológico</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Proyecto completo de muestreo ecológico</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Prácticas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Prácticas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Práctica 1: Planificación, calibración y multiplicidad</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 1: Planificación, calibración y multiplicidad</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
- <span class="menu-text">Material complementario</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Material complementario</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix.html" class="sidebar-item-text sidebar-link">
@@ -456,36 +455,37 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#de-la-pregunta-a-la-matriz-comunitaria" id="toc-de-la-pregunta-a-la-matriz-comunitaria" class="nav-link active" data-scroll-target="#de-la-pregunta-a-la-matriz-comunitaria"><span class="header-section-number">13.1</span> De la pregunta a la matriz comunitaria</a></li>
-  <li><a href="#riqueza-y-diversidad-clásica" id="toc-riqueza-y-diversidad-clásica" class="nav-link" data-scroll-target="#riqueza-y-diversidad-clásica"><span class="header-section-number">13.2</span> Riqueza y diversidad clásica</a></li>
-  <li><a href="#semejanza-y-disimilitud" id="toc-semejanza-y-disimilitud" class="nav-link" data-scroll-target="#semejanza-y-disimilitud"><span class="header-section-number">13.3</span> Semejanza y disimilitud</a></li>
-  <li><a href="#clasificación-y-ordenación" id="toc-clasificación-y-ordenación" class="nav-link" data-scroll-target="#clasificación-y-ordenación"><span class="header-section-number">13.4</span> Clasificación y ordenación</a></li>
-  <li><a href="#aplicación-con-vegandune" id="toc-aplicación-con-vegandune" class="nav-link" data-scroll-target="#aplicación-con-vegandune"><span class="header-section-number">13.5</span> Aplicación con <code>vegan::dune</code></a>
+  <li><a href="#de-la-pregunta-a-la-matriz-comunitaria" id="toc-de-la-pregunta-a-la-matriz-comunitaria" class="nav-link active" data-scroll-target="#de-la-pregunta-a-la-matriz-comunitaria"><span class="header-section-number">14.1</span> De la pregunta a la matriz comunitaria</a></li>
+  <li><a href="#riqueza-y-diversidad-clásica" id="toc-riqueza-y-diversidad-clásica" class="nav-link" data-scroll-target="#riqueza-y-diversidad-clásica"><span class="header-section-number">14.2</span> Riqueza y diversidad clásica</a></li>
+  <li><a href="#semejanza-y-disimilitud" id="toc-semejanza-y-disimilitud" class="nav-link" data-scroll-target="#semejanza-y-disimilitud"><span class="header-section-number">14.3</span> Semejanza y disimilitud</a></li>
+  <li><a href="#clasificación-y-ordenación" id="toc-clasificación-y-ordenación" class="nav-link" data-scroll-target="#clasificación-y-ordenación"><span class="header-section-number">14.4</span> Clasificación y ordenación</a></li>
+  <li><a href="#aplicación-con-vegandune" id="toc-aplicación-con-vegandune" class="nav-link" data-scroll-target="#aplicación-con-vegandune"><span class="header-section-number">14.5</span> Aplicación con <code>vegan::dune</code></a>
   <ul class="collapse">
-  <li><a href="#procedencia-pregunta-y-auditoría" id="toc-procedencia-pregunta-y-auditoría" class="nav-link" data-scroll-target="#procedencia-pregunta-y-auditoría"><span class="header-section-number">13.5.1</span> Procedencia, pregunta y auditoría</a></li>
-  <li><a href="#riqueza-shannon-simpson-y-equidad" id="toc-riqueza-shannon-simpson-y-equidad" class="nav-link" data-scroll-target="#riqueza-shannon-simpson-y-equidad"><span class="header-section-number">13.5.2</span> Riqueza, Shannon, Simpson y equidad</a></li>
-  <li><a href="#jaccard-y-bray-curtis" id="toc-jaccard-y-bray-curtis" class="nav-link" data-scroll-target="#jaccard-y-bray-curtis"><span class="header-section-number">13.5.3</span> Jaccard y Bray-Curtis</a></li>
-  <li><a href="#clasificación-jerárquica" id="toc-clasificación-jerárquica" class="nav-link" data-scroll-target="#clasificación-jerárquica"><span class="header-section-number">13.5.4</span> Clasificación jerárquica</a></li>
-  <li><a href="#ordenación-por-coordenadas-principales" id="toc-ordenación-por-coordenadas-principales" class="nav-link" data-scroll-target="#ordenación-por-coordenadas-principales"><span class="header-section-number">13.5.5</span> Ordenación por coordenadas principales</a></li>
-  <li><a href="#sensibilidad-a-abundancia-y-presencia" id="toc-sensibilidad-a-abundancia-y-presencia" class="nav-link" data-scroll-target="#sensibilidad-a-abundancia-y-presencia"><span class="header-section-number">13.5.6</span> Sensibilidad a abundancia y presencia</a></li>
+  <li><a href="#procedencia-pregunta-y-auditoría" id="toc-procedencia-pregunta-y-auditoría" class="nav-link" data-scroll-target="#procedencia-pregunta-y-auditoría"><span class="header-section-number">14.5.1</span> Procedencia, pregunta y auditoría</a></li>
+  <li><a href="#qué-significa-la-escala-de-dune" id="toc-qué-significa-la-escala-de-dune" class="nav-link" data-scroll-target="#qué-significa-la-escala-de-dune"><span class="header-section-number">14.5.2</span> Qué significa la escala de <code>dune</code></a></li>
+  <li><a href="#riqueza-shannon-simpson-y-equidad" id="toc-riqueza-shannon-simpson-y-equidad" class="nav-link" data-scroll-target="#riqueza-shannon-simpson-y-equidad"><span class="header-section-number">14.5.3</span> Riqueza, Shannon, Simpson y equidad</a></li>
+  <li><a href="#jaccard-y-bray-curtis" id="toc-jaccard-y-bray-curtis" class="nav-link" data-scroll-target="#jaccard-y-bray-curtis"><span class="header-section-number">14.5.4</span> Jaccard y Bray-Curtis</a></li>
+  <li><a href="#clasificación-jerárquica" id="toc-clasificación-jerárquica" class="nav-link" data-scroll-target="#clasificación-jerárquica"><span class="header-section-number">14.5.5</span> Clasificación jerárquica</a></li>
+  <li><a href="#ordenación-por-coordenadas-principales" id="toc-ordenación-por-coordenadas-principales" class="nav-link" data-scroll-target="#ordenación-por-coordenadas-principales"><span class="header-section-number">14.5.6</span> Ordenación por coordenadas principales</a></li>
+  <li><a href="#sensibilidad-a-la-escala-y-a-la-presencia" id="toc-sensibilidad-a-la-escala-y-a-la-presencia" class="nav-link" data-scroll-target="#sensibilidad-a-la-escala-y-a-la-presencia"><span class="header-section-number">14.5.7</span> Sensibilidad a la escala y a la presencia</a></li>
   </ul></li>
-  <li><a href="#supuestos-y-alcance" id="toc-supuestos-y-alcance" class="nav-link" data-scroll-target="#supuestos-y-alcance"><span class="header-section-number">13.6</span> Supuestos y alcance</a></li>
-  <li><a href="#errores-comunes" id="toc-errores-comunes" class="nav-link" data-scroll-target="#errores-comunes"><span class="header-section-number">13.7</span> Errores comunes</a></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">13.8</span> Síntesis</a></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">13.9</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#supuestos-y-alcance" id="toc-supuestos-y-alcance" class="nav-link" data-scroll-target="#supuestos-y-alcance"><span class="header-section-number">14.6</span> Supuestos y alcance</a></li>
+  <li><a href="#errores-comunes" id="toc-errores-comunes" class="nav-link" data-scroll-target="#errores-comunes"><span class="header-section-number">14.7</span> Errores comunes</a></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">14.8</span> Síntesis</a></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">14.9</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter10.html">Parte V — Poblaciones y comunidades</a></li><li class="breadcrumb-item"><a href="../chapters/chapter11.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter11.html">Unidad 7 — Comunidades y utilización de recursos</a></li><li class="breadcrumb-item"><a href="../chapters/chapter11.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></h1>
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></h1>
 <p class="subtitle lead">Índices clásicos, semejanza, clasificación y ordenación</p>
 </div>
 
@@ -510,7 +510,11 @@ window.Quarto = {
   </a>
   <a class="chapter-action" href="../notebooks/ipynb/chapter11.ipynb" download="">
     <i class="bi bi-journal-code" aria-hidden="true"></i>
-    <span>Descargar IPYNB</span>
+    <span>IPYNB · R</span>
+  </a>
+  <a class="chapter-action" href="../notebooks/python/chapter11.ipynb" download="">
+    <i class="bi bi-journal-code" aria-hidden="true"></i>
+    <span>IPYNB · Python + rpy2</span>
   </a>
   <a class="chapter-action chapter-action-pdf" href="../ecological-sampling.pdf" download="">
     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
@@ -518,9 +522,26 @@ window.Quarto = {
   </a>
 </div>
 
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Sesión 7 · ¿Qué comunidades pesan más en la comparación?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Laboratorio Python y R con rpy2.</strong> Aplique <code>WeightedCluster</code> a distancias de Bray–Curtis de <code>vegan</code>. Compare pesos iguales por sitio con pesos que equilibran manejos. Cuantifique los pares de sitios que cambian de agrupación. Estos pesos definen dos resúmenes descriptivos y carecen de interpretación como probabilidades de inclusión.</p>
+</div>
+</div>
+</div>
+<p>Los capítulos anteriores estimaron una especie o un sitio. Una comunidad obliga a cambiar de objeto: ahora la unidad de análisis contiene muchas especies y la pregunta se refiere a su conjunto. Esa escala trae decisiones nuevas. ¿Qué cuenta como especie observada? ¿Cómo se comparan sitios con distinto esfuerzo? ¿Qué significa un cero? ¿La distancia entre comunidades debe basarse en presencia o en abundancia? El capítulo avanza de la matriz comunitaria a los índices clásicos, de allí a las distancias y finalmente a la clasificación y ordenación. La aplicación con <code>dune</code> muestra que los índices son resúmenes dependientes de la escala y del diseño, no propiedades absolutas de la comunidad.</p>
 <p>Una muestra comunitaria no es una lista completa de especies. Es el resultado de una unidad espacial, un periodo, un método, un esfuerzo y una capacidad de detección. Por eso, riqueza, diversidad y composición solo son comparables cuando esas condiciones tienen significado semejante. El tratamiento metodológico de este capítulo sigue los índices y métodos multivariados clásicos presentados por <span class="citation" data-cites="henderson2016ecological">Henderson y Southwood (<a href="../references.html#ref-henderson2016ecological" role="doc-biblioref">2016</a>)</span>.</p>
-<section id="de-la-pregunta-a-la-matriz-comunitaria" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="de-la-pregunta-a-la-matriz-comunitaria"><span class="header-section-number">13.1</span> De la pregunta a la matriz comunitaria</h2>
+<section id="de-la-pregunta-a-la-matriz-comunitaria" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="de-la-pregunta-a-la-matriz-comunitaria"><span class="header-section-number">14.1</span> De la pregunta a la matriz comunitaria</h2>
 <p>Una pregunta comunitaria debe precisar población, unidad, periodo y atributo. Por ejemplo: <strong>¿cómo varían la riqueza, la diversidad y la composición vegetal entre los 20 sitios de pastizal observados bajo distintas formas de manejo?</strong> La matriz analítica es</p>
 <p><span class="math display">\[
 \mathbf{Y}=[y_{ij}],
@@ -541,8 +562,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="riqueza-y-diversidad-clásica" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="riqueza-y-diversidad-clásica"><span class="header-section-number">13.2</span> Riqueza y diversidad clásica</h2>
+<section id="riqueza-y-diversidad-clásica" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="riqueza-y-diversidad-clásica"><span class="header-section-number">14.2</span> Riqueza y diversidad clásica</h2>
 <p>Para una unidad con abundancias <span class="math inline">\(n_j\)</span>, total <span class="math inline">\(N=\sum_j n_j\)</span> y proporciones <span class="math inline">\(p_j=n_j/N\)</span>, la <strong>riqueza observada</strong> es</p>
 <p><span class="math display">\[
 S_{obs}=\sum_j I(n_j&gt;0).
@@ -563,8 +584,8 @@ J'=\frac{H'}{\log(S_{obs})}.
 \]</span></p>
 <p>Está definida para <span class="math inline">\(S_{obs}&gt;1\)</span>. Una comunidad con muchas especies puede tener equidad baja si una de ellas domina.</p>
 </section>
-<section id="semejanza-y-disimilitud" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="semejanza-y-disimilitud"><span class="header-section-number">13.3</span> Semejanza y disimilitud</h2>
+<section id="semejanza-y-disimilitud" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="semejanza-y-disimilitud"><span class="header-section-number">14.3</span> Semejanza y disimilitud</h2>
 <p>Para dos sitios, sean <span class="math inline">\(a\)</span> las especies compartidas y <span class="math inline">\(b,c\)</span> las exclusivas. La disimilitud de Jaccard en presencia-ausencia es</p>
 <p><span class="math display">\[
 d_J=\frac{b+c}{a+b+c}.
@@ -577,16 +598,17 @@ d_{BC}(i,k)=
 \]</span></p>
 <p>También ignora dobles ceros, pero responde tanto al reemplazo de especies como a diferencias en abundancia. Un sitio sin registros no tiene una comparación Bray-Curtis interpretable. La métrica se elige antes de examinar cuál produce la separación visual más atractiva.</p>
 </section>
-<section id="clasificación-y-ordenación" class="level2" data-number="13.4">
-<h2 data-number="13.4" class="anchored" data-anchor-id="clasificación-y-ordenación"><span class="header-section-number">13.4</span> Clasificación y ordenación</h2>
+<section id="clasificación-y-ordenación" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="clasificación-y-ordenación"><span class="header-section-number">14.4</span> Clasificación y ordenación</h2>
 <p>La <strong>clasificación jerárquica</strong> agrupa sitios a partir de una matriz de disimilitud. El resultado depende de la distancia, la transformación y el método de enlace. El enlace promedio combina grupos mediante su disimilitud media y produce un dendrograma descriptivo. Cortar el árbol en cierto número de grupos no demuestra que existan comunidades discretas.</p>
 <p>La <strong>ordenación</strong> representa sitios en pocas dimensiones. Aquí se usa análisis de coordenadas principales sobre Bray-Curtis. Los ejes aproximan la configuración de distancias; su signo es arbitrario y no son gradientes ambientales demostrados. Los autovalores negativos advierten que la distancia no es completamente euclidiana. La clasificación y la ordenación son vistas complementarias de la misma estructura, no pruebas independientes.</p>
+<p>La matriz conceptual se concreta en un conjunto real de comunidades. <code>dune</code> obliga a declarar qué significan sus valores, cómo se calculan los índices y qué decisiones de distancia y agrupación cambian la lectura. La aplicación no busca descubrir grupos verdaderos; busca mostrar cómo un mismo conjunto produce resúmenes distintos según la escala y la métrica elegidas.</p>
 </section>
-<section id="aplicación-con-vegandune" class="level2" data-number="13.5">
-<h2 data-number="13.5" class="anchored" data-anchor-id="aplicación-con-vegandune"><span class="header-section-number">13.5</span> Aplicación con <code>vegan::dune</code></h2>
-<section id="procedencia-pregunta-y-auditoría" class="level3" data-number="13.5.1">
-<h3 data-number="13.5.1" class="anchored" data-anchor-id="procedencia-pregunta-y-auditoría"><span class="header-section-number">13.5.1</span> Procedencia, pregunta y auditoría</h3>
-<p><code>vegan::dune</code> contiene abundancias de 30 especies vegetales en 20 sitios de pastizales de dunas, y <code>dune.env</code> aporta variables ambientales y de manejo <span class="citation" data-cites="oksanen2024vegan">(<a href="../references.html#ref-oksanen2024vegan" role="doc-biblioref">Oksanen et&nbsp;al. 2024</a>)</span>. Se describirá la diversidad local y se explorará si sitios con formas de manejo semejantes también son semejantes en composición. El caso es observacional y la documentación del objeto no proporciona un marco probabilístico completo; por ello no se atribuyen efectos causales ni se generaliza a todos los pastizales.</p>
+<section id="aplicación-con-vegandune" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="aplicación-con-vegandune"><span class="header-section-number">14.5</span> Aplicación con <code>vegan::dune</code></h2>
+<section id="procedencia-pregunta-y-auditoría" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="procedencia-pregunta-y-auditoría"><span class="header-section-number">14.5.1</span> Procedencia, pregunta y auditoría</h3>
+<p><code>vegan::dune</code> contiene <strong>clases de cobertura</strong> de 30 especies vegetales en 20 sitios de pastizales de dunas, y <code>dune.env</code> aporta variables ambientales y de manejo <span class="citation" data-cites="oksanen2024vegan">(<a href="../references.html#ref-oksanen2024vegan" role="doc-biblioref">Oksanen et&nbsp;al. 2024</a>)</span>. Los valores son códigos de una escala ordinal (documentada de 0 a 9), no conteos de individuos. Se describirá la diversidad local y se explorará si sitios con formas de manejo semejantes también son semejantes en composición. El caso es observacional y la documentación del objeto no proporciona un marco probabilístico completo; por ello no se atribuyen efectos causales ni se generaliza a todos los pastizales.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"vegan"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"Este capítulo requiere el paquete 'vegan'."</span>)</span>
@@ -618,8 +640,12 @@ d_{BC}(i,k)=
 </div>
 <p>La coincidencia por orden se comprueba en este objeto distribuido por el paquete. En un proyecto propio se usaría una columna identificadora en ambas tablas; unir por posición sin verificar claves es un error silencioso.</p>
 </section>
-<section id="riqueza-shannon-simpson-y-equidad" class="level3" data-number="13.5.2">
-<h3 data-number="13.5.2" class="anchored" data-anchor-id="riqueza-shannon-simpson-y-equidad"><span class="header-section-number">13.5.2</span> Riqueza, Shannon, Simpson y equidad</h3>
+<section id="qué-significa-la-escala-de-dune" class="level3" data-number="14.5.2">
+<h3 data-number="14.5.2" class="anchored" data-anchor-id="qué-significa-la-escala-de-dune"><span class="header-section-number">14.5.2</span> Qué significa la escala de <code>dune</code></h3>
+<p>Antes de calcular índices conviene fijar qué representan los números de la matriz. La documentación de <code>vegan</code> describe <code>dune</code> como una escala de cobertura vegetal; no son individuos ni biomasa. Duplicar un código no garantiza duplicar la cobertura física, y sumar códigos entre especies no produce una abundancia total interpretable. La <strong>riqueza observada</strong> sigue siendo clara: cuenta especies con un registro positivo. Jaccard sobre presencia y ausencia conserva esa lectura. Al normalizar los códigos para calcular Shannon o al aplicar Bray–Curtis, se impone una interpretación cuantitativa a una escala ordinal; el resultado es un resumen descriptivo de la composición registrada, no una probabilidad de extraer individuos.</p>
+</section>
+<section id="riqueza-shannon-simpson-y-equidad" class="level3" data-number="14.5.3">
+<h3 data-number="14.5.3" class="anchored" data-anchor-id="riqueza-shannon-simpson-y-equidad"><span class="header-section-number">14.5.3</span> Riqueza, Shannon, Simpson y equidad</h3>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>richness <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">specnumber</span>(comm)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>shannon <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">diversity</span>(comm, <span class="at">index =</span> <span class="st">"shannon"</span>)</span>
@@ -629,34 +655,34 @@ d_{BC}(i,k)=
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>site_metrics <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">site =</span> site_id,</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Management =</span> env<span class="sc">$</span>Management,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_abundance =</span> <span class="fu">rowSums</span>(comm),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">suma_codigos =</span> <span class="fu">rowSums</span>(comm),</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">richness =</span> richness,</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">shannon =</span> shannon,</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">simpson_1_D =</span> simpson_1_D,</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">evenness =</span> evenness</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>site_metrics</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    site Management total_abundance richness  shannon simpson_1_D  evenness</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1         SF              18        5 1.440482   0.7345679 0.8950216</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2         BF              42       10 2.252516   0.8900227 0.9782554</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     3         SF              40       10 2.193749   0.8787500 0.9527332</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     4         SF              45       13 2.426779   0.9007407 0.9461313</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     5         HF              43       14 2.544421   0.9140076 0.9641403</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     6         HF              48       11 2.345946   0.9001736 0.9783356</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7     7         HF              40       13 2.471733   0.9075000 0.9636577</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8     8         HF              40       12 2.434898   0.9087500 0.9798749</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9     9         HF              42       13 2.493568   0.9115646 0.9721705</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10   10         BF              43       12 2.398613   0.9031909 0.9652727</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11   11         BF              32        9 2.106065   0.8671875 0.9585114</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12   12         SF              35        9 2.114495   0.8685714 0.9623483</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13   13         SF              33       10 2.099638   0.8521579 0.9118610</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 14   14         NM              24        7 1.863680   0.8333333 0.9577421</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 15   15         NM              23        8 1.979309   0.8506616 0.9518463</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 16   16         SF              33        8 1.959795   0.8429752 0.9424621</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 17   17         NM              15        7 1.876274   0.8355556 0.9642139</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 18   18         NM              27        9 2.079387   0.8614540 0.9463699</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 19   19         NM              31        9 2.134024   0.8740895 0.9712362</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 20   20         NM              31        8 2.048270   0.8678460 0.9850099</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    site Management suma_codigos richness  shannon simpson_1_D  evenness</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1         SF           18        5 1.440482   0.7345679 0.8950216</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2         BF           42       10 2.252516   0.8900227 0.9782554</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     3         SF           40       10 2.193749   0.8787500 0.9527332</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     4         SF           45       13 2.426779   0.9007407 0.9461313</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     5         HF           43       14 2.544421   0.9140076 0.9641403</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     6         HF           48       11 2.345946   0.9001736 0.9783356</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7     7         HF           40       13 2.471733   0.9075000 0.9636577</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8     8         HF           40       12 2.434898   0.9087500 0.9798749</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9     9         HF           42       13 2.493568   0.9115646 0.9721705</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10   10         BF           43       12 2.398613   0.9031909 0.9652727</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11   11         BF           32        9 2.106065   0.8671875 0.9585114</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12   12         SF           35        9 2.114495   0.8685714 0.9623483</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13   13         SF           33       10 2.099638   0.8521579 0.9118610</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 14   14         NM           24        7 1.863680   0.8333333 0.9577421</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 15   15         NM           23        8 1.979309   0.8506616 0.9518463</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 16   16         SF           33        8 1.959795   0.8429752 0.9424621</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 17   17         NM           15        7 1.876274   0.8355556 0.9642139</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 18   18         NM           27        9 2.079387   0.8614540 0.9463699</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 19   19         NM           31        9 2.134024   0.8740895 0.9712362</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 20   20         NM           31        8 2.048270   0.8678460 0.9850099</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Las funciones pueden comprobarse con las definiciones. Esta verificación también deja inequívoca la variante de Simpson.</p>
 <div class="cell" data-layout-align="center">
@@ -711,13 +737,21 @@ d_{BC}(i,k)=
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; SF.simpson_1_D         SF       6  0.8462939 0.058381923</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; SF.evenness            SF       6  0.9350929 0.025983131</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Las medias por manejo son resúmenes de grupos pequeños y desbalanceados. No constituyen por sí mismas una comparación causal ni corrigen diferencias de esfuerzo o detectabilidad.</p>
+<p>Las medias por manejo son resúmenes de grupos pequeños y desbalanceados. No constituyen por sí mismas una comparación causal ni corrigen diferencias de esfuerzo o detectabilidad. Los tamaños son 3, 5, 6 y 6 sitios para BF, HF, NM y SF. Si se da el mismo peso a cada sitio, la riqueza media es 9,85 especies; si se equilibra el peso total de cada manejo, asciende a 10,025. La diferencia no es un cambio de estimando poblacional: son dos resúmenes descriptivos con pesos distintos.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(richness <span class="sc">~</span> Management, <span class="at">data =</span> site_metrics,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Manejo"</span>, <span class="at">ylab =</span> <span class="st">"Riqueza observada"</span>, <span class="at">col =</span> <span class="st">"#c8d5b9"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(shannon <span class="sc">~</span> Management, <span class="at">data =</span> site_metrics,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Manejo"</span>, <span class="at">ylab =</span> <span class="st">"Shannon"</span>, <span class="at">col =</span> <span class="st">"#8fc0a9"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pesos_manejo <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">as.numeric</span>(<span class="fu">table</span>(env<span class="sc">$</span>Management)[<span class="fu">as.character</span>(env<span class="sc">$</span>Management)])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media_por_sitio =</span> <span class="fu">mean</span>(richness),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_equilibrada_por_manejo =</span> <span class="fu">weighted.mean</span>(richness, pesos_manejo))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              media_por_sitio media_equilibrada_por_manejo </span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                        9.850                       10.025</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Estos pesos describen el conjunto observado y no son probabilidades de inclusión. No deben confundirse con los pesos de calibración de un diseño probabilístico.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(richness <span class="sc">~</span> Management, <span class="at">data =</span> site_metrics,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Manejo"</span>, <span class="at">ylab =</span> <span class="st">"Riqueza observada"</span>, <span class="at">col =</span> <span class="st">"#c8d5b9"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(shannon <span class="sc">~</span> Management, <span class="at">data =</span> site_metrics,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Manejo"</span>, <span class="at">ylab =</span> <span class="st">"Shannon"</span>, <span class="at">col =</span> <span class="st">"#8fc0a9"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -726,34 +760,43 @@ d_{BC}(i,k)=
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="jaccard-y-bray-curtis" class="level3" data-number="13.5.3">
-<h3 data-number="13.5.3" class="anchored" data-anchor-id="jaccard-y-bray-curtis"><span class="header-section-number">13.5.3</span> Jaccard y Bray-Curtis</h3>
+<section id="jaccard-y-bray-curtis" class="level3" data-number="14.5.4">
+<h3 data-number="14.5.4" class="anchored" data-anchor-id="jaccard-y-bray-curtis"><span class="header-section-number">14.5.4</span> Jaccard y Bray-Curtis</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>jaccard <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(comm <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">method =</span> <span class="st">"jaccard"</span>, <span class="at">binary =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>bray <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(comm, <span class="at">method =</span> <span class="st">"bray"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>distance_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="fu">c</span>(<span class="st">"Jaccard (presencia-ausencia)"</span>, <span class="st">"Bray-Curtis (abundancia)"</span>),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">minimum =</span> <span class="fu">c</span>(<span class="fu">min</span>(jaccard), <span class="fu">min</span>(bray)),</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">median =</span> <span class="fu">c</span>(<span class="fu">median</span>(jaccard), <span class="fu">median</span>(bray)),</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">maximum =</span> <span class="fu">c</span>(<span class="fu">max</span>(jaccard), <span class="fu">max</span>(bray))</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>distance_summary</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                         metric   minimum    median maximum</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Jaccard (presencia-ausencia) 0.1538462 0.7142857       1</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     Bray-Curtis (abundancia) 0.2272727 0.6542529       1</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>jaccard <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(comm <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">method =</span> <span class="st">"jaccard"</span>, <span class="at">binary =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>bray <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(comm, <span class="at">method =</span> <span class="st">"bray"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>distance_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="fu">c</span>(<span class="st">"Jaccard (presencia-ausencia)"</span>, <span class="st">"Bray-Curtis (códigos de cobertura)"</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">minimum =</span> <span class="fu">c</span>(<span class="fu">min</span>(jaccard), <span class="fu">min</span>(bray)),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">median =</span> <span class="fu">c</span>(<span class="fu">median</span>(jaccard), <span class="fu">median</span>(bray)),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">maximum =</span> <span class="fu">c</span>(<span class="fu">max</span>(jaccard), <span class="fu">max</span>(bray))</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>distance_summary</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                               metric   minimum    median maximum</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1       Jaccard (presencia-ausencia) 0.1538462 0.7142857       1</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Bray-Curtis (códigos de cobertura) 0.2272727 0.6542529       1</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Una correlación alta entre ambas matrices no las vuelve equivalentes. Jaccard pregunta por identidades; Bray-Curtis también conserva la distribución de abundancias.</p>
-</section>
-<section id="clasificación-jerárquica" class="level3" data-number="13.5.4">
-<h3 data-number="13.5.4" class="anchored" data-anchor-id="clasificación-jerárquica"><span class="header-section-number">13.5.4</span> Clasificación jerárquica</h3>
+<p>Jaccard responde a una pregunta sobre la identidad de las especies presentes. Bray–Curtis asigna más influencia a diferencias entre códigos altos de cobertura. Podemos evaluar cuánto depende la comparación de haber tratado las separaciones entre categorías como si fueran iguales.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cluster_bray <span class="ot">&lt;-</span> <span class="fu">hclust</span>(bray, <span class="at">method =</span> <span class="st">"average"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cluster_bray, <span class="at">xlab =</span> <span class="st">"Sitio"</span>, <span class="at">sub =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Bray-Curtis"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rect.hclust</span>(cluster_bray, <span class="at">k =</span> <span class="dv">4</span>, <span class="at">border =</span> <span class="st">"#386641"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># La raíz conserva ceros y orden, pero comprime las categorías altas.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>bray_raiz <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(<span class="fu">sqrt</span>(comm), <span class="at">method =</span> <span class="st">"bray"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cambios <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">as.numeric</span>(bray) <span class="sc">-</span> <span class="fu">as.numeric</span>(bray_raiz))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">pares =</span> <span class="fu">length</span>(cambios), <span class="at">mediana =</span> <span class="fu">median</span>(cambios), <span class="at">maximo =</span> <span class="fu">max</span>(cambios))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        pares      mediana       maximo </span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 190.00000000   0.04927198   0.12135050</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Entre los 190 pares, el cambio absoluto mediano es 0,049 y el máximo alcanza 0,121 en una escala de cero a uno. Jaccard permanece idéntico porque ninguna especie cambia de presencia a ausencia. Si dos sitios se agrupan solo con determinada codificación, conviene revisar qué especies explican esa proximidad antes de darle un nombre ecológico al grupo. La transformación permite evaluar sensibilidad sin atribuir porcentajes de cobertura a los códigos.</p>
+</section>
+<section id="clasificación-jerárquica" class="level3" data-number="14.5.5">
+<h3 data-number="14.5.5" class="anchored" data-anchor-id="clasificación-jerárquica"><span class="header-section-number">14.5.5</span> Clasificación jerárquica</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cluster_bray <span class="ot">&lt;-</span> <span class="fu">hclust</span>(bray, <span class="at">method =</span> <span class="st">"average"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cluster_bray, <span class="at">xlab =</span> <span class="st">"Sitio"</span>, <span class="at">sub =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Bray-Curtis"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rect.hclust</span>(cluster_bray, <span class="at">k =</span> <span class="dv">4</span>, <span class="at">border =</span> <span class="st">"#386641"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -762,30 +805,30 @@ d_{BC}(i,k)=
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cluster_membership <span class="ot">&lt;-</span> <span class="fu">cutree</span>(cluster_bray, <span class="at">k =</span> <span class="dv">4</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">cluster =</span> cluster_membership, <span class="at">Management =</span> env<span class="sc">$</span>Management)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        Management</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; cluster BF HF NM SF</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       1  0  0  0  1</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       2  3  5  1  4</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       3  0  0  3  1</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       4  0  0  2  0</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cluster_membership <span class="ot">&lt;-</span> <span class="fu">cutree</span>(cluster_bray, <span class="at">k =</span> <span class="dv">4</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">cluster =</span> cluster_membership, <span class="at">Management =</span> env<span class="sc">$</span>Management)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        Management</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; cluster BF HF NM SF</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       1  0  0  0  1</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       2  3  5  1  4</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       3  0  0  3  1</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       4  0  0  2  0</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La tabla permite describir coincidencias entre los cuatro grupos elegidos y el manejo. Cuatro es una decisión de lectura, no una cantidad estimada ni una prueba de significación.</p>
 </section>
-<section id="ordenación-por-coordenadas-principales" class="level3" data-number="13.5.5">
-<h3 data-number="13.5.5" class="anchored" data-anchor-id="ordenación-por-coordenadas-principales"><span class="header-section-number">13.5.5</span> Ordenación por coordenadas principales</h3>
+<section id="ordenación-por-coordenadas-principales" class="level3" data-number="14.5.6">
+<h3 data-number="14.5.6" class="anchored" data-anchor-id="ordenación-por-coordenadas-principales"><span class="header-section-number">14.5.6</span> Ordenación por coordenadas principales</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pcoa <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(bray, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">eig =</span> <span class="cn">TRUE</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>site_scores <span class="ot">&lt;-</span> pcoa<span class="sc">$</span>points</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>management_levels <span class="ot">&lt;-</span> <span class="fu">levels</span>(env<span class="sc">$</span>Management)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"#31572c"</span>, <span class="st">"#bc6c25"</span>, <span class="st">"#6a4c93"</span>, <span class="st">"#277da1"</span>),</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                 management_levels)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(site_scores, <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">cex =</span> <span class="fl">1.3</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">bg =</span> cols[env<span class="sc">$</span>Management], <span class="at">xlab =</span> <span class="st">"Coordenada 1"</span>, <span class="at">ylab =</span> <span class="st">"Coordenada 2"</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(site_scores, <span class="at">labels =</span> site_id, <span class="at">pos =</span> <span class="dv">3</span>, <span class="at">cex =</span> <span class="fl">0.65</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> management_levels, <span class="at">pt.bg =</span> cols,</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pcoa <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(bray, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">eig =</span> <span class="cn">TRUE</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>site_scores <span class="ot">&lt;-</span> pcoa<span class="sc">$</span>points</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>management_levels <span class="ot">&lt;-</span> <span class="fu">levels</span>(env<span class="sc">$</span>Management)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"#31572c"</span>, <span class="st">"#bc6c25"</span>, <span class="st">"#6a4c93"</span>, <span class="st">"#277da1"</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                 management_levels)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(site_scores, <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">cex =</span> <span class="fl">1.3</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">bg =</span> cols[env<span class="sc">$</span>Management], <span class="at">xlab =</span> <span class="st">"Coordenada 1"</span>, <span class="at">ylab =</span> <span class="st">"Coordenada 2"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(site_scores, <span class="at">labels =</span> site_id, <span class="at">pos =</span> <span class="dv">3</span>, <span class="at">cex =</span> <span class="fl">0.65</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> management_levels, <span class="at">pt.bg =</span> cols,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -796,60 +839,60 @@ d_{BC}(i,k)=
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ordination_diagnostics <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">positive_eigenvalues =</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">negative_eigenvalues =</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig <span class="sc">&lt;</span> <span class="sc">-</span><span class="fu">sqrt</span>(.Machine<span class="sc">$</span>double.eps)),</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">first_two_positive_fraction =</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]) <span class="sc">/</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig[pcoa<span class="sc">$</span>eig <span class="sc">&gt;</span> <span class="dv">0</span>])</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>ordination_diagnostics</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        positive_eigenvalues        negative_eigenvalues </span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  18.0000000                   0.0000000 </span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; first_two_positive_fraction </span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   0.4895187</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ordination_diagnostics <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">positive_eigenvalues =</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">negative_eigenvalues =</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig <span class="sc">&lt;</span> <span class="sc">-</span><span class="fu">sqrt</span>(.Machine<span class="sc">$</span>double.eps)),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">first_two_positive_fraction =</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]) <span class="sc">/</span> <span class="fu">sum</span>(pcoa<span class="sc">$</span>eig[pcoa<span class="sc">$</span>eig <span class="sc">&gt;</span> <span class="dv">0</span>])</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>ordination_diagnostics</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        positive_eigenvalues        negative_eigenvalues </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  18.0000000                   0.0000000 </span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; first_two_positive_fraction </span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   0.4895187</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La fracción informada resume cuánto representan los dos primeros ejes respecto a los autovalores positivos. La figura comprime información: proximidad sugiere composición semejante, pero solapamiento o separación visual no establece una diferencia poblacional.</p>
 </section>
-<section id="sensibilidad-a-abundancia-y-presencia" class="level3" data-number="13.5.6">
-<h3 data-number="13.5.6" class="anchored" data-anchor-id="sensibilidad-a-abundancia-y-presencia"><span class="header-section-number">13.5.6</span> Sensibilidad a abundancia y presencia</h3>
+<section id="sensibilidad-a-la-escala-y-a-la-presencia" class="level3" data-number="14.5.7">
+<h3 data-number="14.5.7" class="anchored" data-anchor-id="sensibilidad-a-la-escala-y-a-la-presencia"><span class="header-section-number">14.5.7</span> Sensibilidad a la escala y a la presencia</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cluster_jaccard <span class="ot">&lt;-</span> <span class="fu">cutree</span>(<span class="fu">hclust</span>(jaccard, <span class="at">method =</span> <span class="st">"average"</span>), <span class="at">k =</span> <span class="dv">4</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>cluster_agreement <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">outer</span>(cluster_membership, cluster_membership, <span class="st">"=="</span>) <span class="sc">==</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">outer</span>(cluster_jaccard, cluster_jaccard, <span class="st">"=="</span>))</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>bray_sqrt <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(<span class="fu">sqrt</span>(comm), <span class="at">method =</span> <span class="st">"bray"</span>)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>ordination_raw <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(bray, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>points</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ordination_sqrt <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(bray_sqrt, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>points</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>ordination_distance_correlation <span class="ot">&lt;-</span> <span class="fu">cor</span>(</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dist</span>(ordination_raw), <span class="fu">dist</span>(ordination_sqrt)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>sensitivity <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">comparison =</span> <span class="fu">c</span>(<span class="st">"Pares agrupados igual: Bray frente a Jaccard"</span>,</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Distancias en ordenación: abundancia frente a raíz"</span>),</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">agreement =</span> <span class="fu">c</span>(cluster_agreement, ordination_distance_correlation)</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>sensitivity</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                                           comparison agreement</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1       Pares agrupados igual: Bray frente a Jaccard 1.0000000</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Distancias en ordenación: abundancia frente a raíz 0.9938093</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cluster_jaccard <span class="ot">&lt;-</span> <span class="fu">cutree</span>(<span class="fu">hclust</span>(jaccard, <span class="at">method =</span> <span class="st">"average"</span>), <span class="at">k =</span> <span class="dv">4</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cluster_agreement <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">outer</span>(cluster_membership, cluster_membership, <span class="st">"=="</span>) <span class="sc">==</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">outer</span>(cluster_jaccard, cluster_jaccard, <span class="st">"=="</span>))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>bray_sqrt <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(<span class="fu">sqrt</span>(comm), <span class="at">method =</span> <span class="st">"bray"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>ordination_raw <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(bray, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>points</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>ordination_sqrt <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(bray_sqrt, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>points</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>ordination_distance_correlation <span class="ot">&lt;-</span> <span class="fu">cor</span>(</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dist</span>(ordination_raw), <span class="fu">dist</span>(ordination_sqrt)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>sensitivity <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">comparison =</span> <span class="fu">c</span>(<span class="st">"Pares agrupados igual: Bray frente a Jaccard"</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Distancias en ordenación: códigos frente a raíz"</span>),</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">agreement =</span> <span class="fu">c</span>(cluster_agreement, ordination_distance_correlation)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>sensitivity</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                                        comparison agreement</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    Pares agrupados igual: Bray frente a Jaccard 1.0000000</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Distancias en ordenación: códigos frente a raíz 0.9938093</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>La primera medida compara decisiones de agrupación por pares; la segunda compara la geometría representada después de reducir la influencia de especies abundantes. Ninguna selecciona una versión vencedora. Si la lectura ecológica cambia, debe explicarse si la pregunta depende de identidad, abundancia o dominancia.</p>
+<p>La primera medida compara decisiones de agrupación por pares; la segunda compara la geometría representada después de reducir la influencia de los códigos altos. Ninguna selecciona una versión vencedora. Si la lectura ecológica cambia, debe explicarse si la pregunta depende de identidad, magnitud codificada o dominancia.</p>
 </section>
 </section>
-<section id="supuestos-y-alcance" class="level2" data-number="13.6">
-<h2 data-number="13.6" class="anchored" data-anchor-id="supuestos-y-alcance"><span class="header-section-number">13.6</span> Supuestos y alcance</h2>
+<section id="supuestos-y-alcance" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="supuestos-y-alcance"><span class="header-section-number">14.6</span> Supuestos y alcance</h2>
 <ul>
 <li>Las filas representan unidades comparables y no submuestras tratadas como réplicas independientes.</li>
 <li>Área, duración, método, periodo y resolución taxonómica son comparables.</li>
 <li>Los ceros provienen de esfuerzo válido; los faltantes no se codifican como ausencia.</li>
-<li>Conteos o abundancias son comparables entre sitios y no mezclan escalas.</li>
+<li>Los códigos de cobertura comparten una definición y no se mezclan con conteos de individuos.</li>
 <li>La detección imperfecta limita la interpretación de riqueza y composición.</li>
 <li>La distancia y transformación corresponden a la pregunta ecológica.</li>
 <li>Clasificación y ordenación describen los sitios observados; no identifican por sí solas mecanismos, causalidad ni poblaciones discretas.</li>
 </ul>
 </section>
-<section id="errores-comunes" class="level2" data-number="13.7">
-<h2 data-number="13.7" class="anchored" data-anchor-id="errores-comunes"><span class="header-section-number">13.7</span> Errores comunes</h2>
+<section id="errores-comunes" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="errores-comunes"><span class="header-section-number">14.7</span> Errores comunes</h2>
 <ul>
 <li>Comparar riqueza entre unidades con esfuerzo o área diferentes.</li>
 <li>Llamar riqueza a Shannon o informar Simpson sin indicar su variante.</li>
@@ -863,23 +906,24 @@ d_{BC}(i,k)=
 <li>Generalizar los 20 sitios a un paisaje cuyo marco de muestreo no se conoce.</li>
 </ul>
 </section>
-<section id="síntesis" class="level2" data-number="13.8">
-<h2 data-number="13.8" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">13.8</span> Síntesis</h2>
+<section id="síntesis" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">14.8</span> Síntesis</h2>
 <ul>
-<li>Riqueza cuenta especies observadas; Shannon combina riqueza y abundancia; Simpson enfatiza las especies comunes; la equidad compara Shannon con su máximo para la riqueza registrada.</li>
-<li>Jaccard representa identidad en presencia-ausencia y Bray-Curtis representa diferencias de abundancia sin usar dobles ceros.</li>
+<li>Riqueza cuenta especies observadas; Shannon combina riqueza y los códigos de cobertura; Simpson enfatiza los códigos altos; la equidad compara Shannon con su máximo para la riqueza registrada.</li>
+<li>Jaccard representa identidad en presencia-ausencia y Bray-Curtis representa diferencias en los códigos sin usar dobles ceros.</li>
 <li>Clasificación y ordenación resumen una matriz de disimilitud y dependen de las decisiones previas sobre unidad, métrica y transformación.</li>
 <li>El diseño, el esfuerzo, la detección y la taxonomía limitan cualquier lectura ecológica de los índices.</li>
 <li>Una aplicación responsable muestra auditoría, definiciones, sensibilidad y alcance, no solo una figura multivariada.</li>
 </ul>
+<p><strong>Hacia el siguiente paso.</strong> Los índices y ordenaciones describen patrones de composición, pero no identifican los procesos que los producen. Dos comunidades pueden parecerse porque comparten hábitat, porque compiten, porque una depreda a la otra o porque comparten historia. El siguiente capítulo aborda esas interacciones de frente: uso y disponibilidad de recursos, competencia, depredación y redes tróficas. La pregunta cambia de “¿qué tan similares son estas comunidades?” a “¿qué mecanismo podría explicar el patrón, y qué observación permitiría distinguirlo?”.</p>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="13.9">
-<h2 data-number="13.9" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">13.9</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">14.9</span> Actividad propuesta para el lector</h2>
 <ol type="1">
 <li>Calcule a mano riqueza, Shannon, <span class="math inline">\(1-D\)</span> y equidad para <code>(10, 10, 10, 10)</code> y <code>(37, 1, 1, 1)</code>; explique qué aspecto distingue cada índice.</li>
 <li>Para tres listas de especies, construya la tabla de <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> y <span class="math inline">\(c\)</span>, calcule Jaccard y compruebe el resultado con <code>vegan::vegdist()</code>.</li>
 <li>Repita la aplicación con enlace completo y enlace simple. Compare los dendrogramas sin afirmar que uno revela grupos verdaderos.</li>
-<li>Construya ordenaciones separadas con Jaccard y Bray-Curtis. Relacione los cambios con identidad y abundancia.</li>
+<li>Construya ordenaciones separadas con Jaccard y Bray-Curtis. Relacione los cambios con identidad y magnitud codificada.</li>
 <li>Proponga un protocolo de campo que haga comparables área, esfuerzo, periodo, taxonomía y ceros entre unidades.</li>
 </ol>
 
@@ -972,11 +1016,30 @@ Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>ve
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -990,8 +1053,70 @@ Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>ve
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1005,6 +1130,7 @@ Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>ve
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1167,44 +1293,54 @@ Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>ve
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1303,15 +1439,18 @@ Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>ve
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/chapter10.html" class="pagination-link" aria-label="Demografía y dinámica poblacional">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span>
+      <a href="../chapters/chapter07.html" class="pagination-link" aria-label="Ocupación y detección imperfecta">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/chapter11-interacciones.html" class="pagination-link" aria-label="Uso de recursos e interacciones ecológicas">
-        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1319,7 +1458,7 @@ Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>ve
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Muestreo ecológico con R</p>
+<p>Muestreo en poblaciones biológicas</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

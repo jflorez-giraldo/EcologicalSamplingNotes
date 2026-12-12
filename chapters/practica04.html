@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Fundamentos estadísticos, métodos de campo y proyectos reproducibles para el estudio de poblaciones, comunidades e interacciones biológicas.">
 
-<title>19&nbsp; Práctica 4: Epidemiología y tiempo hasta evento – Muestreo ecológico</title>
+<title>20&nbsp; Práctica 4: Epidemiología y tiempo hasta evento – Muestreo en poblaciones biológicas</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,14 +76,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../chapters/practica03.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3fee61de2b36a07911a09d94e160f21d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d3b3b8266ffb05029a0c57108f7d0529.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f95d08478d6d2965eb675d4638296471.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c0aea8dca4d041ed563638369f28b19a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -144,17 +145,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica04.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica04.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -165,10 +166,10 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Muestreo ecológico</a> 
+      <a href="../">Muestreo en poblaciones biológicas</a> 
         <div class="sidebar-tools-main">
     <a href="../ecological-sampling.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
@@ -208,18 +209,15 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Catálogo de datos reales</span></a>
+ <span class="menu-text">Catálogo de datos</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte I — Fundamentos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1 — Del marco al estimador</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter01.html" class="sidebar-item-text sidebar-link">
@@ -242,13 +240,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte II — Métodos de campo</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unidad 2 — Parcelas y métodos de campo</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter03.html" class="sidebar-item-text sidebar-link">
@@ -271,46 +266,56 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte III — Estimación de poblaciones</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3 — Experimentos e intervenciones</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Remoción, captura-recaptura e índices de abundancia</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span></a>
+  <a href="../chapters/chapter08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estudios comparativos, intervenciones y sesgos</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte IV — Comparación y seguimiento</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4 — Selección y estudios transversales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estudios comparativos, intervenciones y sesgos</span></span></a>
+  <a href="../chapters/chapter08-transversal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Laboratorio transversal. Selección y prevalencia en NHANES</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5 — Cohortes, casos y controles y supervivencia</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter08-epidemiologia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Diseños epidemiológicos y tiempo hasta evento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseños epidemiológicos y tiempo hasta evento</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6 — Poblaciones, detección y dinámica</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,104 +324,98 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monitoreo ecológico y análisis de tendencias</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Remoción, captura-recaptura e índices de abundancia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte V — Poblaciones y comunidades</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7 — Comunidades y utilización de recursos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8 — Interacciones y proyecto integrador</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter11-interacciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte VI — Síntesis</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Proyecto completo de muestreo ecológico</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Proyecto completo de muestreo ecológico</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Prácticas</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Prácticas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Práctica 1: Planificación, calibración y multiplicidad</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 1: Planificación, calibración y multiplicidad</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica04.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
- <span class="menu-text">Material complementario</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Material complementario</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix.html" class="sidebar-item-text sidebar-link">
@@ -437,26 +436,26 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#presentación" id="toc-presentación" class="nav-link active" data-scroll-target="#presentación"><span class="header-section-number">19.1</span> Presentación</a></li>
-  <li><a href="#bloque-0.-arranque-y-auditoría" id="toc-bloque-0.-arranque-y-auditoría" class="nav-link" data-scroll-target="#bloque-0.-arranque-y-auditoría"><span class="header-section-number">19.2</span> Bloque 0. Arranque y auditoría</a></li>
-  <li><a href="#bloque-1.-cohorte-resumida-rd-rr-irr-y-or" id="toc-bloque-1.-cohorte-resumida-rd-rr-irr-y-or" class="nav-link" data-scroll-target="#bloque-1.-cohorte-resumida-rd-rr-irr-y-or"><span class="header-section-number">19.3</span> Bloque 1. Cohorte resumida: RD, RR, IRR y OR</a></li>
-  <li><a href="#bloque-2.-caso-control-agregado-esoph" id="toc-bloque-2.-caso-control-agregado-esoph" class="nav-link" data-scroll-target="#bloque-2.-caso-control-agregado-esoph"><span class="header-section-number">19.4</span> Bloque 2. Caso-control agregado: <code>esoph</code></a></li>
-  <li><a href="#bloque-3.-censura-y-kaplan-meier" id="toc-bloque-3.-censura-y-kaplan-meier" class="nav-link" data-scroll-target="#bloque-3.-censura-y-kaplan-meier"><span class="header-section-number">19.5</span> Bloque 3. Censura y Kaplan-Meier</a></li>
-  <li><a href="#bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" id="toc-bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" class="nav-link" data-scroll-target="#bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad"><span class="header-section-number">19.6</span> Bloque 4. Cox: magnitud, diagnóstico y sensibilidad</a></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">19.7</span> Síntesis</a></li>
+  <li><a href="#presentación" id="toc-presentación" class="nav-link active" data-scroll-target="#presentación"><span class="header-section-number">20.1</span> Presentación</a></li>
+  <li><a href="#bloque-0.-arranque-y-auditoría" id="toc-bloque-0.-arranque-y-auditoría" class="nav-link" data-scroll-target="#bloque-0.-arranque-y-auditoría"><span class="header-section-number">20.2</span> Bloque 0. Arranque y auditoría</a></li>
+  <li><a href="#bloque-1.-riesgos-de-una-cohorte-y-tasas-de-un-registro-abierto" id="toc-bloque-1.-riesgos-de-una-cohorte-y-tasas-de-un-registro-abierto" class="nav-link" data-scroll-target="#bloque-1.-riesgos-de-una-cohorte-y-tasas-de-un-registro-abierto"><span class="header-section-number">20.3</span> Bloque 1. Riesgos de una cohorte y tasas de un registro abierto</a></li>
+  <li><a href="#bloque-2.-caso-control-agregado-esoph" id="toc-bloque-2.-caso-control-agregado-esoph" class="nav-link" data-scroll-target="#bloque-2.-caso-control-agregado-esoph"><span class="header-section-number">20.4</span> Bloque 2. Caso-control agregado: <code>esoph</code></a></li>
+  <li><a href="#bloque-3.-censura-y-kaplan-meier" id="toc-bloque-3.-censura-y-kaplan-meier" class="nav-link" data-scroll-target="#bloque-3.-censura-y-kaplan-meier"><span class="header-section-number">20.5</span> Bloque 3. Censura y Kaplan-Meier</a></li>
+  <li><a href="#bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" id="toc-bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" class="nav-link" data-scroll-target="#bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad"><span class="header-section-number">20.6</span> Bloque 4. Cox: magnitud, diagnóstico y sensibilidad</a></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">20.7</span> Síntesis</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica04.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica04.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></h1>
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></h1>
 <p class="subtitle lead">Medidas de efecto, caso-control y supervivencia en R</p>
 </div>
 
@@ -474,9 +473,44 @@ window.Quarto = {
 </header>
 
 
-<section id="presentación" class="level2" data-number="19.1">
-<h2 data-number="19.1" class="anchored" data-anchor-id="presentación"><span class="header-section-number">19.1</span> Presentación</h2>
-<p>Esta práctica es autocontenida. Usa <code>datasets::esoph</code>, un caso-control agregado, y <code>survival::lung</code>, una cohorte clínica con tiempo hasta muerte. El bloque 1 usa una cohorte resumida para distinguir riesgo, tasa y odds. Se necesita R y el paquete <code>survival</code>; no se requieren archivos externos.</p>
+<div class="chapter-actions" aria-label="Recursos del capítulo">
+  <a class="chapter-action" href="../notebooks/qmd/practica04.qmd" download="">
+    <i class="bi bi-file-earmark-code" aria-hidden="true"></i>
+    <span>Descargar QMD</span>
+  </a>
+  <a class="chapter-action" href="../notebooks/ipynb/practica04.ipynb" download="">
+    <i class="bi bi-journal-code" aria-hidden="true"></i>
+    <span>IPYNB · R</span>
+  </a>
+  <a class="chapter-action" href="../notebooks/python/practica04.ipynb" download="">
+    <i class="bi bi-journal-code" aria-hidden="true"></i>
+    <span>IPYNB · Python + rpy2</span>
+  </a>
+  <a class="chapter-action chapter-action-pdf" href="../ecological-sampling.pdf" download="">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+    <span>Descargar libro en PDF</span>
+  </a>
+</div>
+
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Sesiones 4 y 5 · ¿Qué denominadores son válidos?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Laboratorio Python y R con rpy2.</strong> Cuente casos y controles en esoph, y eventos y censuras en lung. Justifique por qué la fracción de casos reclutados no estima prevalencia.</p>
+</div>
+</div>
+</div>
+<section id="presentación" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="presentación"><span class="header-section-number">20.1</span> Presentación</h2>
+<p>Esta práctica es autocontenida. Usa <code>datasets::esoph</code>, un caso-control agregado, y <code>survival::lung</code>, una cohorte clínica con tiempo hasta muerte. El bloque 1 usa dos resúmenes para distinguir riesgo, tasa y odds. Se necesita R y el paquete <code>survival</code>; no se requieren archivos externos.</p>
 <p>Los huecos están marcados con <code>____</code> y <code># COMPLETAR</code>. Ejecute los bloques en orden, produzca las gráficas y responda las preguntas. El cuadro colapsado da resultados breves para comprobar cálculos, no reemplaza la interpretación.</p>
 <div class="callout callout-style-simple callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -492,8 +526,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="bloque-0.-arranque-y-auditoría" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="bloque-0.-arranque-y-auditoría"><span class="header-section-number">19.2</span> Bloque 0. Arranque y auditoría</h2>
+<section id="bloque-0.-arranque-y-auditoría" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="bloque-0.-arranque-y-auditoría"><span class="header-section-number">20.2</span> Bloque 0. Arranque y auditoría</h2>
 <p>Este bloque está completo. Construye objetos nuevos y verifica codificaciones.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>d_esoph <span class="ot">&lt;-</span> datasets<span class="sc">::</span>esoph</span>
@@ -534,9 +568,11 @@ window.Quarto = {
 </div>
 <p><strong>Pregunta/diseño/estimando.</strong> Para <code>esoph</code>, escriba la población fuente, cómo se seleccionaron las filas y por qué el estimando natural es un OR y no un riesgo. Para <code>lung</code>, defina evento, origen del tiempo, censura y <span class="math inline">\(S(365)\)</span>.</p>
 </section>
-<section id="bloque-1.-cohorte-resumida-rd-rr-irr-y-or" class="level2" data-number="19.3">
-<h2 data-number="19.3" class="anchored" data-anchor-id="bloque-1.-cohorte-resumida-rd-rr-irr-y-or"><span class="header-section-number">19.3</span> Bloque 1. Cohorte resumida: RD, RR, IRR y OR</h2>
-<p>Una cohorte hipotética siguió 120 expuestos y 150 no expuestos durante un año; hubo 24 y 12 eventos, respectivamente. Por entradas y salidas, aportaron 94.5 y 137.2 persona-años. Complete medidas e intervalos de 95 %.</p>
+<section id="bloque-1.-riesgos-de-una-cohorte-y-tasas-de-un-registro-abierto" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="bloque-1.-riesgos-de-una-cohorte-y-tasas-de-un-registro-abierto"><span class="header-section-number">20.3</span> Bloque 1. Riesgos de una cohorte y tasas de un registro abierto</h2>
+<p>El ejercicio ofrece dos resúmenes hipotéticos. En el primero, se conoce el desenlace al año de 120 personas expuestas y 150 no expuestas al inicio. Se registraron 24 y 12 primeros eventos, respectivamente. Use este resumen para estimar los riesgos, su diferencia, su razón y el OR.</p>
+<p>En el segundo, un registro con entradas y salidas contabiliza los mismos números de eventos en 94,5 y 137,2 persona-años de observación. Use estos tiempos para estimar tasas y su razón. Calcule intervalos del 95 % en ambos ejercicios.</p>
+<p><strong>Antes de calcular.</strong> Si los 96 expuestos y los 138 no expuestos que terminaron sin evento hubieran aportado un año completo cada uno, sus tiempos por sí solos superarían los del segundo resumen. Los datos, por tanto, no describen un único seguimiento cerrado y completo. Explique qué información necesitaría sobre las pérdidas para estimar el riesgo anual a partir del registro abierto.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">24</span>; n1 <span class="ot">&lt;-</span> <span class="dv">120</span>; pt1 <span class="ot">&lt;-</span> <span class="fl">94.5</span></span>
@@ -569,13 +605,13 @@ window.Quarto = {
 <p><strong>Preguntas de análisis.</strong></p>
 <ol type="1">
 <li>Interprete RD por 100 personas y RR durante un año. ¿Qué información aporta RD que no aparece en RR?</li>
-<li>¿Por qué IRR difiere de RR? Incluya las unidades de cada tasa.</li>
+<li>Compare los denominadores de IRR y RR. Incluya las unidades de cada tasa y explique por qué la discrepancia no puede atribuirse solo a la escala de medición.</li>
 <li>Compare OR y RR. ¿Por qué sería incorrecto presentar OR como “2.875 veces el riesgo”?</li>
 </ol>
 <p><strong>Sensibilidad.</strong> Cambie solo el riesgo basal no expuesto a 0.30 y conserve <code>RR = 2.5</code> (riesgo expuesto 0.75). Calcule el OR teórico. Explique por qué la aproximación OR-RR empeora cuando el evento es frecuente.</p>
 </section>
-<section id="bloque-2.-caso-control-agregado-esoph" class="level2" data-number="19.4">
-<h2 data-number="19.4" class="anchored" data-anchor-id="bloque-2.-caso-control-agregado-esoph"><span class="header-section-number">19.4</span> Bloque 2. Caso-control agregado: <code>esoph</code></h2>
+<section id="bloque-2.-caso-control-agregado-esoph" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="bloque-2.-caso-control-agregado-esoph"><span class="header-section-number">20.4</span> Bloque 2. Caso-control agregado: <code>esoph</code></h2>
 <p>Estime OR de categorías de alcohol y tabaco ajustados por edad. Los factores se convirtieron a no ordenados para obtener comparaciones explícitas contra la primera categoría.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: explore antes de modelar.</span></span>
@@ -619,8 +655,8 @@ window.Quarto = {
 </ol>
 <p><strong>Sensibilidad.</strong> Ajuste <code>alcgp * tobgp + agegp</code>. Compare grados de libertad, coeficientes e intervalos con el modelo aditivo. No elija el modelo usando solo el menor valor <span class="math inline">\(p\)</span>: discuta soporte por celda y pregunta científica.</p>
 </section>
-<section id="bloque-3.-censura-y-kaplan-meier" class="level2" data-number="19.5">
-<h2 data-number="19.5" class="anchored" data-anchor-id="bloque-3.-censura-y-kaplan-meier"><span class="header-section-number">19.5</span> Bloque 3. Censura y Kaplan-Meier</h2>
+<section id="bloque-3.-censura-y-kaplan-meier" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="bloque-3.-censura-y-kaplan-meier"><span class="header-section-number">20.5</span> Bloque 3. Censura y Kaplan-Meier</h2>
 <p>Complete la tabla de seguimiento y estime supervivencia por sexo.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR</span></span>
@@ -653,8 +689,8 @@ window.Quarto = {
 <li>Distinga este tiempo hasta muerte de la supervivencia demográfica aparente entre censos de una población silvestre.</li>
 </ol>
 </section>
-<section id="bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" class="level2" data-number="19.6">
-<h2 data-number="19.6" class="anchored" data-anchor-id="bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad"><span class="header-section-number">19.6</span> Bloque 4. Cox: magnitud, diagnóstico y sensibilidad</h2>
+<section id="bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad"><span class="header-section-number">20.6</span> Bloque 4. Cox: magnitud, diagnóstico y sensibilidad</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fit_cox <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(</span>
@@ -691,12 +727,12 @@ window.Quarto = {
 <li>Compare el HR de sexo en la misma muestra antes y después de ECOG. ¿Qué amenaza aborda y qué confusión puede permanecer?</li>
 </ol>
 </section>
-<section id="síntesis" class="level2" data-number="19.7">
-<h2 data-number="19.7" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">19.7</span> Síntesis</h2>
+<section id="síntesis" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">20.7</span> Síntesis</h2>
 <p>Construya una tabla con RD, RR, IRR y OR del bloque 1; OR seleccionados e intervalos de <code>esoph</code>; <span class="math inline">\(S(365)\)</span> por sexo; y HR de Cox. Añada una columna que diga qué significa el denominador o la escala de cada medida.</p>
 <p>Escriba dos conclusiones separadas, una para <code>esoph</code> y otra para <code>lung</code>. Cada una debe contener magnitud, intervalo, diseño, supuesto crítico y límite de generalización.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -705,10 +741,10 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Auditoría.</strong> <code>esoph</code>: 88 filas, 200 casos y 775 controles. <code>lung</code>: 228 personas, 165 eventos y 63 censuras; hay faltantes en <code>inst</code>, <code>ph.ecog</code>, <code>ph.karno</code>, <code>pat.karno</code>, <code>meal.cal</code> y <code>wt.loss</code>, no en las variables básicas.</p>
-<p><strong>Cohorte.</strong> RD 0.120 (IC 0.036–0.204), RR 2.500 (1.305–4.789), IRR 2.904 (1.452–5.806) y OR 2.875 (1.371–6.028). Tasas: 0.254 y 0.087 eventos por persona-año. Con riesgos 0.75 y 0.30, OR = 7 frente a RR = 2.5.</p>
+<p><strong>Cohorte cerrada y registro abierto.</strong> RD 0.120 (IC 0.036–0.204), RR 2.500 (1.305–4.789), IRR 2.904 (1.452–5.806) y OR 2.875 (1.371–6.028). Tasas: 0.254 y 0.087 eventos por persona-año. Con riesgos 0.75 y 0.30, OR = 7 frente a RR = 2.5.</p>
 <p><strong><code>esoph</code>.</strong> Alcohol, referencias 0–39 g/día: OR 4.20 (2.57–6.85), 7.25 (4.15–12.67), 36.70 (17.26–78.06). Tabaco 30+ frente a 0–9: OR 5.16 (2.63–10.13). Devianza/gl = 1.083; la sensibilidad cuasibinomial da dispersión estimada 1.139.</p>
 <p><strong>Kaplan-Meier.</strong> Medianas: hombres 270 días (212–310), mujeres 426 (348–550). <span class="math inline">\(S(365)\)</span>: hombres 0.336 (0.261–0.433), mujeres 0.526 (0.421–0.658).</p>
 <p><strong>Cox.</strong> Edad HR 1.017 (0.999–1.036) por año; mujer frente a hombre HR 0.599 (0.431–0.831). Diagnóstico PH global: <span class="math inline">\(p\approx0.25\)</span>. En 227 filas completas, HR de sexo 0.603 antes y 0.575 después de ajustar por ECOG.</p>
@@ -794,11 +830,30 @@ window.Quarto = {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -812,8 +867,70 @@ window.Quarto = {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -827,6 +944,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -989,44 +1107,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1125,15 +1253,18 @@ window.Quarto = {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/practica03.html" class="pagination-link" aria-label="Práctica 3: Parcelas, cuadrantes e intercepción">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/practica05.html" class="pagination-link" aria-label="Práctica 5: Recursos e interacciones">
-        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1141,7 +1272,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Muestreo ecológico con R</p>
+<p>Muestreo en poblaciones biológicas</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

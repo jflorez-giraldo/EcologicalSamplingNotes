@@ -1,11 +1,34 @@
 ---
+references:
+  - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
+  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
+  - {"author":[{"family":"Henderson","given":"Peter A."},{"family":"Southwood","given":"T. R. E."}],"edition":"4","id":"henderson2016ecological","issued":{"date-parts":[[2016]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Ecological methods","type":"book"}
+  - {"DOI":"10.1201/9780429298899","author":[{"family":"Lohr","given":"Sharon L."}],"edition":"3","id":"lohr2022sampling","issued":{"date-parts":[[2022]]},"publisher":"CRC Press","publisher-place":"Boca Raton, FL","title":"Sampling: Design and analysis","title-short":"Sampling","type":"book"}
+  - {"edition":"3","editor":[{"family":"Gregg","given":"Michael B."}],"id":"gregg2008field","issued":{"date-parts":[[2008]]},"publisher":"Oxford University Press","publisher-place":"New York","title":"Field epidemiology","type":"book"}
+  - {"DOI":"10.18637/jss.v089.i01","author":[{"family":"Miller","given":"David L."},{"family":"Rexstad","given":"Eric"},{"family":"Thomas","given":"Len"},{"family":"Marshall","given":"Laura"},{"family":"Laake","given":"Jeffrey L."}],"container-title":"Journal of Statistical Software","id":"miller2019distance","issue":"1","issued":{"date-parts":[[2019]]},"page":"1-28","title":"Distance sampling in r","type":"article-journal","volume":"89"}
+lang: es
 title: "Métodos de censo por organismos y hábitats"
 subtitle: "Unidades, esfuerzo y límites de la observación"
 execute:
   enabled: true
 ---
 
-{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesión 2 · ¿Qué esfuerzo sostiene la tasa observada?
+
+**Laboratorio Python y R con rpy2.** Reconstruya la tasa por 100 cámara-días con los datos de `Distance`. Interprete por separado el intervalo por remuestreo de estaciones y la dispersión del modelo de Poisson. ¿Qué fuente de variación capta cada uno? Explique cómo una estación influyente cambia la tasa y qué información faltaría para estimar abundancia.
+:::
+
+El capítulo anterior trató un problema específico: estimar densidad cuando la
+detección disminuye con la distancia. En campo, esa situación convive con censos
+completos, conteos en puntos, transectos, cámaras, señales y organismos sésiles.
+Este capítulo ordena ese repertorio con una sola pregunta: ¿qué unidad de
+observación y qué esfuerzo sostienen el estimando? La secuencia va de organismos
+móviles a sésiles, de allí a los supuestos y al control de calidad, y termina con
+una tasa de eventos por cámara-día. El caso de las cámaras es especialmente útil
+porque separa tres cosas que suelen confundirse: eventos registrados, esfuerzo
+observado y abundancia desconocida.
 
 ## Del organismo observado al estimando
 
@@ -104,6 +127,11 @@ Una hoja de campo auditable conserva identificador, coordenadas, fecha y hora,
 observador, dispositivo, inicio y fin de funcionamiento, unidad del esfuerzo,
 taxonomía, regla de evento, datos originales y toda exclusión. Calibración doble,
 fotografías de referencia y revisitas permiten cuantificar errores de medición.
+
+El repertorio anterior se concreta en un caso con denominador explícito. Las
+cámaras registran eventos, no individuos, y el esfuerzo se mide en cámara-días.
+Esa separación permite estimar una tasa de eventos y, al mismo tiempo, mostrar por
+qué la tasa no se convierte automáticamente en abundancia.
 
 ## Aplicación real: eventos en estaciones de cámara
 
@@ -258,11 +286,25 @@ c(principal = tasa,
   sin_estacion_menor_esfuerzo = with(sin_menor_esfuerzo,
     100 * sum(eventos) / sum(dias)),
   media_no_ponderada = mean(estaciones$tasa100))
+
+data.frame(estacion = estaciones$Sample.Label[orden[1]],
+           eventos = estaciones$eventos[orden[1]],
+           dias = round(estaciones$dias[orden[1]], 2),
+           tasa100 = round(estaciones$tasa100[orden[1]], 1),
+           cambio_porcentual = 100 * (with(sin_mayor_tasa,
+             100 * sum(eventos) / sum(dias)) - tasa) / tasa)
 ```
 
-Excluir una estación no es una regla de limpieza: muestra dependencia de unidades
-particulares. La media no ponderada responde a otro estimando, la tasa de una
-estación promedio, y da el mismo peso a exposiciones muy distintas.
+La estación de mayor tasa en esta versión es B2: 1 394 eventos en 13,68
+cámara-días. Al retirarla, la tasa agregada pasa de 2 200,5 a 1 797,9 eventos por
+100 cámara-días, un descenso de 18,3%. Que una sola estación mueva casi una quinta
+parte del resultado muestra por qué la tasa agregada no es un parámetro estable
+del parque. Excluir una estación no es una regla de limpieza: muestra dependencia
+de unidades particulares. La media no ponderada, 2 187,9, responde a otro
+estimando —la tasa de una estación promedio— y da el mismo peso a exposiciones muy
+distintas.
+
+Para decidir entre las dos tasas, imagine dos sorteos. En el primero se elige un día de operación al azar entre todos los días registrados. En el segundo se elige una estación con igual probabilidad y luego un día dentro de ella. Si $d_j$ es el esfuerzo y $r_j$ la tasa de la estación, el primer sorteo pondera $r_j$ por $d_j/\sum_k d_k$ y el segundo por $1/J$. La cercanía numérica entre ambas tasas en este archivo podría desaparecer si las estaciones con mayor actividad fueran precisamente las que fallan antes. Revise los registros de funcionamiento antes de atribuir la diferencia a la fauna.
 
 ### Interpretación
 
@@ -300,6 +342,14 @@ necesitan esfuerzo y un modelo explícito de lo que representa un evento. En
 organismos sésiles, densidad, frecuencia y cobertura responden preguntas distintas.
 La incertidumbre debe usar la unidad de muestreo real y toda conclusión debe
 separar el proceso ecológico del proceso de observación.
+
+**Hacia el siguiente paso.** Este capítulo describió y comparó unidades sin
+asignar condiciones: el investigador observa lo que el sistema ofrece. El
+siguiente capítulo da el salto a la intervención y a la comparación causal. Allí
+la pregunta ya no es solo cuánto hay o a qué tasa ocurre, sino qué cambia cuando
+una condición se asigna deliberadamente. Esa transición exige distinguir
+selección de asignación, y es la puerta de entrada a los ensayos y a los sesgos
+que estudia la unidad siguiente.
 
 ## Actividad propuesta para el lector
 

@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Fundamentos estadísticos, métodos de campo y proyectos reproducibles para el estudio de poblaciones, comunidades e interacciones biológicas.">
 
-<title>18&nbsp; Práctica 3: Parcelas, cuadrantes e intercepción – Muestreo ecológico</title>
+<title>19&nbsp; Práctica 3: Parcelas, cuadrantes e intercepción – Muestreo en poblaciones biológicas</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,14 +76,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../chapters/practica02.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3fee61de2b36a07911a09d94e160f21d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d3b3b8266ffb05029a0c57108f7d0529.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f95d08478d6d2965eb675d4638296471.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c0aea8dca4d041ed563638369f28b19a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -144,17 +145,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica03.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica03.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -165,10 +166,10 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Muestreo ecológico</a> 
+      <a href="../">Muestreo en poblaciones biológicas</a> 
         <div class="sidebar-tools-main">
     <a href="../ecological-sampling.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
@@ -208,18 +209,15 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Catálogo de datos reales</span></a>
+ <span class="menu-text">Catálogo de datos</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte I — Fundamentos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1 — Del marco al estimador</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter01.html" class="sidebar-item-text sidebar-link">
@@ -242,13 +240,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte II — Métodos de campo</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unidad 2 — Parcelas y métodos de campo</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter03.html" class="sidebar-item-text sidebar-link">
@@ -271,46 +266,56 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte III — Estimación de poblaciones</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3 — Experimentos e intervenciones</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Remoción, captura-recaptura e índices de abundancia</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span></a>
+  <a href="../chapters/chapter08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estudios comparativos, intervenciones y sesgos</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte IV — Comparación y seguimiento</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4 — Selección y estudios transversales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estudios comparativos, intervenciones y sesgos</span></span></a>
+  <a href="../chapters/chapter08-transversal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Laboratorio transversal. Selección y prevalencia en NHANES</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5 — Cohortes, casos y controles y supervivencia</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter08-epidemiologia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Diseños epidemiológicos y tiempo hasta evento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseños epidemiológicos y tiempo hasta evento</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6 — Poblaciones, detección y dinámica</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,104 +324,98 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monitoreo ecológico y análisis de tendencias</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Remoción, captura-recaptura e índices de abundancia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ocupación y detección imperfecta</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte V — Poblaciones y comunidades</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7 — Comunidades y utilización de recursos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/chapter10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Demografía y dinámica poblacional</span></span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Riqueza, diversidad y composición de comunidades</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8 — Interacciones y proyecto integrador</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter11-interacciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Uso de recursos e interacciones ecológicas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Parte VI — Síntesis</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/chapter12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Proyecto completo de muestreo ecológico</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Proyecto completo de muestreo ecológico</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Prácticas</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Prácticas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Práctica 1: Planificación, calibración y multiplicidad</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 1: Planificación, calibración y multiplicidad</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica03.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/practica05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Práctica 5: Recursos e interacciones</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
- <span class="menu-text">Material complementario</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Material complementario</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix.html" class="sidebar-item-text sidebar-link">
@@ -437,27 +436,28 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#presentación" id="toc-presentación" class="nav-link active" data-scroll-target="#presentación"><span class="header-section-number">18.1</span> Presentación</a></li>
-  <li><a href="#bloque-0.-arranque-autocontenido" id="toc-bloque-0.-arranque-autocontenido" class="nav-link" data-scroll-target="#bloque-0.-arranque-autocontenido"><span class="header-section-number">18.2</span> Bloque 0. Arranque autocontenido</a></li>
-  <li><a href="#bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia" id="toc-bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia" class="nav-link" data-scroll-target="#bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia"><span class="header-section-number">18.3</span> Bloque 1. MAS de hectáreas: densidad, total y frecuencia</a></li>
-  <li><a href="#bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real" id="toc-bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real" class="nav-link" data-scroll-target="#bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real"><span class="header-section-number">18.4</span> Bloque 2. Repetición: las fórmulas describen la incertidumbre real</a></li>
-  <li><a href="#bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando" id="toc-bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando" class="nav-link" data-scroll-target="#bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando"><span class="header-section-number">18.5</span> Bloque 3. Soporte y orientación: cortar el espacio cambia el estimando</a></li>
-  <li><a href="#bloque-4.-cobertura-por-intercepción-transectos-y-puntos" id="toc-bloque-4.-cobertura-por-intercepción-transectos-y-puntos" class="nav-link" data-scroll-target="#bloque-4.-cobertura-por-intercepción-transectos-y-puntos"><span class="header-section-number">18.6</span> Bloque 4. Cobertura por intercepción: transectos y puntos</a></li>
-  <li><a href="#bloque-5.-diseños-y-origen-de-la-cuadrícula" id="toc-bloque-5.-diseños-y-origen-de-la-cuadrícula" class="nav-link" data-scroll-target="#bloque-5.-diseños-y-origen-de-la-cuadrícula"><span class="header-section-number">18.7</span> Bloque 5. Diseños y origen de la cuadrícula</a></li>
-  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">18.8</span> Síntesis y comprobación</a></li>
+  <li><a href="#presentación" id="toc-presentación" class="nav-link active" data-scroll-target="#presentación"><span class="header-section-number">19.1</span> Presentación</a></li>
+  <li><a href="#bloque-0.-arranque-autocontenido" id="toc-bloque-0.-arranque-autocontenido" class="nav-link" data-scroll-target="#bloque-0.-arranque-autocontenido"><span class="header-section-number">19.2</span> Bloque 0. Arranque autocontenido</a></li>
+  <li><a href="#bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia" id="toc-bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia" class="nav-link" data-scroll-target="#bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia"><span class="header-section-number">19.3</span> Bloque 1. MAS de hectáreas: densidad, total y frecuencia</a></li>
+  <li><a href="#bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real" id="toc-bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real" class="nav-link" data-scroll-target="#bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real"><span class="header-section-number">19.4</span> Bloque 2. Repetición: las fórmulas describen la incertidumbre real</a></li>
+  <li><a href="#bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando" id="toc-bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando" class="nav-link" data-scroll-target="#bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando"><span class="header-section-number">19.5</span> Bloque 3. Soporte y orientación: cortar el espacio cambia el estimando</a></li>
+  <li><a href="#laboratorio-espacial.-dependencia-entre-parcelas-contiguas" id="toc-laboratorio-espacial.-dependencia-entre-parcelas-contiguas" class="nav-link" data-scroll-target="#laboratorio-espacial.-dependencia-entre-parcelas-contiguas"><span class="header-section-number">19.6</span> Laboratorio espacial. Dependencia entre parcelas contiguas</a></li>
+  <li><a href="#bloque-4.-cobertura-por-intercepción-transectos-y-puntos" id="toc-bloque-4.-cobertura-por-intercepción-transectos-y-puntos" class="nav-link" data-scroll-target="#bloque-4.-cobertura-por-intercepción-transectos-y-puntos"><span class="header-section-number">19.7</span> Bloque 4. Cobertura por intercepción: transectos y puntos</a></li>
+  <li><a href="#bloque-5.-diseños-y-origen-de-la-cuadrícula" id="toc-bloque-5.-diseños-y-origen-de-la-cuadrícula" class="nav-link" data-scroll-target="#bloque-5.-diseños-y-origen-de-la-cuadrícula"><span class="header-section-number">19.8</span> Bloque 5. Diseños y origen de la cuadrícula</a></li>
+  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">19.9</span> Síntesis y comprobación</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica03.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/practica01.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../chapters/practica03.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></h1>
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 3: Parcelas, cuadrantes e intercepción</span></h1>
 <p class="subtitle lead">Densidad, frecuencia y cobertura en R</p>
 </div>
 
@@ -475,15 +475,50 @@ window.Quarto = {
 </header>
 
 
-<section id="presentación" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="presentación"><span class="header-section-number">18.1</span> Presentación</h2>
-<p>Esta práctica trabaja con el censo de árboles de Barro Colorado (<code>vegan::BCI</code> y <code>vegan::BCI.env</code>), las mismas 50 hectáreas del capítulo 3, y con una pequeña red simulada de transectos para ejercitar la cobertura por intercepción (el censo no contiene longitudes de línea). El documento es autocontenido: construye todos los objetos que necesita, por lo que se resuelve en una sesión nueva de R sin depender del resto del capítulo.</p>
-<p><strong>Materiales.</strong> Una instalación de R con el paquete <code>vegan</code>. No se requieren otros paquetes.</p>
+<div class="chapter-actions" aria-label="Recursos del capítulo">
+  <a class="chapter-action" href="../notebooks/qmd/practica03.qmd" download="">
+    <i class="bi bi-file-earmark-code" aria-hidden="true"></i>
+    <span>Descargar QMD</span>
+  </a>
+  <a class="chapter-action" href="../notebooks/ipynb/practica03.ipynb" download="">
+    <i class="bi bi-journal-code" aria-hidden="true"></i>
+    <span>IPYNB · R</span>
+  </a>
+  <a class="chapter-action" href="../notebooks/python/practica03.ipynb" download="">
+    <i class="bi bi-journal-code" aria-hidden="true"></i>
+    <span>IPYNB · Python + rpy2</span>
+  </a>
+  <a class="chapter-action chapter-action-pdf" href="../ecological-sampling.pdf" download="">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+    <span>Descargar libro en PDF</span>
+  </a>
+</div>
+
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Sesión 2 · ¿Qué unidad aporta información independiente?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Laboratorio Python y R con rpy2.</strong> Calcule la dispersión de tallos entre parcelas de BCI. Distinga parcelas, puntos y líneas antes de comparar sus denominadores de cobertura.</p>
+</div>
+</div>
+</div>
+<section id="presentación" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="presentación"><span class="header-section-number">19.1</span> Presentación</h2>
+<p>Esta práctica trabaja con el censo de árboles de Barro Colorado (<code>vegan::BCI</code> y <code>vegan::BCI.env</code>), las mismas 50 hectáreas del capítulo de parcelas, y con una pequeña red simulada de transectos para ejercitar la cobertura por intercepción (el censo no contiene longitudes de línea). El documento es autocontenido: construye todos los objetos que necesita, por lo que se resuelve en una sesión nueva de R sin depender del resto del capítulo.</p>
+<p><strong>Materiales.</strong> El núcleo requiere <code>vegan</code>. La extensión espacial utiliza <code>sf</code>, <code>spdep</code>.</p>
 <p><strong>Cómo trabajar.</strong> La práctica es de construcción guiada: el código de cada bloque está incompleto. Los huecos están marcados con <code># COMPLETAR</code> y, en el texto, con <code>____</code> dentro del código. Debe reemplazarlos por la expresión correcta, ejecutar el bloque y comprobar contra el cuadro de comprobación (colapsado, al final). Después trace las gráficas pedidas (escríbalas usted mismo), responda las preguntas de análisis y resuelva la tarea de exploración de cada bloque, que exige modificar y volver a ejecutar. En la entrega incluya el código completado, las gráficas y las respuestas.</p>
 <p><strong>Convención del texto.</strong> Se usa <code>#&gt;</code> para la salida de R. Las semillas están fijadas para que sus resultados coincidan con la comprobación. Recuerde, de la teoría, tres advertencias que volverán aquí: el soporte forma parte del estimando, la frecuencia depende de la unidad de muestreo y la réplica es la unidad con probabilidad de inclusión (la parcela o el transecto), no cada individuo ni cada metro.</p>
 </section>
-<section id="bloque-0.-arranque-autocontenido" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="bloque-0.-arranque-autocontenido"><span class="header-section-number">18.2</span> Bloque 0. Arranque autocontenido</h2>
+<section id="bloque-0.-arranque-autocontenido" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="bloque-0.-arranque-autocontenido"><span class="header-section-number">19.2</span> Bloque 0. Arranque autocontenido</h2>
 <p>Construya el marco y las verdades poblacionales. Este bloque está completo; ejecútelo y verifique los valores.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Marco espacial de Barro Colorado: conteos por hectárea y hábitat.</span></span>
@@ -540,8 +575,8 @@ window.Quarto = {
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia"><span class="header-section-number">18.3</span> Bloque 1. MAS de hectáreas: densidad, total y frecuencia</h2>
+<section id="bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="bloque-1.-mas-de-hectáreas-densidad-total-y-frecuencia"><span class="header-section-number">19.3</span> Bloque 1. MAS de hectáreas: densidad, total y frecuencia</h2>
 <p>Seleccione un MAS de <span class="math inline">\(n=15\)</span> hectáreas y estime la densidad de tallos, el total extendido por el área del dominio y la frecuencia de presencia de la especie focal, con su EE (incluya la corrección por población finita) y su intervalo con <span class="math inline">\(t_{14}\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: MAS de n = 15 hectáreas entre las 50 del marco.</span></span>
@@ -581,8 +616,8 @@ window.Quarto = {
 </ol>
 <p><strong>Tarea de exploración.</strong> Construya el intervalo del 95 % de la frecuencia restringiéndolo al rango natural <span class="math inline">\([0, 1]\)</span> con <code>pmin(1, pmax(0, ...))</code>. ¿Se recorta en esta realización? Después repita todo el bloque con una semilla nueva (<code>set.seed(3413)</code>) y anote cuánto se mueven la densidad y la frecuencia entre las dos muestras del mismo diseño.</p>
 </section>
-<section id="bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real" class="level2" data-number="18.4">
-<h2 data-number="18.4" class="anchored" data-anchor-id="bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real"><span class="header-section-number">18.4</span> Bloque 2. Repetición: las fórmulas describen la incertidumbre real</h2>
+<section id="bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="bloque-2.-repetición-las-fórmulas-describen-la-incertidumbre-real"><span class="header-section-number">19.4</span> Bloque 2. Repetición: las fórmulas describen la incertidumbre real</h2>
 <p>Repita el diseño 2000 veces sobre el censo y compruebe que el EE de la fórmula coincide con la variación real del estimador.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: est y se de cada realización del MAS de n = 15 hectáreas.</span></span>
@@ -622,8 +657,8 @@ window.Quarto = {
 </ol>
 <p><strong>Tarea de exploración.</strong> (a) Repita la repetición estimando la <em>frecuencia</em> focal en lugar de la densidad (semilla 3407): calcule sesgo, DE, RMSE y cobertura del indicador binario y explique por qué la cobertura puede superar el 93 % de la densidad. (b) Repita la repetición de la densidad con <span class="math inline">\(n=30\)</span> (semilla 3412) y compare RMSE y <code>SE_medio</code> con los de <span class="math inline">\(n=15\)</span>: ¿cuánto se reduce la incertidumbre al duplicar la muestra y coincide con <span class="math inline">\(\sqrt{15/30}\)</span>?</p>
 </section>
-<section id="bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando" class="level2" data-number="18.5">
-<h2 data-number="18.5" class="anchored" data-anchor-id="bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando"><span class="header-section-number">18.5</span> Bloque 3. Soporte y orientación: cortar el espacio cambia el estimando</h2>
+<section id="bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="bloque-3.-soporte-y-orientación-cortar-el-espacio-cambia-el-estimando"><span class="header-section-number">19.5</span> Bloque 3. Soporte y orientación: cortar el espacio cambia el estimando</h2>
 <p>Cambie el soporte agregando celdas contiguas con <code>agrupar()</code> y describa cómo cambian densidad, varianza entre unidades y frecuencia de la especie focal al pasar de 1 ha a 2 y 4 ha y al girar la orientación.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: para cada geometría (alto x ancho en hectáreas) normalice por el</span></span>
@@ -660,44 +695,107 @@ window.Quarto = {
 </ol>
 <p><strong>Tarea de exploración.</strong> Añada la geometría 2×2 (bloques de 4 ha) con <code>agrupar(M_tallos, 2, 2)</code>: reporte unidades, densidad, varianza y frecuencia. ¿Dónde cae frente a las bandas 1×4 y 4×1? Comente qué pasaría con la varianza si el bloque fuera todavía mayor y qué implicaría para la detección de parches.</p>
 </section>
-<section id="bloque-4.-cobertura-por-intercepción-transectos-y-puntos" class="level2" data-number="18.6">
-<h2 data-number="18.6" class="anchored" data-anchor-id="bloque-4.-cobertura-por-intercepción-transectos-y-puntos"><span class="header-section-number">18.6</span> Bloque 4. Cobertura por intercepción: transectos y puntos</h2>
+<section id="laboratorio-espacial.-dependencia-entre-parcelas-contiguas" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="laboratorio-espacial.-dependencia-entre-parcelas-contiguas"><span class="header-section-number">19.6</span> Laboratorio espacial. Dependencia entre parcelas contiguas</h2>
+<p>Sobre el censo completo de BCI, examine si las parcelas vecinas tienen conteos similares. Cada celda representa una hectárea y el norte queda arriba. Use las coordenadas UTM en metros, zona 17 norte, con WGS84 como referencia de trabajo. No asigne estas coordenadas a los transectos simulados.</p>
+<p>Compare vecindad por lado (100 m) y por lado o esquina (hasta 141,42 m). Los umbrales de 101 y 142 m incluyen las distancias previstas sin alcanzar la siguiente fila de parcelas. Los pesos de cada fila suman uno. El estadístico I de Moran compara la asociación entre conteos estandarizados y el promedio de sus vecinos. Las 999 permutaciones contrastan asociación positiva al reasignar los conteos sobre el mismo marco.</p>
+<p>Ejecute primero el bloque 0. El notebook de Python usa estos paquetes mediante <code>rpy2</code>. Sin ellos, la edición del libro muestra la figura de referencia.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>paquetes_geo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sf"</span>, <span class="st">"spdep"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">vapply</span>(paquetes_geo, requireNamespace, <span class="fu">logical</span>(<span class="dv">1</span>), <span class="at">quietly =</span> <span class="cn">TRUE</span>))) {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">3206</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  p_geo <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>(marco, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"UTM.EW"</span>, <span class="st">"UTM.NS"</span>), <span class="at">crs =</span> <span class="dv">32617</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  xy_geo <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_coordinates</span>(p_geo)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Las distancias de 100 y 141.42 m distinguen lados y diagonales.</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  vecinos <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="at">lado =</span> <span class="dv">101</span>, <span class="at">diagonal =</span> <span class="dv">142</span>), <span class="cf">function</span>(limite) {</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    nb <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">dnearneigh</span>(xy_geo, <span class="dv">0</span>, limite)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stopifnot</span>(<span class="fu">all</span>(spdep<span class="sc">::</span><span class="fu">card</span>(nb) <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    spdep<span class="sc">::</span><span class="fu">nb2listw</span>(nb, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  moran_geo <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">vapply</span>(vecinos, <span class="cf">function</span>(w) {</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    prueba <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">moran.mc</span>(marco<span class="sc">$</span>tallos, w, <span class="at">nsim =</span> <span class="dv">999</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>                              <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">I =</span> <span class="fu">unname</span>(prueba<span class="sc">$</span>statistic), <span class="at">p =</span> prueba<span class="sc">$</span>p.value,</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">pares =</span> <span class="fu">sum</span>(spdep<span class="sc">::</span><span class="fu">card</span>(w<span class="sc">$</span>neighbours))<span class="sc">/</span><span class="dv">2</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  }, <span class="fu">numeric</span>(<span class="dv">3</span>)))</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">all</span>(moran_geo[, <span class="st">"pares"</span>] <span class="sc">==</span> <span class="fu">c</span>(<span class="dv">85</span>, <span class="dv">157</span>)))</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">round</span>(moran_geo, <span class="dv">3</span>))</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  z_geo <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(marco<span class="sc">$</span>tallos))</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  lag_geo <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">lag.listw</span>(vecinos<span class="sc">$</span>lado, z_geo)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  op_geo <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  pal <span class="ot">&lt;-</span> <span class="fu">hcl.colors</span>(<span class="dv">5</span>, <span class="st">"YlGnBu"</span>, <span class="at">rev =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  clase <span class="ot">&lt;-</span> <span class="fu">cut</span>(z_geo, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span>.<span class="dv">5</span>, .<span class="dv">5</span>, <span class="dv">1</span>, <span class="cn">Inf</span>))</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(marco<span class="sc">$</span>x, marco<span class="sc">$</span>y, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">ann =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlim =</span> <span class="fu">c</span>(.<span class="dv">5</span>, <span class="fl">10.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">5</span>, <span class="fl">5.5</span>))</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rect</span>(marco<span class="sc">$</span>x<span class="fl">-.48</span>, marco<span class="sc">$</span>y<span class="fl">-.48</span>, marco<span class="sc">$</span>x<span class="fl">+.48</span>, marco<span class="sc">$</span>y<span class="fl">+.48</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> pal[clase], <span class="at">border =</span> <span class="cn">NA</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text</span>(marco<span class="sc">$</span>x, marco<span class="sc">$</span>y, marco<span class="sc">$</span>tallos, <span class="at">cex =</span> .<span class="dv">72</span>,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">ifelse</span>(<span class="fu">as.integer</span>(clase) <span class="sc">&gt;</span> <span class="dv">3</span>, <span class="st">"white"</span>, <span class="st">"black"</span>))</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">title</span>(<span class="at">main =</span> <span class="st">"Tallos por hectárea"</span>)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(z_geo, lag_geo, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#006D77"</span>, <span class="at">xlab =</span> <span class="st">"Tallos estandarizados"</span>,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">ylab =</span> <span class="st">"Media de vecinos por lado"</span>, <span class="at">main =</span> <span class="st">"Diagrama de Moran"</span>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="dv">0</span>, moran_geo[<span class="st">"lado"</span>, <span class="st">"I"</span>], <span class="at">col =</span> <span class="st">"#BB4937"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">par</span>(op_geo)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">isTRUE</span>(<span class="fu">getOption</span>(<span class="st">"knitr.in.progress"</span>)) <span class="sc">&amp;&amp;</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>           <span class="fu">file.exists</span>(<span class="st">"resources/figures/practica03-espacial.png"</span>)) {</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">asis_output</span>(<span class="fu">paste0</span>(</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="sc">\n\n</span><span class="st">![Tallos por hectárea y diagrama de Moran]"</span>,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(../resources/figures/practica03-espacial.png)</span><span class="sc">\n\n</span><span class="st">"</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Para el laboratorio espacial instale"</span>, <span class="fu">paste</span>(paquetes_geo, <span class="at">collapse =</span> <span class="st">", "</span>))</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../resources/figures/practica03-espacial.png" class="img-fluid figure-img"></p>
+<figcaption>Tallos por hectárea y diagrama de Moran</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Al pasar de 85 a 157 pares de vecinos, I disminuye de 0,450 a 0,282. Los valores de p por permutación son 0,001 y 0,002. El patrón positivo persiste, aunque su magnitud depende de la escala. La recta del gráfico corresponde a la vecindad por lado. Los colores más oscuros indican más tallos.</p>
+<p><strong>Decisión de campo.</strong> Señale un sector con parcelas contiguas de alta densidad y plantee cómo distribuiría 15 visitas. Compare su propuesta con la práctica 2. Explique por qué el patrón del censo no invalida la varianza de diseño del MAS ni identifica por sí solo un proceso de dispersión.</p>
+</section>
+<section id="bloque-4.-cobertura-por-intercepción-transectos-y-puntos" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="bloque-4.-cobertura-por-intercepción-transectos-y-puntos"><span class="header-section-number">19.7</span> Bloque 4. Cobertura por intercepción: transectos y puntos</h2>
 <p>La cobertura se mide por línea (longitud ocupada) y por puntos. En ambos casos la réplica es la línea o el transecto, no cada metro ni cada punto.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: cinco transectos con longitud L_i y longitud ocupada l_i por la</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># especie focal. Estime la cobertura como cociente de totales y como media de</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># razones, con su EE y su intervalo usando el transecto como réplica.</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3404</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>transectos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">linea =</span> <span class="fu">seq_len</span>(<span class="dv">5</span>),</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">L =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>),</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">l =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>) <span class="sc">*</span> (<span class="fl">0.28</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="fl">0.03</span>)))</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>transectos</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>C_R <span class="ot">&lt;-</span> ____                  <span class="co"># sum(l) / sum(L)</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>C_U <span class="ot">&lt;-</span> ____                  <span class="co"># mean(l / L)</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>EE_U <span class="ot">&lt;-</span> ____                 <span class="co"># sd(l / L) / sqrt(nrow(transectos))</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>IC_U <span class="ot">&lt;-</span> C_U <span class="sc">+</span> <span class="fu">qt</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>), <span class="fu">nrow</span>(transectos) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> EE_U</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cobertura_cociente =</span> C_R, <span class="at">cobertura_media =</span> C_U,</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">EE_media =</span> EE_U, <span class="at">LI =</span> IC_U[<span class="dv">1</span>], <span class="at">LS =</span> IC_U[<span class="dv">2</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: cinco transectos con longitud L_i y longitud ocupada l_i por la</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># especie focal. Estime la cobertura como cociente de totales y como media de</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># razones, con su EE y su intervalo usando el transecto como réplica.</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3404</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>transectos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">linea =</span> <span class="fu">seq_len</span>(<span class="dv">5</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">L =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">l =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>) <span class="sc">*</span> (<span class="fl">0.28</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="fl">0.03</span>)))</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>transectos</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>C_R <span class="ot">&lt;-</span> ____                  <span class="co"># sum(l) / sum(L)</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>C_U <span class="ot">&lt;-</span> ____                  <span class="co"># mean(l / L)</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>EE_U <span class="ot">&lt;-</span> ____                 <span class="co"># sd(l / L) / sqrt(nrow(transectos))</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>IC_U <span class="ot">&lt;-</span> C_U <span class="sc">+</span> <span class="fu">qt</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>), <span class="fu">nrow</span>(transectos) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> EE_U</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cobertura_cociente =</span> C_R, <span class="at">cobertura_media =</span> C_U,</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">EE_media =</span> EE_U, <span class="at">LI =</span> IC_U[<span class="dv">1</span>], <span class="at">LS =</span> IC_U[<span class="dv">2</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: en intercepción por puntos se bajan 80 puntos y cada uno cae o no</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sobre la especie (simulación con semilla). Estime la cobertura con el EE</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># binomial y un intervalo de Wald.</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3406</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>puntos <span class="ot">&lt;-</span> <span class="dv">80</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>hits <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">rbinom</span>(puntos, <span class="dv">1</span>, <span class="fl">0.15</span>))</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>C_p <span class="ot">&lt;-</span> ____                  <span class="co"># hits / puntos</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>EE_bin <span class="ot">&lt;-</span> ____               <span class="co"># sqrt(C_p * (1 - C_p) / puntos)</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>IC_wald <span class="ot">&lt;-</span> C_p <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> EE_bin</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cobertura =</span> C_p, <span class="at">EE_binomial =</span> EE_bin, <span class="at">LI =</span> IC_wald[<span class="dv">1</span>], <span class="at">LS =</span> IC_wald[<span class="dv">2</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: en intercepción por puntos se bajan 80 puntos y cada uno cae o no</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sobre la especie (simulación con semilla). Estime la cobertura con el EE</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># binomial y un intervalo de Wald.</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3406</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>puntos <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>hits <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">rbinom</span>(puntos, <span class="dv">1</span>, <span class="fl">0.15</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>C_p <span class="ot">&lt;-</span> ____                  <span class="co"># hits / puntos</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>EE_bin <span class="ot">&lt;-</span> ____               <span class="co"># sqrt(C_p * (1 - C_p) / puntos)</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>IC_wald <span class="ot">&lt;-</span> C_p <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> EE_bin</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cobertura =</span> C_p, <span class="at">EE_binomial =</span> EE_bin, <span class="at">LI =</span> IC_wald[<span class="dv">1</span>], <span class="at">LS =</span> IC_wald[<span class="dv">2</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Gráfica.</strong> Escriba un barplot de la cobertura por transecto (<code>transectos$l / transectos$L</code>) con una línea horizontal en <code>C_U</code> y rótulos por línea.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: barplot de la proporción ocupada por transecto y su línea en C_U.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: barplot de la proporción ocupada por transecto y su línea en C_U.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Preguntas de análisis.</strong></p>
 <ol type="1">
@@ -707,82 +805,82 @@ window.Quarto = {
 </ol>
 <p><strong>Tarea de exploración.</strong> Convierta los 80 puntos en diez líneas de ocho puntos con presencia agrupada (semilla 3409): calcule la proporción global y la media de las proporciones por línea, junto con su EE (<code>sd(...) / sqrt(10)</code>). Compárela con el <code>EE_bin</code> de la cobertura global y explique cuál describe mejor la incertidumbre cuando la línea es la réplica.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: semilla 3409, matriz 10 x 8 con agregación por líneas; C_global,</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># C_linea = media de (hits/8), EE_linea = sd(hits/8)/sqrt(10).</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: semilla 3409, matriz 10 x 8 con agregación por líneas; C_global,</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># C_linea = media de (hits/8), EE_linea = sd(hits/8)/sqrt(10).</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="bloque-5.-diseños-y-origen-de-la-cuadrícula" class="level2" data-number="18.7">
-<h2 data-number="18.7" class="anchored" data-anchor-id="bloque-5.-diseños-y-origen-de-la-cuadrícula"><span class="header-section-number">18.7</span> Bloque 5. Diseños y origen de la cuadrícula</h2>
+<section id="bloque-5.-diseños-y-origen-de-la-cuadrícula" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="bloque-5.-diseños-y-origen-de-la-cuadrícula"><span class="header-section-number">19.8</span> Bloque 5. Diseños y origen de la cuadrícula</h2>
 <p>Compare con 12 hectáreas un MAS con dos criterios de estratificación previa y evalúe la sensibilidad de una teselación de 2×2 ha al origen.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: estimador estratificado ponderado por W_h = N_h / N.</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>evaluar_estrat <span class="ot">&lt;-</span> <span class="cf">function</span>(grupo, Nh_gr, nh_local) {</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  por_h <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(nh_local), <span class="cf">function</span>(h) {</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    u <span class="ot">&lt;-</span> marco<span class="sc">$</span>tallos[grupo <span class="sc">==</span> h]</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    n_h <span class="ot">&lt;-</span> <span class="fu">unname</span>(nh_local[h])</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    z <span class="ot">&lt;-</span> <span class="fu">sample</span>(u, n_h)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">h =</span> h, <span class="at">media =</span> ____,             <span class="co"># mean(z)</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">var =</span> ____)                      <span class="co"># (1 - n_h / length(u)) * var(z) / n_h</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  }))</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  W <span class="ot">&lt;-</span> ____                            <span class="co"># Nh_gr[por_h[, "h"]] / sum(Nh_gr)</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">est =</span> <span class="fu">sum</span>(W <span class="sc">*</span> <span class="fu">as.numeric</span>(por_h[, <span class="st">"media"</span>])),</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(W<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">as.numeric</span>(por_h[, <span class="st">"var"</span>]))))</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Criterio (a): OldLow frente a Otros (26 y 24 hectáreas), 6 + 6 observaciones.</span></span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>estrato_a <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(marco<span class="sc">$</span>Habitat <span class="sc">==</span> <span class="st">"OldLow"</span>, <span class="st">"OldLow"</span>, <span class="st">"Otros"</span>)</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>Nh_a <span class="ot">&lt;-</span> <span class="fu">table</span>(estrato_a)</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>nh_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">OldLow =</span> <span class="dv">6</span>, <span class="at">Otros =</span> <span class="dv">6</span>)</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3403</span>)</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>mas12 <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(B, {</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">sample</span>(marco<span class="sc">$</span>tallos, <span class="dv">12</span>)</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">est =</span> ____,                        <span class="co"># mean(z)</span></span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> ____)                         <span class="co"># sqrt((1 - 12 / N) * var(z) / 12)</span></span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>est_oldlow <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(B, <span class="fu">evaluar_estrat</span>(estrato_a, Nh_a, nh_a)))</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Criterio (b): Young (2 ha) frente a Resto, 2 + 10 observaciones.</span></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3405</span>)</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>estrato_b <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(marco<span class="sc">$</span>Habitat <span class="sc">==</span> <span class="st">"Young"</span>, <span class="st">"Young"</span>, <span class="st">"Resto"</span>)</span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>Nh_b <span class="ot">&lt;-</span> <span class="fu">table</span>(estrato_b)</span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>nh_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Young =</span> <span class="dv">2</span>, <span class="at">Resto =</span> <span class="dv">10</span>)</span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>est_young <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(B, <span class="fu">evaluar_estrat</span>(estrato_b, Nh_b, nh_b)))</span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Cada realización usa 12 hectáreas: el intervalo de cobertura usa df = 11.</span></span>
-<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>metricas_disenos <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">MAS =</span> <span class="fu">metricas_evaluacion</span>(mas12, <span class="fu">mean</span>(marco<span class="sc">$</span>tallos), <span class="at">df =</span> ____),  <span class="co"># 11</span></span>
-<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">Estrat_OldLow =</span> <span class="fu">metricas_evaluacion</span>(est_oldlow, <span class="fu">mean</span>(marco<span class="sc">$</span>tallos), <span class="at">df =</span> <span class="dv">11</span>),</span>
-<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">Estrat_Young =</span> <span class="fu">metricas_evaluacion</span>(est_young, <span class="fu">mean</span>(marco<span class="sc">$</span>tallos), <span class="at">df =</span> <span class="dv">11</span>)</span>
-<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(metricas_disenos, <span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: estimador estratificado ponderado por W_h = N_h / N.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>evaluar_estrat <span class="ot">&lt;-</span> <span class="cf">function</span>(grupo, Nh_gr, nh_local) {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  por_h <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(nh_local), <span class="cf">function</span>(h) {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    u <span class="ot">&lt;-</span> marco<span class="sc">$</span>tallos[grupo <span class="sc">==</span> h]</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    n_h <span class="ot">&lt;-</span> <span class="fu">unname</span>(nh_local[h])</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    z <span class="ot">&lt;-</span> <span class="fu">sample</span>(u, n_h)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">h =</span> h, <span class="at">media =</span> ____,             <span class="co"># mean(z)</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">var =</span> ____)                      <span class="co"># (1 - n_h / length(u)) * var(z) / n_h</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  W <span class="ot">&lt;-</span> ____                            <span class="co"># Nh_gr[por_h[, "h"]] / sum(Nh_gr)</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">est =</span> <span class="fu">sum</span>(W <span class="sc">*</span> <span class="fu">as.numeric</span>(por_h[, <span class="st">"media"</span>])),</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(W<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">as.numeric</span>(por_h[, <span class="st">"var"</span>]))))</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Criterio (a): OldLow frente a Otros (26 y 24 hectáreas), 6 + 6 observaciones.</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>estrato_a <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(marco<span class="sc">$</span>Habitat <span class="sc">==</span> <span class="st">"OldLow"</span>, <span class="st">"OldLow"</span>, <span class="st">"Otros"</span>)</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>Nh_a <span class="ot">&lt;-</span> <span class="fu">table</span>(estrato_a)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>nh_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">OldLow =</span> <span class="dv">6</span>, <span class="at">Otros =</span> <span class="dv">6</span>)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3403</span>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>mas12 <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(B, {</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">sample</span>(marco<span class="sc">$</span>tallos, <span class="dv">12</span>)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">est =</span> ____,                        <span class="co"># mean(z)</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> ____)                         <span class="co"># sqrt((1 - 12 / N) * var(z) / 12)</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>est_oldlow <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(B, <span class="fu">evaluar_estrat</span>(estrato_a, Nh_a, nh_a)))</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Criterio (b): Young (2 ha) frente a Resto, 2 + 10 observaciones.</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3405</span>)</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>estrato_b <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(marco<span class="sc">$</span>Habitat <span class="sc">==</span> <span class="st">"Young"</span>, <span class="st">"Young"</span>, <span class="st">"Resto"</span>)</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>Nh_b <span class="ot">&lt;-</span> <span class="fu">table</span>(estrato_b)</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>nh_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Young =</span> <span class="dv">2</span>, <span class="at">Resto =</span> <span class="dv">10</span>)</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>est_young <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(B, <span class="fu">evaluar_estrat</span>(estrato_b, Nh_b, nh_b)))</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Cada realización usa 12 hectáreas: el intervalo de cobertura usa df = 11.</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>metricas_disenos <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">MAS =</span> <span class="fu">metricas_evaluacion</span>(mas12, <span class="fu">mean</span>(marco<span class="sc">$</span>tallos), <span class="at">df =</span> ____),  <span class="co"># 11</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">Estrat_OldLow =</span> <span class="fu">metricas_evaluacion</span>(est_oldlow, <span class="fu">mean</span>(marco<span class="sc">$</span>tallos), <span class="at">df =</span> <span class="dv">11</span>),</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">Estrat_Young =</span> <span class="fu">metricas_evaluacion</span>(est_young, <span class="fu">mean</span>(marco<span class="sc">$</span>tallos), <span class="at">df =</span> <span class="dv">11</span>)</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(metricas_disenos, <span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Gráfica.</strong> Escriba el boxplot de la densidad estimada bajo los tres diseños con la línea de la verdad y su leyenda.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: boxplot de mas12, est_oldlow y est_young y línea del censo.</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="at">MAS =</span> mas12[, <span class="st">"est"</span>], <span class="at">OldLow =</span> est_oldlow[, <span class="st">"est"</span>],</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">Young =</span> est_young[, <span class="st">"est"</span>]),</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#90a955"</span>, <span class="st">"#386641"</span>),</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Densidad estimada (tallos/ha)"</span>, <span class="at">las =</span> <span class="dv">2</span>)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> ____, <span class="at">lty =</span> <span class="dv">2</span>)              <span class="co"># media del censo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: boxplot de mas12, est_oldlow y est_young y línea del censo.</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="at">MAS =</span> mas12[, <span class="st">"est"</span>], <span class="at">OldLow =</span> est_oldlow[, <span class="st">"est"</span>],</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">Young =</span> est_young[, <span class="st">"est"</span>]),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#90a955"</span>, <span class="st">"#386641"</span>),</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Densidad estimada (tallos/ha)"</span>, <span class="at">las =</span> <span class="dv">2</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> ____, <span class="at">lty =</span> <span class="dv">2</span>)              <span class="co"># media del censo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: para bloques de 2 x 2 ha el origen decide cuántas celdas completas</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># quedan (8 o 10). Calcule la desviación de la densidad frente al censo para los</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># cuatro orígenes posibles.</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>origenes <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">desf_y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">desf_x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>sens_origen <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(origenes)), <span class="cf">function</span>(k) {</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  yt <span class="ot">&lt;-</span> <span class="fu">agrupar</span>(M_tallos, <span class="dv">2</span>, <span class="dv">2</span>, ____, ____)   <span class="co"># desf_y[k], desf_x[k]</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">origen_y =</span> origenes<span class="sc">$</span>desf_y[k], <span class="at">origen_x =</span> origenes<span class="sc">$</span>desf_x[k],</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">unidades =</span> ____,           <span class="co"># length(yt)</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">area_cubierta =</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fu">length</span>(yt),</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">densidad =</span> ____)           <span class="co"># mean(yt / 4)</span></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>sens_origen<span class="sc">$</span>desviacion <span class="ot">&lt;-</span> sens_origen<span class="sc">$</span>densidad <span class="sc">-</span> <span class="fu">mean</span>(marco<span class="sc">$</span>tallos)</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(sens_origen, <span class="dv">2</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: barplot de desviaciones con nombres "(origen_y, origen_x)" y una</span></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co"># línea en cero (colores según el signo).</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: para bloques de 2 x 2 ha el origen decide cuántas celdas completas</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># quedan (8 o 10). Calcule la desviación de la densidad frente al censo para los</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># cuatro orígenes posibles.</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>origenes <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">desf_y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">desf_x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sens_origen <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(origenes)), <span class="cf">function</span>(k) {</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  yt <span class="ot">&lt;-</span> <span class="fu">agrupar</span>(M_tallos, <span class="dv">2</span>, <span class="dv">2</span>, ____, ____)   <span class="co"># desf_y[k], desf_x[k]</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">origen_y =</span> origenes<span class="sc">$</span>desf_y[k], <span class="at">origen_x =</span> origenes<span class="sc">$</span>desf_x[k],</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">unidades =</span> ____,           <span class="co"># length(yt)</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">area_cubierta =</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fu">length</span>(yt),</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">densidad =</span> ____)           <span class="co"># mean(yt / 4)</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>sens_origen<span class="sc">$</span>desviacion <span class="ot">&lt;-</span> sens_origen<span class="sc">$</span>densidad <span class="sc">-</span> <span class="fu">mean</span>(marco<span class="sc">$</span>tallos)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(sens_origen, <span class="dv">2</span>)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: barplot de desviaciones con nombres "(origen_y, origen_x)" y una</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="co"># línea en cero (colores según el signo).</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Preguntas de análisis.</strong></p>
 <ol type="1">
@@ -792,29 +890,29 @@ window.Quarto = {
 </ol>
 <p><strong>Tarea de exploración.</strong> Repita la comparación con dos criterios adicionales y compare su RMSE con el del MAS: (a) <code>Swamp</code> frente a <code>Resto</code> con 2 + 10 observaciones (semilla 3408) y (b) <code>OldHigh</code> frente a <code>Resto</code> con 6 + 6 observaciones (semilla 3411). Discuta cuándo la estratificación puede ser <em>peor</em> que el MAS aunque separe efectivamente dos grupos.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: Swamp (semilla 3408) y OldHigh (semilla 3411) como en el bloque.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: Swamp (semilla 3408) y OldHigh (semilla 3411) como en el bloque.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="síntesis-y-comprobación" class="level2" data-number="18.8">
-<h2 data-number="18.8" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">18.8</span> Síntesis y comprobación</h2>
+<section id="síntesis-y-comprobación" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">19.9</span> Síntesis y comprobación</h2>
 <p>Reúna el RMSE de los tres diseños con 12 hectáreas desde los objetos del bloque 5, sin escribir números, y compare la variación entre unidades según el soporte del bloque 3.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: tabla de RMSE desde metricas_disenos y tabla de soporte desde escala.</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>tabla_disenos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">diseno =</span> <span class="fu">c</span>(<span class="st">"MAS (12 ha)"</span>, <span class="st">"Estrat. OldLow"</span>, <span class="st">"Estrat. Young"</span>),</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">RMSE =</span> metricas_disenos[, ____])   <span class="co"># "RMSE"</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>tabla_disenos</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>tabla_soporte <span class="ot">&lt;-</span> escala[<span class="fu">c</span>(____, ____, ____, ____)]   <span class="co"># geometria, unidades, var_densidad, frecuencia_focal</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>tabla_soporte</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">setNames</span>(____, ____),        <span class="co"># RMSE por diseño y sus nombres</span></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#90a955"</span>, <span class="st">"#386641"</span>),</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"RMSE de la densidad (tallos/ha)"</span>, <span class="at">las =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: tabla de RMSE desde metricas_disenos y tabla de soporte desde escala.</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>tabla_disenos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">diseno =</span> <span class="fu">c</span>(<span class="st">"MAS (12 ha)"</span>, <span class="st">"Estrat. OldLow"</span>, <span class="st">"Estrat. Young"</span>),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">RMSE =</span> metricas_disenos[, ____])   <span class="co"># "RMSE"</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>tabla_disenos</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>tabla_soporte <span class="ot">&lt;-</span> escala[<span class="fu">c</span>(____, ____, ____, ____)]   <span class="co"># geometria, unidades, var_densidad, frecuencia_focal</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>tabla_soporte</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">setNames</span>(____, ____),        <span class="co"># RMSE por diseño y sus nombres</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#90a955"</span>, <span class="st">"#386641"</span>),</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"RMSE de la densidad (tallos/ha)"</span>, <span class="at">las =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Conclusión.</strong> Escriba tres o cuatro frases que ordenen los diseños por precisión, expliquen qué estructura del marco aprovecha cada ganancia (o cuándo no la hay) y relacionen la escala del soporte con la varianza y la frecuencia. Recuerde los límites: dos estratificaciones y un origen entre muchos, sobre un censo de 50 hectáreas que no es una muestra probabilística de los bosques tropicales.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -823,7 +921,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Bloque 0.</strong> <code>Miconia.argentea</code>: frecuencia 0.46 (23 de 50). Verdades: densidad media 429.14, DE poblacional 42.13, índice de dispersión 4.22, riqueza media 90.78, total 21 457. Hábitats: OldHigh 8, OldLow 26, OldSlope 12, Swamp 2, Young 2.</p>
 <p><strong>Bloque 1.</strong> Con la semilla 3401 y <span class="math inline">\(n=15\)</span>: densidad 411.47 (EE 10.31; IC [389.35, 433.58]), total 20 573 (EE 515.5), frecuencia focal 0.267 (EE 0.099; IC <span class="math inline">\([0.055, 0.479]\)</span>, sin truncar). La verdad 0.46 cae fuera del IC de frecuencia: una realización binaria con <span class="math inline">\(n=15\)</span> es imprecisa.</p>
@@ -913,11 +1011,30 @@ window.Quarto = {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -931,8 +1048,70 @@ window.Quarto = {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -946,6 +1125,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1108,44 +1288,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1244,15 +1434,18 @@ window.Quarto = {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/practica02.html" class="pagination-link" aria-label="Práctica 2: Diseños probabilísticos en R">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Práctica 2: Diseños probabilísticos en R</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/practica04.html" class="pagination-link" aria-label="Práctica 4: Epidemiología y tiempo hasta evento">
-        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Práctica 4: Epidemiología y tiempo hasta evento</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1260,7 +1453,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Muestreo ecológico con R</p>
+<p>Muestreo en poblaciones biológicas</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

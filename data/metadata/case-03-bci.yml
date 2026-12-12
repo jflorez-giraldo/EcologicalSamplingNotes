@@ -26,3 +26,11 @@ processing:
     - "Indicador de riqueza mayor o igual a 95 especies"
     - "Agregación espacial para sensibilidad"
   missing_data: "Se audita en el capítulo."
+
+spatial:
+  coordinate_fields: ["UTM.EW", "UTM.NS"]
+  source_zone: "UTM 17N según la documentación de vegan::BCI.env"
+  working_crs: "EPSG:32617 como supuesto para distancias locales en metros"
+  support: "Cuadrícula de 10 por 5 hectáreas. Separación de 100 metros entre puntos contiguos por lado."
+  applications: ["chapters/practica02.qmd", "chapters/practica03.qmd"]
+  limitation: "Confirmar datum y registro espacial antes de combinar con cartografía externa."

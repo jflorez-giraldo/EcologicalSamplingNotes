@@ -1,0 +1,74 @@
+---
+lang: es
+title: "Laboratorio transversal. Selección y prevalencia en NHANES"
+numbered: false
+execute:
+  enabled: true
+---
+
+
+## Sesión 4 · ¿A quién representa el denominador?
+
+En un corte transversal, una persona que ya tenía el evento al entrar contribuye al numerador. Dos poblaciones con igual incidencia pueden diferir en prevalencia si en una el estado persiste más tiempo. Antes de interpretar una diferencia entre grupos, pregúntese quién pudo llegar al examen y permanecer observable.
+
+Este laboratorio es el puente entre el ensayo y los estudios con tiempo. En el
+ensayo, la comparación se protege asignando condiciones; en el corte transversal
+no hay asignación y la protección proviene del marco probabilístico y de los
+pesos. La prevalencia observada no es un riesgo individual ni una incidencia: es
+una fotografía que mezcla aparición y duración del estado. Por eso el capítulo
+insiste en el denominador antes de mirar la estimación. Una prevalencia ponderada
+puede ser correcta para la población cubierta y, al mismo tiempo, no representar a
+quienes no llegaron al examen.
+
+En el extracto NHANES 2009–2010 de `survey` distinguimos la población cubierta, los examinados y quienes tienen indicador `HI_CHOL` disponible. Sea $R_i=1$ cuando conocemos $Y_i$. Estimamos
+
+$$
+\widehat P_R=\frac{\sum_{i\in s}w_iR_iY_i}{\sum_{i\in s}w_iR_i}.
+$$
+
+El denominador también es aleatorio. Al linealizar el cociente aparece la contribución $w_iR_i(Y_i-\widehat P_R)$ dividida por el denominador estimado. Sume esas contribuciones por unidad primaria y compare unidades primarias dentro de cada estrato. Esa es la razón para conservar ambos identificadores aun si ya recibió un peso final.
+
+## Aplicación con los datos del examen
+
+```{r}
+#| label: transversal-auditoria
+data(nhanes, package="survey")
+w <- nhanes$WTMEC2YR
+stopifnot(all(is.finite(w)), all(w > 0),
+          all(na.omit(nhanes$HI_CHOL) %in% 0:1))
+table(nhanes$HI_CHOL, useNA="always")
+with(nhanes, table(agecat, is.na(HI_CHOL)))
+c(minimo=min(w), maximo=max(w), Kish=sum(w)^2/sum(w^2))
+```
+
+El tamaño de Kish ronda los 5377 de 8591 registros. Este resumen de la concentración de todos los pesos omite la correlación dentro de unidades primarias y la ganancia de estratificar. Tampoco sustituye los grados de libertad del contraste.
+
+```{r}
+#| label: transversal-estimacion
+encuesta <- survey::svydesign(ids=~SDMVPSU, strata=~SDMVSTRA,
+  weights=~WTMEC2YR, nest=TRUE, data=nhanes)
+prev <- survey::svymean(~HI_CHOL, encuesta, na.rm=TRUE)
+gl <- survey::degf(encuesta)
+c(cruda=mean(nhanes$HI_CHOL,na.rm=TRUE), ponderada=coef(prev),
+  EE=survey::SE(prev), gl=gl)
+confint(prev, df=gl)
+```
+
+Hay 787 positivos entre 7846 observaciones válidas. Pasar de 10,03 % a 11,21 % supone 1,18 puntos porcentuales de diferencia. Ambas estimaciones comparten registros. Tratarlas como independientes ignoraría su covarianza. Con 16 grados de libertad el intervalo aproximado para la prevalencia ponderada va de 10,06 % a 12,37 %. La precisión del cociente entre respondientes deja abierta la pregunta por los ausentes.
+
+### ¿Cuánto podrían importar los 745 faltantes?
+
+```{r}
+q_ausente <- weighted.mean(is.na(nhanes$HI_CHOL), w)
+p_obs <- as.numeric(coef(prev))
+c(fraccion_ausente=q_ausente, inferior=(1-q_ausente)*p_obs,
+  superior=(1-q_ausente)*p_obs+q_ausente)
+```
+
+Si el indicador está definido para todos, la prevalencia completa sería $(1-q)\widehat P_R+qP_{\mathrm{ausente}}$. Los extremos dejan variar el último parámetro entre cero y uno con los pesos fijos. Son límites de sensibilidad sin nivel de confianza. Si parte de las ausencias responde a inelegibilidad, primero habría que redefinir el dominio. Examine la tabla por edad antes de recomendar una imputación.
+
+**Hacia el siguiente paso.** ¿Qué cambia si queremos estudiar la aparición de casos nuevos? En una cohorte cerrada con seguimiento completo, el riesgo acumulado parte de las personas susceptibles al inicio. Para una tasa sumamos el tiempo que cada persona permaneció en riesgo. En un estudio de casos y controles, la cantidad de controles depende del plan de selección y no reconstruye por sí sola ninguno de esos denominadores. Al leer el próximo capítulo, identifique primero cómo entró cada persona al estudio y después elija la medida de asociación.
+
+## Actividad propuesta para el lector
+
+Recupere el cociente en Python mediante rpy2. Calcule qué prevalencia entre ausentes llevaría el resultado completo a 12 %. ¿Es compatible con los límites? Como extensión de la práctica 4, explique qué cambiaría si se eligiera un hogar y después un integrante al azar. Escriba ambas probabilidades y precise qué información necesitaría para calibrar pesos por edad. Cierre explicando por qué este corte no permite reconstruir el tiempo hasta el evento.
