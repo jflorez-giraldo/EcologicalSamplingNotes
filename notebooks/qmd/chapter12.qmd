@@ -1,4 +1,12 @@
 ---
+references:
+  - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
+  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
+  - {"author":[{"family":"Henderson","given":"Peter A."},{"family":"Southwood","given":"T. R. E."}],"edition":"4","id":"henderson2016ecological","issued":{"date-parts":[[2016]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Ecological methods","type":"book"}
+  - {"DOI":"10.1201/9780429298899","author":[{"family":"Lohr","given":"Sharon L."}],"edition":"3","id":"lohr2022sampling","issued":{"date-parts":[[2022]]},"publisher":"CRC Press","publisher-place":"Boca Raton, FL","title":"Sampling: Design and analysis","title-short":"Sampling","type":"book"}
+  - {"edition":"3","editor":[{"family":"Gregg","given":"Michael B."}],"id":"gregg2008field","issued":{"date-parts":[[2008]]},"publisher":"Oxford University Press","publisher-place":"New York","title":"Field epidemiology","type":"book"}
+  - {"URL":"https://CRAN.R-project.org/package=vegan","author":[{"family":"Oksanen","given":"Jari"},{"family":"Simpson","given":"Gavin L."},{"family":"Blanchet","given":"F. Guillaume"},{"family":"Kindt","given":"Roeland"},{"family":"Legendre","given":"Pierre"},{"family":"Minchin","given":"Peter R."},{"family":"O’Hara","given":"R. B."},{"family":"Solymos","given":"Peter"},{"family":"Stevens","given":"M. Henry H."},{"family":"Szoecs","given":"Eduard"},{"family":"Wagner","given":"Helene"},{"family":"Barbour","given":"Matt"},{"family":"Bedward","given":"Michael"},{"family":"Bolker","given":"Ben"},{"family":"Borcard","given":"Daniel"},{"family":"Carvalho","given":"Gustavo"},{"family":"Chirico","given":"Michael"},{"family":"De Caceres","given":"Miquel"},{"family":"Durand","given":"Sebastien"},{"family":"Evangelista","given":"Heloisa B. A."},{"family":"FitzJohn","given":"Rich"},{"family":"Friendly","given":"Michael"},{"family":"Furneaux","given":"Brendan"},{"family":"Hannigan","given":"Geoffrey"},{"family":"Hill","given":"Mark O."},{"family":"Lahti","given":"Leo"},{"family":"McGlinn","given":"Dan"},{"family":"Ouellette","given":"Marie-Helene"},{"family":"Ribeiro Cunha","given":"Eduardo"},{"family":"Smith","given":"Tyler"},{"family":"Stier","given":"Adrian"},{"family":"Ter Braak","given":"Cajo J. F."},{"family":"Weedon","given":"James"}],"id":"oksanen2024vegan","issued":{"date-parts":[[2024]]},"note":"R package","title":"Vegan: Community ecology package","title-short":"Vegan","type":"book"}
+lang: es
 title: "Proyecto completo de muestreo ecológico"
 subtitle: "De la pregunta a una comunicación reproducible con datos reales"
 execute:
@@ -9,7 +17,12 @@ execute:
   error: false
 ---
 
-{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesión 8 · ¿Qué afirmación se puede defender con estos datos?
+
+**Laboratorio Python y R con rpy2.** Recupere la riqueza media, su intervalo de referencia bajo independencia y el contraste topográfico de los 70 sitios de mite. Contraste la conclusión con la influencia por sitio y la ordenación de `vegan`. Escriba una conclusión que explicite a qué sitios se aplica.
+:::
 
 Un proyecto de muestreo es una cadena de decisiones: la pregunta delimita la
 población; el marco hace posible seleccionar unidades; el protocolo produce
@@ -18,6 +31,15 @@ diagnósticos y la sensibilidad delimitan la interpretación. Este flujo integra
 los principios de diseño, trabajo de campo y análisis de @henderson2016ecological,
 @sutherland2006census, @manly2015ecological y @lohr2022sampling. Ningún análisis
 posterior repara un marco que excluyó sistemáticamente parte de la población.
+
+Este es el capítulo de integración, no el capítulo de una técnica nueva. Todo lo
+anterior aparece aquí como una serie de decisiones encadenadas: la pregunta fija
+el estimando, el estimando fija el diseño, el diseño fija la unidad y el esfuerzo,
+y la unidad fija qué incertidumbre es válida. La aplicación con `mite` permite
+recorrer esa cadena con un caso real y, sobre todo, permite ver dónde termina lo
+que los datos pueden sostener. El objetivo no es producir una cifra llamativa,
+sino una conclusión que sobreviva a la auditoría, a la influencia de un sitio y a
+la comparación entre resúmenes alternativos.
 
 ## La cadena de inferencia
 
@@ -67,6 +89,12 @@ unidades y cambios de protocolo son datos, no notas opcionales
 [@gregg2008field]. Las submuestras mejoran la medición dentro de un sitio, pero no
 aumentan el número de sitios independientes.
 
+La cadena de inferencia se prueba ahora con un caso completo. `mite` permite
+recorrer pregunta, auditoría, estimación, diagnóstico, sensibilidad y
+comunicación sin inventar un marco probabilístico. El valor del ejercicio no está
+en la cifra final, sino en mostrar qué afirmación sobrevive a cada paso y cuál
+debe debilitarse cuando falta información de diseño.
+
 ## Aplicación completa con `vegan::mite`
 
 ### Pregunta y límites del diseño
@@ -95,6 +123,7 @@ if (!requireNamespace("vegan", quietly = TRUE)) {
 }
 data("mite", package = "vegan")
 data("mite.env", package = "vegan")
+data("mite.xy", package = "vegan")
 
 comm <- as.matrix(mite)
 env <- mite.env
@@ -314,6 +343,68 @@ influence_summary <- data.frame(
 influence_summary
 ```
 
+### ¿Cuánta semejanza espacial queda después de considerar la topografía?
+
+Welch admite varianzas distintas, pero sigue suponiendo independencia. Si varios sitios vecinos comparten humedad y sustrato, sus riquezas pueden parecerse incluso dentro de la misma categoría topográfica. Para examinar este supuesto utilizaremos las coordenadas locales de `mite.xy`.
+
+Para cada sitio promediamos los valores centrados de sus vecinos. El índice de Moran con pesos normalizados por fila es $I=\sum_i z_i(Wz)_i/\sum_i z_i^2$, donde $z_i$ es el valor centrado. Un producto positivo indica que el sitio y su vecindario se apartan de la media en el mismo sentido. Repetimos el diagnóstico con los residuos tras descontar las dos medias topográficas. Dos radios permiten comprobar si la lectura depende del umbral local.
+
+```{r}
+#| label: mite-dependencia-local
+# Comprobamos la correspondencia antes de vincular distancias y respuestas.
+stopifnot(identical(rownames(mite.xy), rownames(comm)),
+          identical(rownames(env), rownames(comm)))
+distancias <- as.matrix(dist(mite.xy))
+res_topo <- residuals(lm(richness ~ Topo, data = site_data))
+moran_global <- function(radio) {
+  vecinos <- distancias > 0 & distancias <= radio
+  stopifnot(all(rowSums(vecinos) > 0))
+  W <- vecinos / rowSums(vecinos)
+  indice <- function(y) {
+    z <- y - mean(y)
+    sum(z * (W %*% z)) / sum(z^2)
+  }
+  c(pares = sum(vecinos)/2, riqueza = indice(site_data$richness),
+    residuos = indice(res_topo))
+}
+rbind(radio_1.2 = moran_global(1.2), radio_1.6 = moran_global(1.6))
+```
+
+A 1,2 m el índice baja de 0,501 a 0,340 al retirar las diferencias medias por topografía. A 1,6 m pasa de 0,477 a 0,305. Persiste semejanza entre vecinos en ambas escalas. Este diagnóstico descriptivo cuestiona la independencia que usamos en los intervalos de referencia. No determina por sí solo cuánto cambiaría el error estándar ni identifica el proceso ecológico responsable. Para evaluar la estabilidad del contraste, retiremos ahora sectores completos.
+
+### Influencia de sectores contiguos
+
+Una unidad influyente puede ser un sitio aislado, pero también una franja
+completa del territorio. Usamos las coordenadas locales de `mite.xy` para dividir
+el eje largo en cinco franjas de dos metros y repetir el contraste al omitir una
+franja por vez. No se crean sitios ni se imputan posiciones.
+
+```{r}
+#| label: ch12-sensibilidad-franjas
+# Conserve los identificadores automáticos al convertir el data.frame.
+xy <- as.matrix(mite.xy, rownames.force = TRUE)
+stopifnot(identical(rownames(xy), rownames(comm)),
+          identical(rownames(env), rownames(comm)), !anyDuplicated(xy))
+eje_largo <- which.max(apply(xy, 2, function(z) diff(range(z))))
+stopifnot(eje_largo == 2, min(xy[, eje_largo]) >= 0, max(xy[, eje_largo]) <= 10)
+franjas <- cut(xy[, eje_largo], breaks = seq(0, 10, by = 2), include.lowest = TRUE)
+strip_difference <- t(vapply(levels(franjas), function(f) {
+  keep <- franjas != f
+  z <- site_data[keep, ]
+  c(n_omitidos = sum(!keep),
+    diferencia = with(z, mean(richness[Topo == "Hummock"]) -
+                        mean(richness[Topo == "Blanket"])))
+}, numeric(2)))
+data.frame(franja = levels(franjas), strip_difference)
+```
+
+El contraste completo es 3,49 especies por sitio. Al omitir una franja, la
+diferencia se mantiene positiva pero recorre un rango amplio: el mínimo es 2,01
+al retirar la franja de 6 a 8 m y el máximo es 4,59 al retirar la de 4 a 6 m.
+Las franjas no tienen el mismo número de sitios ni la misma composición. Por eso
+este ejercicio es una prueba de influencia y no un intervalo de confianza: la
+dirección resiste, la magnitud depende del sector observado.
+
 ```{r}
 #| label: ch12-sensibilidad-composicion
 bray_sqrt <- vegan::vegdist(sqrt(comm), method = "bray")
@@ -322,10 +413,11 @@ ordination_sensitivity <- cor(dist(pcoa$points), dist(pcoa_sqrt))
 ordination_sensitivity
 ```
 
-Una diferencia de riqueza estable al retirar un sitio es menos dependiente de
-una observación individual, pero continúa limitada por el marco desconocido. Una
-correlación baja entre configuraciones indicaría que la lectura composicional
-depende de cuánto pesan los taxones dominantes.
+Que la dirección de la diferencia se conserve al retirar un sitio o una franja
+reduce la dependencia de una observación individual, pero no elimina el límite
+del marco desconocido ni convierte el rango observado en un intervalo de
+confianza. Una correlación baja entre configuraciones indicaría que la lectura
+composicional depende de cuánto pesan los taxones dominantes.
 
 ### Interpretación y comunicación
 
@@ -337,18 +429,20 @@ transcripción.
 richness_result <- overall_estimates["richness", ]
 richness_contrast <- topography_contrasts["richness", ]
 report_text <- sprintf(
-  paste0("En los 70 sitios observados, la riqueza media fue %.1f especies por ",
-         "sitio (intervalo t descriptivo del 95%%: %.1f a %.1f). La diferencia ",
-         "media Hummock menos Blanket fue %.1f especies (%.1f a %.1f)."),
-  richness_result["estimate"], richness_result["lower"],
-  richness_result["upper"], richness_contrast["difference"],
-  richness_contrast["lower"], richness_contrast["upper"]
+  paste0("En los 70 sitios, la riqueza media fue %.1f especies por sitio. ",
+         "La diferencia Hummock menos Blanket fue %.2f especies. ",
+         "Al omitir una franja por vez varió entre %.2f y %.2f. ",
+         "La semejanza residual entre vecinos limita la interpretación ",
+         "del intervalo de Welch bajo independencia."),
+  richness_result["estimate"], richness_contrast["difference"],
+  min(strip_difference[, "diferencia"]), max(strip_difference[, "diferencia"])
 )
+
 report_text
 ```
 
-Una comunicación completa añade que el marco, la selección, el esfuerzo y la
-dependencia espacial no están documentados. En consecuencia, el intervalo no
+El archivo aporta coordenadas locales, pero no permite reconstruir las
+probabilidades de selección ni verificar la comparabilidad del esfuerzo. En consecuencia, el intervalo no
 cuantifica sesgo de cobertura, detección imperfecta ni error taxonómico; tampoco
 convierte la asociación topográfica en efecto causal. Magnitud, unidad,
 incertidumbre, sensibilidad y alcance deben aparecer juntos.
@@ -358,7 +452,7 @@ incertidumbre, sensibilidad y alcance deben aparecer juntos.
 ```{r}
 #| label: ch12-reproducibilidad
 reproducibility_record <- list(
-  data = c("vegan::mite", "vegan::mite.env"),
+  data = c("vegan::mite", "vegan::mite.env", "vegan::mite.xy"),
   package_version = as.character(utils::packageVersion("vegan")),
   R_version = R.version.string,
   analysis_date = as.character(Sys.Date()),
@@ -378,8 +472,8 @@ regeneran desde una sesión limpia.
 ## Supuestos y limitaciones
 
 - Los 70 sitios y los conteos representan correctamente los registros originales.
-- Las filas son sitios independientes; sin coordenadas no puede evaluarse
-  dependencia espacial.
+- La semejanza espacial residual limita el uso de intervalos que tratan
+  las filas como observaciones independientes.
 - Método, esfuerzo, periodo y resolución taxonómica son comparables entre sitios.
 - Los ceros son no detecciones bajo un protocolo válido, no visitas fallidas.
 - Los intervalos $t$ describen variación bajo sitios comparables, pero no reparan
@@ -418,6 +512,16 @@ regeneran desde una sesión limpia.
   figuras y texto.
 - Con `mite` pueden describirse rigurosamente 70 sitios, pero no inventarse un
   marco probabilístico ni una conclusión causal que los datos no documentan.
+
+**Cierre del recorrido.** El libro comenzó con una pregunta aparentemente simple:
+qué población representa una media. Termina mostrando que esa pregunta contiene
+todas las demás. El diseño decide qué se puede estimar; la observación decide qué
+se puede ver; el modelo decide qué se puede separar; y la comunicación decide qué
+se puede defender. Ningún capítulo resolvió esa cadena por completo, y esa es la
+lección: la calidad de un estudio ecológico no está en la sofisticación de una
+técnica aislada, sino en la coherencia entre pregunta, selección, medición,
+estimación e interpretación. Ese es el criterio con el que conviene leer cualquier
+artículo, planear un muestreo propio y evaluar el trabajo de otros.
 
 ## Actividad propuesta para el lector
 

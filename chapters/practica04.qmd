@@ -7,11 +7,19 @@ execute:
   message: false
 ---
 
+{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesiones 4 y 5 · ¿Qué denominadores son válidos?
+
+**Laboratorio Python y R con rpy2.** Cuente casos y controles en esoph, y eventos y censuras en lung. Justifique por qué la fracción de casos reclutados no estima prevalencia.
+:::
+
 ## Presentación
 
 Esta práctica es autocontenida. Usa `datasets::esoph`, un caso-control agregado,
 y `survival::lung`, una cohorte clínica con tiempo hasta muerte. El bloque 1 usa
-una cohorte resumida para distinguir riesgo, tasa y odds. Se necesita R y el
+dos resúmenes para distinguir riesgo, tasa y odds. Se necesita R y el
 paquete `survival`; no se requieren archivos externos.
 
 Los huecos están marcados con `____` y `# COMPLETAR`. Ejecute los bloques en
@@ -59,11 +67,13 @@ auditoria
 se seleccionaron las filas y por qué el estimando natural es un OR y no un
 riesgo. Para `lung`, defina evento, origen del tiempo, censura y $S(365)$.
 
-## Bloque 1. Cohorte resumida: RD, RR, IRR y OR
+## Bloque 1. Riesgos de una cohorte y tasas de un registro abierto
 
-Una cohorte hipotética siguió 120 expuestos y 150 no expuestos durante un año;
-hubo 24 y 12 eventos, respectivamente. Por entradas y salidas, aportaron 94.5 y
-137.2 persona-años. Complete medidas e intervalos de 95 %.
+El ejercicio ofrece dos resúmenes hipotéticos. En el primero, se conoce el desenlace al año de 120 personas expuestas y 150 no expuestas al inicio. Se registraron 24 y 12 primeros eventos, respectivamente. Use este resumen para estimar los riesgos, su diferencia, su razón y el OR.
+
+En el segundo, un registro con entradas y salidas contabiliza los mismos números de eventos en 94,5 y 137,2 persona-años de observación. Use estos tiempos para estimar tasas y su razón. Calcule intervalos del 95 % en ambos ejercicios.
+
+**Antes de calcular.** Si los 96 expuestos y los 138 no expuestos que terminaron sin evento hubieran aportado un año completo cada uno, sus tiempos por sí solos superarían los del segundo resumen. Los datos, por tanto, no describen un único seguimiento cerrado y completo. Explique qué información necesitaría sobre las pérdidas para estimar el riesgo anual a partir del registro abierto.
 
 ```{r}
 #| eval: false
@@ -100,7 +110,7 @@ round(rbind(RD = c(estimate = RD, lower = ci_RD[1], upper = ci_RD[2]),
 
 1. Interprete RD por 100 personas y RR durante un año. ¿Qué información aporta
    RD que no aparece en RR?
-2. ¿Por qué IRR difiere de RR? Incluya las unidades de cada tasa.
+2. Compare los denominadores de IRR y RR. Incluya las unidades de cada tasa y explique por qué la discrepancia no puede atribuirse solo a la escala de medición.
 3. Compare OR y RR. ¿Por qué sería incorrecto presentar OR como "2.875 veces el
    riesgo"?
 
@@ -268,7 +278,7 @@ generalización.
 personas, 165 eventos y 63 censuras; hay faltantes en `inst`, `ph.ecog`,
 `ph.karno`, `pat.karno`, `meal.cal` y `wt.loss`, no en las variables básicas.
 
-**Cohorte.** RD 0.120 (IC 0.036--0.204), RR 2.500 (1.305--4.789), IRR 2.904
+**Cohorte cerrada y registro abierto.** RD 0.120 (IC 0.036--0.204), RR 2.500 (1.305--4.789), IRR 2.904
 (1.452--5.806) y OR 2.875 (1.371--6.028). Tasas: 0.254 y 0.087 eventos por
 persona-año. Con riesgos 0.75 y 0.30, OR = 7 frente a RR = 2.5.
 

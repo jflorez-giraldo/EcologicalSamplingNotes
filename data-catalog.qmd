@@ -1,4 +1,4 @@
-# Catálogo de datos reales {.unnumbered}
+# Catálogo de datos {.unnumbered}
 
 ## Criterios de selección
 
@@ -33,6 +33,8 @@ lo que la documentación permite y limita sus conclusiones al diseño conocido.
 | C13 | Cáncer esofágico agregado | `datasets::esoph` | `chapter08-epidemiologia` | Diseño caso-control y odds ratios |
 | C14 | Cáncer pulmonar avanzado | `survival::lung` | `chapter08-epidemiologia` | Censura, Kaplan--Meier y Cox |
 | C15 | Carpinteros belloteros | `popbio::woodpecker` | `chapter10` | Supervivencia juvenil y adulta |
+| C16 | NHANES 2009–2010 | `survey::nhanes` | [Laboratorio transversal](chapters/chapter08-transversal.qmd) | Prevalencia ponderada |
+| C17 | Capturas ficticias de Density | `secrdemo.0` en `secr` | Laboratorio Python de captura | Densidad espacial |
 
 ## Procedencia y límites
 
@@ -57,7 +59,7 @@ para un paisaje mayor.
 `wren_lt` contiene transectos reales de chochín en Montrave y
 `DuikerCameraTraps` contiene registros de cámaras para duiker de Maxwell en el
 Parque Nacional Taï. Los capítulos conservan esfuerzo, ceros y unidades y
-documentan el software con @miller2019distance. El capítulo 5 estima tasas de
+documentan el software con @miller2019distance. El [capítulo sobre métodos de censo](chapters/chapter05.qmd) estima tasas de
 eventos, no individuos ni densidad.
 
 ### C6–C7. Datos de `unmarked`
@@ -84,6 +86,17 @@ enseñar supervivencia, no para formular recomendaciones clínicas
 [@therneau2024survival]. `popbio::woodpecker` resume números iniciales y
 supervivientes juveniles y adultos de carpinteros belloteros en Nuevo México
 [@stacey1992woodpecker].
+
+### C16 y C17. Encuesta transversal y demostración de captura espacial
+
+El [laboratorio transversal](chapters/chapter08-transversal.qmd) usa el extracto transversal NHANES 2009–2010
+de `survey`. Compara la proporción cruda de HI_CHOL con la ponderada por
+WTMEC2YR, conservando estratos y unidades primarias. De 8591 registros,
+745 carecen de indicador. La exclusión puede afectar la interpretación.
+
+El laboratorio de captura usa el modelo preajustado `secrdemo.0` de `secr`.
+Sus 235 capturas de 76 animales son ficticias. La estimación espacial
+ilustra otra unidad de medida y no corresponde al mosquero de alisos.
 
 ## Política de datos
 

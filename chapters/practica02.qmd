@@ -7,6 +7,14 @@ execute:
   message: false
 ---
 
+{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesiones 1 y 2 · ¿Cómo se registra la selección?
+
+**Laboratorio Python y R con rpy2.** Genere una segunda muestra con `TeachingSampling`. Identifique las unidades elegidas y compare su media con el censo. Conserve la semilla y explique las diferencias entre muestras.
+:::
+
 ## Presentación
 
 Esta práctica trabaja con los dos censos usados en el capítulo 2: los 31 árboles
@@ -15,8 +23,7 @@ de `datasets::trees` y las 50 hectáreas del censo de Barro Colorado
 necesita, por lo que se resuelve en una sesión nueva de R sin depender del
 resto del capítulo.
 
-**Materiales.** Una instalación de R con el paquete `vegan`. No se requieren
-otros paquetes.
+**Materiales.** El núcleo requiere `vegan`. La extensión espacial utiliza `sf`, `spsurvey`, `units`.
 
 **Cómo trabajar.** La práctica es de construcción guiada: el código de cada
 bloque está incompleto. Los huecos están marcados con `# COMPLETAR` y, en el
@@ -417,6 +424,87 @@ $l=3$ de las cinco hectáreas de cada columna seleccionada (dos etapas) y
 compare la DE empírica de la media con la de una etapa que censa las cinco.
 Reporte qué componente de varianza añade la segunda etapa y en qué condición
 desaparece.
+
+## Laboratorio espacial. Cobertura espacial y precisión a esfuerzo fijo
+
+¿Cuál diseño deja menos hectáreas alejadas de la muestra? Compare un MAS y
+un muestreo espacialmente balanceado mediante teselación aleatoria estratificada
+(GRTS). Ambos seleccionan 15 de las 50 parcelas de BCI en cada repetición,
+como en el capítulo de parcelas. Esta comparación es independiente del ejercicio
+de conglomerados de 20 hectáreas.
+
+Use las coordenadas UTM de BCI en metros. Se adopta la zona 17 norte con
+WGS84 como referencia de trabajo, sin superponer cartografía externa.
+El radio de cobertura es la mayor distancia entre una parcela del marco y
+la parcela elegida más próxima. Para medir precisión, calcule la raíz del error
+cuadrático medio (RMSE) respecto al censo de 429,14 tallos por hectárea.
+La figura muestra la primera selección. El verde indica las hectáreas elegidas.
+
+Ejecute primero el bloque 0. El notebook de Python usa estos paquetes mediante
+`rpy2`. Sin ellos, la edición del libro muestra la figura de referencia.
+
+```{r}
+#| label: practica02-espacial
+#| fig-width: 10
+#| fig-height: 4.4
+paquetes_geo <- c("sf", "spsurvey", "units")
+if (all(vapply(paquetes_geo, requireNamespace, logical(1), quietly = TRUE))) {
+  set.seed(2206)
+  # UTM 17N en metros. Cada punto identifica una hectárea del marco.
+  geo <- sf::st_as_sf(marco_bci, coords = c("UTM.EW", "UTM.NS"), crs = 32617)
+  dist_m <- units::drop_units(sf::st_distance(geo))
+  stopifnot(!anyDuplicated(geo$id), min(dist_m[dist_m > 0]) == 100)
+  comparar <- function(ids, w) {
+    stopifnot(length(unique(ids)) == 15, all(w > 0))
+    pos <- match(ids, geo$id)
+    c(error = weighted.mean(geo$tallos[pos], w) - verdad_bci,
+      hueco = max(apply(dist_m[, pos], 1, min)))
+  }
+  # Se conserva el primer par para el mapa. Ambos diseños usan 15 parcelas.
+  B_geo <- 50
+  sim_geo <- array(NA_real_, c(B_geo, 2, 2),
+                   dimnames = list(NULL, c("MAS", "GRTS"), c("error", "hueco")))
+  for (b_geo in seq_len(B_geo)) {
+    aleatoria <- sample(geo$id, 15)
+    balanceada <- spsurvey::grts(geo, n_base = 15)$sites_base
+    sim_geo[b_geo, "MAS", ] <- comparar(aleatoria, rep(1, 15))
+    sim_geo[b_geo, "GRTS", ] <- comparar(balanceada$id, balanceada$wgt)
+    if (b_geo == 1) muestra_mapa <- list(MAS = aleatoria, GRTS = balanceada$id)
+  }
+  res_geo <- cbind(RMSE = sqrt(colMeans(sim_geo[, , "error"]^2)),
+                   radio_m = colMeans(sim_geo[, , "hueco"]))
+  stopifnot(all(is.finite(res_geo)))
+  print(round(res_geo, 2))
+  op_geo <- par(mfrow = c(1, 2), mar = c(2, 1, 3, 1))
+  for (metodo in names(muestra_mapa)) {
+    elegida <- geo$id %in% muestra_mapa[[metodo]]
+    plot(geo$x, geo$y, type = "n", asp = 1, axes = FALSE, ann = FALSE,
+         xlim = c(.5, 10.5), ylim = c(.5, 5.5))
+    rect(geo$x-.48, geo$y-.48, geo$x+.48, geo$y+.48, border = NA,
+         col = ifelse(elegida, "#006D77", "#E3EBED"))
+    title(main = metodo, sub = "15 de 50 hectáreas")
+  }
+  par(op_geo)
+} else if (isTRUE(getOption("knitr.in.progress")) &&
+           file.exists("resources/figures/practica02-espacial.png")) {
+  knitr::asis_output(paste0(
+    "\n\n![Selecciones MAS y GRTS de 15 parcelas en BCI]",
+    "(../resources/figures/practica02-espacial.png)\n\n"
+  ))
+} else {
+  cat("Para el laboratorio espacial instale", paste(paquetes_geo, collapse = ", "))
+}
+```
+
+En la ejecución de referencia, los radios medios fueron 225,48 m para MAS y
+199,95 m para GRTS. Los RMSE respectivos fueron 8,23 y 8,39 tallos por hectárea.
+GRTS cubrió mejor el espacio según esta métrica. Las 50 repeticiones no bastan
+para ordenar de forma concluyente dos errores tan próximos.
+
+**Decisión de campo.** Repita con otra semilla y aumente las repeticiones a
+200. Entregue el mapa y una tabla con las dos métricas. Si el objetivo es
+cubrir el territorio, ¿cambia su recomendación respecto a estimar la media?
+Explique por qué el radio tampoco mide el costo de desplazamiento.
 
 ## Bloque 5. Auxiliar: razón frente a regresión
 

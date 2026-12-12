@@ -1,11 +1,34 @@
 ---
+references:
+  - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
+  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
+  - {"author":[{"family":"Henderson","given":"Peter A."},{"family":"Southwood","given":"T. R. E."}],"edition":"4","id":"henderson2016ecological","issued":{"date-parts":[[2016]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Ecological methods","type":"book"}
+  - {"DOI":"10.1201/9780429298899","author":[{"family":"Lohr","given":"Sharon L."}],"edition":"3","id":"lohr2022sampling","issued":{"date-parts":[[2022]]},"publisher":"CRC Press","publisher-place":"Boca Raton, FL","title":"Sampling: Design and analysis","title-short":"Sampling","type":"book"}
+  - {"DOI":"10.1111/2041-210X.14123","author":[{"family":"Kellner","given":"Kenneth F."},{"family":"Smith","given":"Adam D."},{"family":"Royle","given":"J. Andrew"},{"family":"Kéry","given":"Marc"},{"family":"Belant","given":"Jerrold L."},{"family":"Chandler","given":"Richard B."}],"container-title":"Methods in Ecology and Evolution","id":"kellner2023unmarked","issue":"6","issued":{"date-parts":[[2023]]},"page":"1408-1415","title":"The unmarked r package: Twelve years of advances in occurrence and abundance modelling in ecology","title-short":"The unmarked r package","type":"article-journal","volume":"14"}
+  - {"DOI":"10.1111/2041-210X.12587","author":[{"family":"Rota","given":"Christopher T."},{"family":"Ferreira","given":"Marco A. R."},{"family":"Kays","given":"Roland"},{"family":"Forrester","given":"Tavis D."},{"family":"Kalies","given":"Elizabeth L."},{"family":"McShea","given":"William J."},{"family":"Parsons","given":"Arielle W."},{"family":"Millspaugh","given":"Joshua J."}],"container-title":"Methods in Ecology and Evolution","id":"rota2016multispecies","issued":{"date-parts":[[2016]]},"page":"1164-1173","title":"A multi-species occupancy model for two or more interacting species","type":"article-journal","volume":"7"}
+lang: es
 title: "Ocupación y detección imperfecta"
 subtitle: "Historias repetidas para separar estado y observación"
 execute:
   enabled: true
 ---
 
-{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesión 6 · ¿Qué significa una historia de ceros?
+
+**Laboratorio Python y R con rpy2.** Utilice las predicciones por sitio de `unmarked` para calcular cuántos sitios ocupados quedarían sin registro tras tres visitas independientes con detección constante por sitio. Evalúe si conviene agregar visitas antes de interpretar ausencias.
+:::
+
+El capítulo anterior estimó abundancia cuando los individuos podían reconocerse.
+Aquí esa condición desaparece: solo se sabe si una especie fue detectada o no en
+un sitio durante una visita. La pregunta se desplaza de “¿cuántos individuos hay?”
+a “¿qué proporción de sitios está ocupada y con qué probabilidad se detecta la
+especie cuando está presente?”. La secuencia conecta el estado latente, el diseño
+de visitas repetidas, los supuestos de cierre e independencia, y una aplicación
+con cámaras de zorro rojo. La idea central es que una historia `000` no es una
+ausencia: es una observación compatible con ausencia o con presencia no
+detectada. Distinguir ambas requiere un modelo y un diseño, no solo más esfuerzo.
 
 ## Ausencia observada y estado latente
 
@@ -26,7 +49,7 @@ P(000)=(1-\psi)+\psi(1-p)^3.
 $$
 
 Una historia positiva confirma detección; `000` es una mezcla. Con una sola
-visita solo se observa aproximadamente $\psi p$, y ambos parámetros no se separan
+visita la probabilidad marginal de detección es exactamente $\psi p$, y ambos parámetros no se separan
 sin información adicional [@manly2015ecological; @sutherland2006census].
 
 ## Diseño y significado
@@ -66,6 +89,12 @@ El cierre puede fallar por migración o amplias separaciones entre visitas. La
 independencia falla si cámaras vecinas observan el mismo ámbito de hogar. Falsos
 positivos, especialmente en identificación acústica, pueden inflar $\psi$. Ningún
 criterio de información diagnostica por sí solo estos problemas de diseño.
+
+El modelo de ocupación se aplica a historias de detección con covariables de
+sitio y de observación. El caso permite separar uso de detectabilidad y calcular
+cuántos sitios ocupados podrían quedar sin registro. La interpretación debe
+conservar esa distinción: una probabilidad de uso no es abundancia, y una
+covariable de sendero puede afectar la detección antes que el estado.
 
 ## Aplicación real: zorro rojo en cámaras
 
@@ -187,6 +216,54 @@ Los intervalos son Wald condicionados en la forma logit, transformación elegida
 independencia y ausencia de falsas detecciones. Las predicciones en cuantiles
 evitan extrapolar más allá del gradiente observado.
 
+La probabilidad de no registrar un sitio ocupado en tres visitas es
+$(1-p_i)^3$. Sumada sobre los sitios y ponderada por $\widehat\psi_i$, produce el
+número esperado de sitios ocupados que quedan como `000` bajo el modelo. Ese
+valor no es un conteo observado: depende de $\widehat\psi_i$ y de la supuesta
+independencia entre visitas.
+
+```{r}
+#| label: occ-no-registrados
+psi_sitio <- unmarked::predict(ajuste_occ, type = "state")$Predicted
+p_sitio <- unmarked::predict(ajuste_occ, type = "det",
+  newdata = data.frame(Trail = sitios$Trail))$Predicted
+p_mediana <- median(p_sitio)
+data.frame(
+  sitios = length(psi_sitio),
+  ocupados_esperados = sum(psi_sitio),
+  no_registrados_3_visitas = sum(psi_sitio * (1 - p_sitio)^3)
+)
+data.frame(visitas = 1:5,
+           deteccion_acumulada = 1 - (1 - p_mediana)^(1:5))
+```
+
+Con la mediana de $\widehat p_i$, la detección acumulada aumenta con visitas
+adicionales, pero de forma decreciente. Agregar visitas reduce el riesgo de
+confundir uso con ausencia; no corrige dependencia entre visitas ni falsos
+positivos.
+
+### ¿Qué podemos decir de los sitios que efectivamente quedaron en cero?
+
+Antes de las visitas, $\psi_i(1-p_i)^3$ es la probabilidad conjunta de uso y tres omisiones. Después de observar `000` cambia la información disponible. Por la regla de Bayes,
+
+$$
+P(Z_i=1\mid 000)=\frac{\psi_i(1-p_i)^3}{1-\psi_i+\psi_i(1-p_i)^3}.
+$$
+
+```{r}
+#| label: occ-ceros-condicionales
+# Condicionamos en la historia observada y conservamos los efectos de sitio.
+oculto <- psi_sitio * (1 - p_sitio)^3
+uso_dado_cero <- oculto / (1 - psi_sitio + oculto)
+ceros <- historia == "000"
+stopifnot(length(ceros) == length(oculto), !anyNA(ceros))
+c(sitios_sin_registro = sum(ceros),
+  uso_esperado_entre_ceros = sum(uso_dado_cero[ceros]),
+  nuevas_detecciones = sum(uso_dado_cero[ceros] * p_sitio[ceros]))
+```
+
+La última suma orienta una decisión de campo. Si volvemos solo a los sitios sin registro, ¿cuántos usos adicionales esperamos documentar? La respuesta presupone que el estado permanece estable y que la cuarta visita conserva la probabilidad de detección estimada. Una visita en otra temporada obliga a reconsiderar ambas condiciones.
+
 ### Diagnóstico por historias
 
 Comparamos frecuencias observadas con las esperadas sitio a sitio. Para cada sitio
@@ -285,6 +362,15 @@ independencia. Escala espacial, duración de la temporada y ubicación del equip
 determinan si el parámetro representa ocupación o uso. Un análisis completo audita
 historias y faltantes, limita covariables, predice en unidades interpretables,
 revisa frecuencias de historias y muestra sensibilidad a la especificación.
+
+**Hacia el siguiente paso.** Hasta aquí, cada capítulo trató una o pocas
+especies. El siguiente cambia de escala y de objeto: en lugar de estimar
+ocupación o abundancia de una especie, resume una comunidad entera en una matriz
+de sitios por especies. Riqueza, diversidad y composición introducen nuevas
+decisiones —qué cuenta como especie, cómo se comparan unidades con distinto
+esfuerzo y qué representan los ceros— que no se resuelven con los modelos
+anteriores. La lógica de detección y diseño sigue presente, pero ahora afecta la
+comparación entre comunidades completas.
 
 ## Actividad propuesta para el lector
 

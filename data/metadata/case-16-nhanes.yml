@@ -1,0 +1,24 @@
+dataset:
+  title: "Cholesterol data from a US survey"
+  version: "survey 4.5"
+  source_url: "https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=laboratory&CycleBeginYear=2009"
+  accessed: "2026-12-12"
+  license: "GPL-2 or GPL-3 for survey. Consult NHANES terms for the data."
+  citation: "survey::nhanes"
+  raw_files: ["package:survey/nhanes"]
+study:
+  purpose: "Contrastar prevalencia cruda y ponderada."
+  target_population: "Población representada por los pesos de examen de NHANES 2009–2010."
+  sampling_frame: "Extracto de 8591 registros distribuido por survey."
+  sampling_unit: "Unidad primaria de muestreo dentro de estrato."
+  observation_unit: "Participante."
+  selection_mechanism: "Diseño complejo con estratos, conglomerados y pesos de examen."
+  observation_process: "Indicador binario HI_CHOL de la fuente."
+  geographic_scope: "Estados Unidos."
+  temporal_scope: "2009–2010."
+processing:
+  script: "scripts/puente/analisis.R"
+  output_files: []
+  exclusions: ["745 registros sin HI_CHOL en el cálculo de la media"]
+  transformations: ["Estimación de prevalencia y error estándar de diseño"]
+  missing_data: "El análisis disponible no ajusta sesgo de ausencia del indicador."

@@ -23,6 +23,7 @@ return {
     local offset = normalize_offset(quarto.project.offset)
     local source = offset .. "notebooks/qmd/" .. stem .. ".qmd"
     local notebook = offset .. "notebooks/ipynb/" .. stem .. ".ipynb"
+    local python = offset .. "notebooks/python/" .. stem .. ".ipynb"
     local pdf = offset .. "ecological-sampling.pdf"
 
     local html = string.format([[
@@ -33,14 +34,18 @@ return {
   </a>
   <a class="chapter-action" href="%s" download>
     <i class="bi bi-journal-code" aria-hidden="true"></i>
-    <span>Descargar IPYNB</span>
+    <span>IPYNB · R</span>
+  </a>
+  <a class="chapter-action" href="%s" download>
+    <i class="bi bi-journal-code" aria-hidden="true"></i>
+    <span>IPYNB · Python + rpy2</span>
   </a>
   <a class="chapter-action chapter-action-pdf" href="%s" download>
     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
     <span>Descargar libro en PDF</span>
   </a>
 </div>
-]], source, notebook, pdf)
+]], source, notebook, python, pdf)
 
     return pandoc.RawBlock("html", html)
   end

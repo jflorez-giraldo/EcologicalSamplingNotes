@@ -9,10 +9,12 @@ Encoding: UTF-8
 Imports:
     Distance,
     IRkernel,
+    jsonlite,
     knitr,
     popbio,
     renv,
     rmarkdown,
+    survey,
     survival,
     unmarked,
     vegan

@@ -11,11 +11,26 @@ execute:
 
 {{< chapter-actions >}}
 
+::: {.callout-note collapse="true"}
+## Sesión 3 · ¿Qué protege la asignación por bloques?
+
+**Laboratorio Python y R con rpy2.** Estime el efecto del nitrógeno en libras por parcela con y sin bloque en NPK. Compare la estimación y su intervalo con el remuestreo por bloques. Al trasladar la lógica a un ensayo clínico, separe reclutamiento, asignación, seguimiento y pérdidas.
+:::
+
 Comparar grupos es sencillo; decidir qué significa la diferencia es más difícil.
 Una diferencia observada puede reflejar una intervención, selección de unidades,
 medición desigual, pérdidas o azar. El diseño determina qué comparación es
 defendible y el análisis debe conservar sus bloques, unidades y restricciones
 [@woodward2014epidemiology; @gerstman2013epidemiology].
+
+Este capítulo marca un cambio de régimen. En las unidades anteriores, el
+investigador seleccionaba unidades y medía lo que el sistema ofrecía. Aquí la
+pregunta es qué ocurre cuando una condición se **asigna**. Esa diferencia entre
+selección y asignación es la que permite hablar de efecto y no solo de
+asociación. La secuencia va del ensayo aleatorizado y el bloqueo a los
+cuasi-experimentos, y de allí a los sesgos que sobreviven al análisis. El caso
+NPK permite ver el bloqueo en acción; la discusión sobre `InsectSprays` recuerda
+que un conteo experimental no es una densidad poblacional.
 
 ## Pregunta, diseño y estimando
 
@@ -225,6 +240,12 @@ influyentes. No prueban aleatorización, ausencia de sesgo ni independencia. Una
 conclusión robusta conserva signo y magnitud ecológica bajo decisiones razonables:
 ajuste por bloque, exclusión de una unidad influyente o una escala alternativa.
 
+El diseño y los sesgos discutidos se vuelven concretos en un experimento
+bloqueado. NPK permite estimar diferencias ajustadas por bloque y comprobar qué
+cambia al ignorar el bloqueo o al retirar un bloque completo. La aplicación no
+convierte un experimento agrícola en una conclusión ecológica general; muestra
+cómo se sostiene una comparación causal dentro de un diseño declarado.
+
 ## Aplicación completa: intervención nutricional en guisantes
 
 ### Procedencia, diseño y alcance
@@ -262,6 +283,33 @@ audit
 La tabla tridimensional verifica replicación global, pero no demuestra que cada
 bloque sea completo. Esta comprobación evita atribuir al modelo una estructura
 que los datos no poseen.
+
+```{r}
+#| label: fig-ch08-diseno
+#| fig-cap: "Parcelas observadas por bloque y combinación de nutrientes."
+comb <- interaction(d$N, d$P, d$K, sep = "")
+M <- xtabs(~ block + comb, d)
+plot(NA, xlim = c(0.5, ncol(M) + 0.5), ylim = c(0.5, nrow(M) + 0.5),
+     axes = FALSE, xlab = "Combinación NPK", ylab = "Bloque")
+for (i in seq_len(nrow(M))) {
+  for (j in seq_len(ncol(M))) {
+    if (M[i, j] > 0) {
+      rect(j - 0.45, i - 0.45, j + 0.45, i + 0.45,
+           col = "#90a955", border = "white")
+    }
+  }
+}
+axis(1, at = seq_len(ncol(M)), labels = colnames(M), las = 2, cex.axis = 0.8)
+axis(2, at = seq_len(nrow(M)), labels = rownames(M), las = 1)
+mtext("Celda coloreada: parcela observada", side = 3, line = 0.5, cex = 0.8)
+```
+
+El diagrama muestra la estructura real: cada bloque contiene cuatro de las ocho
+combinaciones $2^3$, no el factorial completo. Los bloques son completos respecto
+de esa selección de cuatro tratamientos, pero el conjunto no permite estimar todas
+las interacciones de orden superior con la misma precisión. El modelo aditivo
+promedia efectos sobre la asignación observada; no reconstruye celdas ausentes ni
+convierte el diseño incompleto en un factorial completo.
 
 ### Exploración por unidad y bloque
 
@@ -357,12 +405,16 @@ la parcela sin revisar el registro y el protocolo.
 ### Sensibilidad analítica
 
 Se compara el modelo primario con el análisis sin bloque y con seis análisis que
-omiten un bloque completo. Esto evalúa confusión por heterogeneidad espacial y
-dependencia de un bloque, sin inventar nuevas unidades.
+omiten un bloque completo. El primer contraste mide cómo cambia la precisión al
+ignorar el bloqueo. El segundo permite detectar si una réplica domina el resultado.
 
 ```{r}
 #| label: ch08-sensibilidad
-unblocked <- coef(lm(yield ~ N + P + K, d))[c("N1", "P1", "K1")]
+# Compare tanto la estimación como su precisión en las mismas parcelas.
+sin_bloque <- lm(yield ~ N + P + K, d)
+unblocked <- coef(sin_bloque)[c("N1", "P1", "K1")]
+rbind(con_bloque = coef(summary(fit))["N1", 1:2],
+      sin_bloque = coef(summary(sin_bloque))["N1", 1:2])
 leave_block <- sapply(levels(d$block), function(b) {
   coef(lm(yield ~ block + N + P + K, d[d$block != b, ]))[
     c("N1", "P1", "K1")]
@@ -375,8 +427,12 @@ round(cbind(primary = coef(fit)[c("N1", "P1", "K1")],
 
 ### Interpretación
 
-El análisis identifica qué nutrientes muestran una diferencia ajustada grande y
-cuánta incertidumbre acompaña esa magnitud en estas 24 parcelas. La atribución a
+Para nitrógeno obtenemos la misma diferencia de 5,62 unidades de rendimiento
+en los dos ajustes. Dentro de cada bloque hay tantas parcelas con nitrógeno
+como sin él. Por ese balance, las diferencias de nivel entre bloques se cancelan
+en el contraste. Al ignorar los bloques, parte de esa variación queda en el
+residuo y el error estándar sube de 1,63 a 2,21. Quien mirara solo los
+coeficientes perdería precisamente la ganancia que motivó el diseño. La atribución a
 las aplicaciones depende de que la asignación descrita se haya ejecutado y de que
 no haya contaminación o medición diferencial. El diseño incompleto por bloque,
 las seis réplicas ambientales y la falta de dosis adicionales impiden concluir
@@ -392,6 +448,14 @@ cambian al retirar bloques o ignorar el ajuste.
 - Sesgos de selección, información y pérdidas no desaparecen con precisión.
 - Diagnósticos evalúan el modelo, no validan retrospectivamente el diseño.
 
+**Hacia el siguiente paso.** La asignación permite comparar condiciones, pero no
+todos los problemas ecológicos y de salud permiten asignar. El siguiente capítulo
+estudia el caso opuesto: un corte transversal en el que las personas ya tienen o
+no el estado de interés y el investigador solo puede seleccionar y ponderar. La
+pregunta cambia de «¿qué efecto produjo la intervención?» a «¿a quién representa
+el denominador de esta prevalencia?». Esa transición prepara el terreno para los
+diseños con tiempo y evento.
+
 ## Actividad propuesta para el lector
 
 Use `datasets::InsectSprays`, un experimento real distribuido con R sobre conteos
@@ -403,3 +467,10 @@ con intervalos compatibles con conteos o con una justificación explícita de ot
 escala; diagnostique dispersión y observaciones influyentes; compare al menos dos
 decisiones razonables de modelación; e interprete magnitud, incertidumbre, sesgos
 posibles y límites de generalización.
+
+En `InsectSprays`, `count` es el número de insectos contados por unidad
+experimental, no una abundancia poblacional ni una densidad. La ayuda no documenta
+el área, el esfuerzo de colecta ni un marco de selección; por eso las medias por
+tratamiento describen esas parcelas y ese protocolo. Modelar conteos con Poisson o
+cuasi-Poisson no convierte el conteo en densidad. La comparación válida es entre
+tratamientos dentro del experimento, con la unidad experimental como réplica.

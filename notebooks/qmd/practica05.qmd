@@ -1,4 +1,5 @@
 ---
+lang: es
 title: "Práctica 5: Recursos e interacciones"
 subtitle: "Selección, dinámica y redes tróficas en grupos"
 execute:
@@ -7,9 +8,16 @@ execute:
   message: false
 ---
 
+
+::: {.callout-note collapse="true"}
+## Sesiones 7 y 8 · ¿Cuántas réplicas hay?
+
+**Laboratorio Python y R con rpy2.** Verifique individuos y disponibilidad antes de remuestrear. Defienda ante el grupo una explicación alternativa al solapamiento de recursos.
+:::
+
 ## Presentación
 
-Esta práctica autocontenida usa únicamente base R. Todos los conteos son
+El núcleo de la práctica usa R base. La extensión espacial utiliza `terra`. Todos los conteos son
 **didácticos** y todas las trayectorias se identifican como **simulaciones**. No
 representan un estudio real ni deben citarse como evidencia biológica.
 
@@ -125,6 +133,77 @@ Repitan las razones de A con disponibilidad alternativa
 dependiente de la delimitación del área disponible.
 :::
 
+## Laboratorio espacial. ¿Qué área estuvo disponible?
+
+Construyan un paisaje ficticio de un kilómetro cuadrado con 100 celdas de
+una hectárea. En el mapa, verde oscuro representa bosque, verde claro matorral,
+amarillo pastizal y azul humedal. El contorno delimita la mitad occidental.
+Las proporciones globales reproducen el vector inicial. El oeste contiene
+más bosque por construcción.
+
+Mantengan fijo el uso promedio de A y cambien únicamente el denominador.
+Supongan que los mismos registros pudieran proceder del oeste. Los conteos
+agregados no permiten comprobar ese supuesto ni reconstruir trayectorias.
+Este escenario complementa la sensibilidad obligatoria anterior.
+
+Ejecute primero el bloque 0. El notebook de Python usa estos paquetes mediante
+`rpy2`. Sin ellos, la edición del libro muestra la figura de referencia.
+
+```{r}
+#| label: practica05-espacial
+#| fig-width: 10
+#| fig-height: 4.4
+paquetes_geo <- c("terra")
+if (all(vapply(paquetes_geo, requireNamespace, logical(1), quietly = TRUE))) {
+  # Paisaje ficticio en una cuadrícula local de celdas de igual área.
+  set.seed(5206)
+  paisaje <- terra::rast(nrows = 10, ncols = 10, xmin = 0, xmax = 1000,
+                         ymin = 0, ymax = 1000, crs = "")
+  oeste <- sample(rep(1:4, c(32, 9, 6, 3)))
+  este <- sample(rep(1:4, c(8, 16, 19, 7)))
+  terra::values(paisaje) <- as.vector(t(cbind(matrix(oeste, 10), matrix(este, 10))))
+  zona <- terra::crop(paisaje, terra::ext(0, 500, 0, 1000))
+  proporcion <- function(r) {
+    n <- tabulate(terra::values(r, mat = FALSE), nbins = 4)
+    stopifnot(all(n > 0), sum(n) == terra::ncell(r))
+    setNames(n / sum(n), habitat)
+  }
+  oferta <- rbind(completo = proporcion(paisaje), oeste = proporcion(zona))
+  stopifnot(isTRUE(all.equal(oferta["completo", ], availability)))
+  uso_A <- colMeans(use_A / rowSums(use_A))
+  seleccion_geo <- sweep(1 / oferta, 2, uso_A, "*")
+  print(round(seleccion_geo, 3))
+  op_geo <- par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+  colores <- c("#22664C", "#90BB71", "#E7BE64", "#428DBB")
+  terra::plot(paisaje, col = colores, breaks = .5:4.5, legend = FALSE,
+              axes = FALSE, main = "Paisaje simulado")
+  rect(0, 0, 500, 1000, lwd = 3, border = "#31233A")
+  barplot(seleccion_geo[, "bosque"], col = colores[1], ylim = c(0, 1.6),
+          ylab = "Uso / disponibilidad", main = "Bosque, especie A")
+  abline(h = 1, lty = 2, lwd = 2)
+  par(op_geo)
+} else if (isTRUE(getOption("knitr.in.progress")) &&
+           file.exists("resources/figures/practica05-espacial.png")) {
+  knitr::asis_output(paste0(
+    "\n\n![Paisaje simulado y selección de bosque en dos áreas]",
+    "(../resources/figures/practica05-espacial.png)\n\n"
+  ))
+} else {
+  cat("Para el laboratorio espacial instale", paste(paquetes_geo, collapse = ", "))
+}
+```
+
+En el paisaje completo, el bosque ocupa el 40 % y la razón de selección
+es 1,448. En el oeste, ocupa el 64 % y la razón baja a 0,905. El uso observado
+es el mismo. La delimitación del área cambia la interpretación respecto al
+umbral de uno.
+
+**Defensa del grupo.** Repitan el recorte para el este. Presenten las razones
+para las cuatro coberturas y expliquen qué datos de movimiento, barreras y
+estacionalidad justificarían cada límite. Si una cobertura tiene disponibilidad
+cero, detengan el cálculo y revisen la compatibilidad del uso con el área.
+La unidad de remuestreo sigue siendo el individuo.
+
 ## Bloque 2. Competencia y depredación
 
 Complete el simulador de competencia de Lotka-Volterra. Los parámetros son
@@ -229,7 +308,7 @@ degree
 c(links = L, connectance = connectance)
 ```
 
-Añadan `halcon -> insecto`. Recalculen conectancia y definan omnivoría como
+Representen el consumo de insectos por el halcón en la fila `halcon` y la columna `insecto`. Dibujen el flujo de energía como insecto $\rightarrow$ halcón. Recalculen conectancia y definan omnivoría como
 varianza de niveles de los recursos (cero si hay menos de dos). ¿Qué cambió y por
 qué? Después eliminen vínculos observados una sola vez usando los conteos
 `c(9, 7, 6, 4, 2, 5, 1)` y discutan detección.

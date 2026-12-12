@@ -6,6 +6,22 @@ execute:
 
 {{< chapter-actions >}}
 
+::: {.callout-note collapse="true"}
+## Sesión 1 · ¿Qué población representa la media?
+
+**Laboratorio Python y R con rpy2.** Conserve los identificadores de la muestra de iris. Reconstruya el diseño con `survey` y contraste la media, su error estándar y el intervalo t con el cálculo manual. Explique por qué el intervalo se refiere a las 150 flores del marco.
+:::
+
+Este capítulo abre el libro con la decisión que condiciona todas las demás: qué
+población, qué unidad y qué cantidad se quieren estimar. El orden es deliberado.
+Primero se separan población objetivo, marco y unidad; después se introduce la
+probabilidad de inclusión y el estimador de Horvitz--Thompson; finalmente se usa
+`iris` como población finita para mostrar qué puede y qué no puede aprenderse de
+un archivo histórico. El objetivo no es memorizar fórmulas, sino adquirir un
+hábito: antes de calcular, explicitar el estimando y el mecanismo que produjo los
+datos. Ese hábito se repetirá en cada capítulo, con unidades, escalas y modelos
+distintos.
+
 ## Diseñar antes de observar
 
 Una investigación ecológica comienza por decidir **qué cantidad**, **en qué
@@ -151,6 +167,13 @@ La separación entre especies muestra que el orden o una selección concentrada 
 un dominio puede alterar la estimación. La relación con longitud de pétalo
 sugiere un auxiliar, pero no reemplaza la selección probabilística.
 
+**Antes de ejecutar.** Declare qué espera del sesgo y de la cobertura al repetir
+un MAS de 30 filas sobre este marco. ¿La media muestral debería quedar cerca de la
+media de los 150 registros? ¿El intervalo debería cubrir el valor verdadero en
+aproximadamente 95% de las repeticiones? Escriba la expectativa antes de mirar
+los resultados; así el diagnóstico evalúa una predicción y no solo describe una
+salida.
+
 ### Selección y estimación por MAS
 
 ```{r}
@@ -173,6 +196,28 @@ round(resultado_mas[-1], 3)
 Cada fila seleccionada representa $N/n=5$ filas del marco. El intervalo describe
 la variación que produciría repetir este MAS. No incluye incertidumbre sobre la
 procedencia, representatividad externa, redondeo o identificación taxonómica.
+
+```{r}
+#| label: ch01-indicadores
+indicadores <- as.integer(U$id %in% ids_mas)
+c(unos = sum(indicadores), ceros = sum(indicadores == 0),
+  pi_teorica = n / N)
+
+set.seed(1101); a <- sample(U$id, n)
+set.seed(1101); b <- sample(U$id, n)
+set.seed(1104); d <- sample(U$id, n)
+c(misma_semilla = identical(a, b),
+  solapamiento_otra_semilla = length(intersect(a, d)) / n)
+```
+
+El indicador vale uno para las filas seleccionadas y cero para el resto. No es
+$\pi_i=0{,}2$: la probabilidad de inclusión pertenece al mecanismo, el indicador
+pertenece a la muestra realizada. La proporción de unos coincide aquí con
+$\pi_i$ porque el MAS es equilibrado en esperanza, no porque cada realización
+tenga exactamente 20% de cada dominio. Con la misma semilla se reproduce la misma
+muestra; con otra semilla se obtiene otra. Seleccionar no es idempotente: aplicar
+el mecanismo dos veces no devuelve el mismo conjunto ni convierte la muestra en
+censos sucesivos.
 
 ### Dominios y modelo descriptivo
 
@@ -228,10 +273,20 @@ c(sesgo = mean(rep_mas[, "est"] - verdad),
   RMSE = sqrt(mean((rep_mas[, "est"] - verdad)^2)))
 ```
 
-El sesgo cercano a cero es consecuencia del MAS sobre este marco. La cercanía
-entre la desviación de estimaciones y el SE medio valida la fórmula para este
-mecanismo; la cobertura diagnostica la aproximación $t$, no la calidad externa
-del archivo.
+El insesgamiento lo establecimos con las probabilidades de inclusión. El experimento de repetición permite otra comprobación. ¿Qué tan grande es la discrepancia entre el sesgo estimado y cero en relación con el azar de nuestros sorteos?
+
+```{r}
+#| label: iris-precision-monte-carlo
+# La única fuente de azar es la selección sobre el marco conocido.
+error <- rep_mas[, "est"] - verdad
+V_diseno <- (1 - n/N) * var(U$Sepal.Length) / n
+cob <- mean(rep_mas[, "cubre"])
+c(sesgo = mean(error), EE_MC_sesgo = sd(error) / sqrt(B),
+  sesgo_varianza = mean(rep_mas[, "se"]^2) - V_diseno,
+  cobertura = cob, EE_MC_cobertura = sqrt(cob * (1 - cob) / B))
+```
+
+La cobertura de 95,35 % supera el nivel nominal en 0,35 puntos porcentuales. El error estándar Monte Carlo ronda 0,47 puntos. Con 2000 sorteos, esa diferencia cabe dentro de la variación esperable del experimento. Aumentar el número de sorteos afina este diagnóstico. Para reducir el error estándar de la media de una muestra tendríamos que cambiar el tamaño o el diseño de esa muestra. Observe también que contrastamos el promedio de las varianzas estimadas con la varianza de diseño. Tomar primero la raíz y después promediar responde a otra pregunta.
 
 ### Sensibilidad a selección y esfuerzo
 
@@ -285,15 +340,16 @@ list(
 sessionInfo()
 ```
 
+**Hacia el siguiente paso.** Si este capítulo mostró cómo estimar una media y
+cómo evaluar su incertidumbre para un mecanismo de selección dado, el siguiente
+problema es comparar mecanismos: aleatorio simple, estratificado, sistemático,
+PPS o por conglomerados. La pregunta deja de ser solo «¿cuánto vale el
+parámetro?» y pasa a ser «¿qué diseño produce una estimación más precisa y
+defendible para esta población?». Esa comparación exige repetir la selección, que
+es el tema del capítulo de diseños probabilísticos.
+
 ## Actividad propuesta para el lector
 
-Use el conjunto real `datasets::ToothGrowth` para estimar la longitud media de
-odontoblastos en el marco completo y por suplemento. Documente procedencia y
-limitaciones experimentales, audite tipos, faltantes, duplicados y balance,
-defina unidad y estimando, explore distribuciones, extraiga un MAS reproducible
-y estime media, SE e intervalo con corrección finita. Compare MAS con muestreo
-estratificado por suplemento mediante repetición sobre los datos observados,
-diagnostique cobertura y RMSE, ajuste un modelo descriptivo con dosis y
-suplemento, revise residuos y observaciones influyentes, y evalúe sensibilidad al
-tamaño de muestra. Interprete qué incertidumbre pertenece al nuevo mecanismo de
-selección y cuál no puede recuperarse del archivo histórico.
+**Primera entrega.** Considere los 60 registros de `datasets::ToothGrowth` como marco. Audite las combinaciones de suplemento y dosis, documente las unidades de la respuesta y estime la media de `len` mediante MAS con corrección finita. Compare el intervalo con la media conocida. ¿Por qué los diez registros por combinación del archivo no garantizan balance en la muestra?
+
+**Después de estudiar los diseños probabilísticos.** Fije el mismo esfuerzo y estratifique por suplemento. Compare cobertura y RMSE al repetir las dos selecciones. Explique qué heterogeneidad quedaría dentro de cada estrato por efecto de la dosis. Distinga la incertidumbre del nuevo sorteo de la que correspondería a replicar el experimento original.

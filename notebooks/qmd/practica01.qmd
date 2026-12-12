@@ -1,4 +1,5 @@
 ---
+lang: es
 title: "Práctica 1: Planificación, calibración y multiplicidad"
 subtitle: "Tamaño de muestra y diagnóstico reproducible en base R"
 execute:
@@ -6,6 +7,13 @@ execute:
   warning: false
   message: false
 ---
+
+
+::: {.callout-note collapse="true"}
+## Sesión 1 · ¿Qué aporta el piloto?
+
+**Laboratorio Python y R con rpy2.** Audite el tamaño y la dispersión del piloto antes de completar las funciones. Explique qué haría con una varianza nula.
+:::
 
 ## Presentación
 
@@ -43,8 +51,8 @@ reproducible.
 
 ## Bloque 1. Media, proporción, CPF y no respuesta
 
-Complete las dos funciones. Aplique `DEFF` antes de la CPF y redondee hacia
-arriba; el número a contactar no puede exceder $N$.
+Complete las dos funciones. Para la media, $S^2$ estima la varianza finita con divisor $N-1$. Para la proporción, $P(1-P)$ usa divisor $N$. Deduzca en cada caso la corrección a partir de la varianza y explique por qué las expresiones coinciden al convertir la dispersión a la misma escala. Aplique `DEFF` antes de la CPF y redondee hacia
+arriba. Conserve la demanda sin limitarla a $N$ y calcule por separado los contactos posibles. Valide entradas escalares finitas, $N$ entero mayor que uno, $S,d,DEFF>0$, confianza y $P$ en (0,1) y respuesta en (0,1].
 
 ```{r}
 #| eval: false
@@ -53,8 +61,9 @@ n_media <- function(N, S, d, conf = 0.95, deff = 1, respuesta = 1) {
   z <- ____
   n0 <- ____
   n_completa <- min(N, ceiling(____))
-  n_contactar <- min(N, ceiling(____))
-  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar)
+  n_contactar <- unname(ceiling(____))
+  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar,
+    disponibles = min(N, n_contactar))
 }
 
 n_proporcion <- function(N, P = 0.5, d, conf = 0.95,
@@ -62,8 +71,9 @@ n_proporcion <- function(N, P = 0.5, d, conf = 0.95,
   z <- ____
   n0 <- ____
   n_completa <- min(N, ceiling(____))
-  n_contactar <- min(N, ceiling(____))
-  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar)
+  n_contactar <- unname(ceiling(____))
+  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar,
+    disponibles = min(N, n_contactar))
 }
 
 plan_media <- n_media(N, sd(piloto$Volume), d = 4,
@@ -97,9 +107,13 @@ escenarios <- expand.grid(
   respuesta = c(0.75, 0.85, 0.95)
 )
 planes <- t(apply(escenarios, 1, function(a)
-  n_media(____, ____, ____, deff = ____, respuesta = ____)[
-    c("n_completa", "n_contactar")]))
+  n_media(N, a[["S"]], a[["d"]], deff = a[["DEFF"]], respuesta = a[["respuesta"]])[
+    c("n_completa", "n_contactar", "disponibles")]))
 sensibilidad <- cbind(escenarios, planes)
+sensibilidad$factible <- sensibilidad$n_contactar <= N
+stopifnot(sum(!sensibilidad$factible) == 11,
+          sensibilidad$n_contactar[15] == 35,
+          sensibilidad$disponibles[15] == 31)
 head(sensibilidad)
 ```
 
@@ -247,7 +261,7 @@ Escriba un informe de 150--200 palabras que incluya:
 $n_0^*=86.70$, 24 completas y 29 contactos.
 
 **Bloque 2.** El presupuesto permite 28 contactos. El plan cuesta 1515: déficit
-de 15.
+de 15. En 11 de los 54 escenarios la demanda excede el marco.
 
 **Bloque 3.** Total verdadero 935.30; HT 950.15; razón 964.98; GREG y calibrado
 965.00. EE aproximados: 121.36 para HT y 16.46 para GREG. Pesos 2.491--2.701,

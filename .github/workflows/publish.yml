@@ -35,8 +35,17 @@ jobs:
       - name: Configurar TinyTeX
         uses: r-lib/actions/setup-tinytex@v2
 
+      - name: Regenerar y comprobar descargas
+        run: |
+          Rscript scripts/build-notebooks.R
+          Rscript scripts/check-planning.R
+          python3 scripts/build-python.py
+
       - name: Renderizar libro
         run: quarto render --profile ci
+
+      - name: Comprobar enlaces y descargas
+        run: python3 scripts/check-book.py
 
       - name: Publicar en GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

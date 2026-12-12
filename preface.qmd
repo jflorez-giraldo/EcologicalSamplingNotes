@@ -30,19 +30,13 @@ donde sean necesarios.
 
 ## Organización
 
-El libro se organiza en seis partes. Las dos primeras desarrollan los
-fundamentos probabilísticos y los métodos de observación en parcelas,
-transectos, organismos y hábitats. Las siguientes estudian estimación de
-poblaciones, ocupación, comparaciones y monitoreo. La quinta parte aborda
-demografía y comunidades; la última integra todo el flujo en un proyecto
-reproducible.
+El recorrido de la maestría comprende ocho unidades, quince capítulos y un laboratorio transversal. En las dos primeras unidades estudiamos cómo se seleccionan las unidades y cómo se observan. Las tres siguientes distinguen asignación experimental, selección transversal y seguimiento. En las tres últimas volvemos a las poblaciones y comunidades para interpretar procesos demográficos, detección e interacciones.
 
 ## Cómo trabajar con los capítulos
 
-Cada capítulo combina teoría, formulación estadística, supuestos, una aplicación
-completa en R con datos reales, interpretación ecológica, análisis de
-sensibilidad y una actividad propuesta para el lector. Los archivos QMD son la fuente principal; los notebooks
-IPYNB se generan a partir de ellos para evitar versiones divergentes.
+Antes de ejecutar un bloque, escriba la cantidad que espera obtener y su unidad. Después del ajuste, identifique qué información permitió estimarla y qué conclusión aún requeriría datos nuevos. Los casos empíricos se distinguen de los ejemplos didácticos y las simulaciones ya identificadas como tales.
+
+Las derivaciones y las soluciones de comprobación pueden consultarse durante el trabajo independiente. Los laboratorios conservan los diseños y los modelos en R. La versión en Python usa `rpy2` para recuperar resultados, compararlos y comunicar su significado. La guía de lectura delimita las tareas de cada sesión.
 
 ## Diversidad de casos
 

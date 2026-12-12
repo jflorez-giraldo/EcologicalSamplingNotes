@@ -7,17 +7,24 @@ execute:
   message: false
 ---
 
+{{< chapter-actions >}}
+
+::: {.callout-note collapse="true"}
+## Sesión 2 · ¿Qué unidad aporta información independiente?
+
+**Laboratorio Python y R con rpy2.** Calcule la dispersión de tallos entre parcelas de BCI. Distinga parcelas, puntos y líneas antes de comparar sus denominadores de cobertura.
+:::
+
 ## Presentación
 
 Esta práctica trabaja con el censo de árboles de Barro Colorado
-(`vegan::BCI` y `vegan::BCI.env`), las mismas 50 hectáreas del capítulo 3, y con
+(`vegan::BCI` y `vegan::BCI.env`), las mismas 50 hectáreas del capítulo de parcelas, y con
 una pequeña red simulada de transectos para ejercitar la cobertura por
 intercepción (el censo no contiene longitudes de línea). El documento es
 autocontenido: construye todos los objetos que necesita, por lo que se resuelve
 en una sesión nueva de R sin depender del resto del capítulo.
 
-**Materiales.** Una instalación de R con el paquete `vegan`. No se requieren
-otros paquetes.
+**Materiales.** El núcleo requiere `vegan`. La extensión espacial utiliza `sf`, `spdep`.
 
 **Cómo trabajar.** La práctica es de construcción guiada: el código de cada
 bloque está incompleto. Los huecos están marcados con `# COMPLETAR` y, en el
@@ -264,6 +271,84 @@ par(mfrow = c(1, 3), mar = c(5, 4, 2, 1))
 `agrupar(M_tallos, 2, 2)`: reporte unidades, densidad, varianza y frecuencia.
 ¿Dónde cae frente a las bandas 1×4 y 4×1? Comente qué pasaría con la varianza
 si el bloque fuera todavía mayor y qué implicaría para la detección de parches.
+
+## Laboratorio espacial. Dependencia entre parcelas contiguas
+
+Sobre el censo completo de BCI, examine si las parcelas vecinas tienen
+conteos similares. Cada celda representa una hectárea y el norte queda arriba.
+Use las coordenadas UTM en metros, zona 17 norte, con WGS84 como referencia
+de trabajo. No asigne estas coordenadas a los transectos simulados.
+
+Compare vecindad por lado (100 m) y por lado o esquina (hasta 141,42 m).
+Los umbrales de 101 y 142 m incluyen las distancias previstas sin alcanzar
+la siguiente fila de parcelas. Los pesos de cada fila suman uno. El estadístico
+I de Moran compara la asociación entre conteos estandarizados y el promedio
+de sus vecinos. Las 999 permutaciones contrastan asociación positiva al
+reasignar los conteos sobre el mismo marco.
+
+Ejecute primero el bloque 0. El notebook de Python usa estos paquetes mediante
+`rpy2`. Sin ellos, la edición del libro muestra la figura de referencia.
+
+```{r}
+#| label: practica03-espacial
+#| fig-width: 10
+#| fig-height: 4.4
+paquetes_geo <- c("sf", "spdep")
+if (all(vapply(paquetes_geo, requireNamespace, logical(1), quietly = TRUE))) {
+  set.seed(3206)
+  p_geo <- sf::st_as_sf(marco, coords = c("UTM.EW", "UTM.NS"), crs = 32617)
+  xy_geo <- sf::st_coordinates(p_geo)
+  # Las distancias de 100 y 141.42 m distinguen lados y diagonales.
+  vecinos <- lapply(c(lado = 101, diagonal = 142), function(limite) {
+    nb <- spdep::dnearneigh(xy_geo, 0, limite)
+    stopifnot(all(spdep::card(nb) > 0))
+    spdep::nb2listw(nb, style = "W")
+  })
+  moran_geo <- t(vapply(vecinos, function(w) {
+    prueba <- spdep::moran.mc(marco$tallos, w, nsim = 999,
+                              alternative = "greater")
+    c(I = unname(prueba$statistic), p = prueba$p.value,
+      pares = sum(spdep::card(w$neighbours))/2)
+  }, numeric(3)))
+  stopifnot(all(moran_geo[, "pares"] == c(85, 157)))
+  print(round(moran_geo, 3))
+  z_geo <- as.numeric(scale(marco$tallos))
+  lag_geo <- spdep::lag.listw(vecinos$lado, z_geo)
+  op_geo <- par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+  pal <- hcl.colors(5, "YlGnBu", rev = TRUE)
+  clase <- cut(z_geo, c(-Inf, -1, -.5, .5, 1, Inf))
+  plot(marco$x, marco$y, type = "n", axes = FALSE, asp = 1, ann = FALSE,
+       xlim = c(.5, 10.5), ylim = c(.5, 5.5))
+  rect(marco$x-.48, marco$y-.48, marco$x+.48, marco$y+.48,
+       col = pal[clase], border = NA)
+  text(marco$x, marco$y, marco$tallos, cex = .72,
+       col = ifelse(as.integer(clase) > 3, "white", "black"))
+  title(main = "Tallos por hectárea")
+  plot(z_geo, lag_geo, pch = 19, col = "#006D77", xlab = "Tallos estandarizados",
+       ylab = "Media de vecinos por lado", main = "Diagrama de Moran")
+  abline(h = 0, v = 0, lty = 3)
+  abline(0, moran_geo["lado", "I"], col = "#BB4937", lwd = 2)
+  par(op_geo)
+} else if (isTRUE(getOption("knitr.in.progress")) &&
+           file.exists("resources/figures/practica03-espacial.png")) {
+  knitr::asis_output(paste0(
+    "\n\n![Tallos por hectárea y diagrama de Moran]",
+    "(../resources/figures/practica03-espacial.png)\n\n"
+  ))
+} else {
+  cat("Para el laboratorio espacial instale", paste(paquetes_geo, collapse = ", "))
+}
+```
+
+Al pasar de 85 a 157 pares de vecinos, I disminuye de 0,450 a 0,282.
+Los valores de p por permutación son 0,001 y 0,002. El patrón positivo
+persiste, aunque su magnitud depende de la escala. La recta del gráfico
+corresponde a la vecindad por lado. Los colores más oscuros indican más tallos.
+
+**Decisión de campo.** Señale un sector con parcelas contiguas de alta
+densidad y plantee cómo distribuiría 15 visitas. Compare su propuesta con
+la práctica 2. Explique por qué el patrón del censo no invalida la varianza
+de diseño del MAS ni identifica por sí solo un proceso de dispersión.
 
 ## Bloque 4. Cobertura por intercepción: transectos y puntos
 

@@ -5,10 +5,12 @@
 Cada capítulo ofrece tres recorridos complementarios:
 
 1. **Fundamentos:** conceptos, notación, estimadores, supuestos e incertidumbre.
-2. **Aplicación completa:** análisis reproducible de datos reales que conecta la pregunta con una
+2. **Aplicación completa:** análisis reproducible que conecta la pregunta con una
    interpretación ecológica mediante código R ejecutable.
 3. **Actividad propuesta para el lector:** extensión autónoma del método a otra
    pregunta, conjunto de datos o decisión analítica.
+
+Los casos reales se documentan en el [catálogo](data-catalog.qmd). Algunas aplicaciones usan conteos didácticos o simulaciones para estudiar mecanismos conocidos, como en el capítulo de interacciones.
 
 La aplicación no debe leerse como una receta universal. Su función es hacer
 visibles las decisiones que suelen quedar ocultas entre la recolección y el
@@ -33,15 +35,123 @@ cuando la aleatoriedad no es el objeto de estudio, rutas relativas y datos con
 procedencia documentada. Las salidas se interpretan en el texto; el código no
 sustituye la argumentación.
 
-Los botones de cada capítulo permiten descargar el QMD y un notebook con kernel
-R. La edición HTML facilita explorar código, mientras el PDF ofrece una lectura
+Los botones de cada capítulo y práctica permiten descargar un QMD con sus
+referencias incorporadas o elegir un notebook para R o para Python con rpy2. Para trabajar fuera
+del libro, instale los paquetes del ejemplo y ejecute `quarto render archivo.qmd`
+en la carpeta de descarga, o abra el IPYNB en Jupyter con IRkernel. En las
+prácticas complete los huecos antes de ejecutar cada ejercicio. La edición HTML facilita explorar código, mientras el PDF ofrece una lectura
 continua.
 
-## Ruta sugerida
+## Laboratorio con Python y R
 
-La Parte I establece notación, inferencia, planificación y uso de información
-auxiliar. Las partes siguientes avanzan por métodos de campo, estimación de
-poblaciones, diseños comparativos y epidemiológicos, demografía, comunidades e
-interacciones. Las prácticas siguen esa progresión. Conviene leer el capítulo de
-síntesis después de haber trabajado al menos un diseño probabilístico, un método
-de campo, una comparación temporal y un análisis comunitario.
+Elija **IPYNB · Python + rpy2** para dirigir el análisis desde Python.
+La primera celda configura R. Las siguientes envían código a una misma sesión
+mediante `rpy2`. Los diseños, modelos y matrices de varianza permanecen en R.
+La última sección recupera un diccionario de estimaciones en Python. Ejecute
+las celdas en orden, con un kernel nuevo para cada capítulo. Para instalar
+el entorno, consulte el apartado de Python del README del repositorio.
+
+En cada laboratorio identifique el estimando, su unidad, la población de
+referencia y la fuente de incertidumbre. Compare el resultado con el cálculo
+manual o con un supuesto alternativo y escriba qué decisión cambiaría.
+Cuando use dos paquetes sobre la misma muestra, su coincidencia comprueba
+el cálculo. Para evaluar sesgo y precisión hay que repetir la selección.
+
+En las prácticas, complete cada bloque marcado antes de ejecutarlo. La
+comprobación final usa los datos iniciales y no califica sus respuestas.
+
+## Tres decisiones espaciales
+
+En la [práctica 2](chapters/practica02.qmd) use `sf` y `spsurvey` para decidir
+dónde seleccionar parcelas. Compare la distancia al punto muestreado más
+próximo con el error al estimar densidad. Conserve el mapa para la
+[práctica 3](chapters/practica03.qmd). Allí, `spdep` permite contrastar dos
+definiciones de vecindad y examinar si las parcelas próximas se parecen.
+
+En la [práctica 5](chapters/practica05.qmd), `terra` permite recortar un
+paisaje simulado y comprobar si el área considerada accesible modifica la
+conclusión sobre selección de hábitat. Los mapas de BCI y el paisaje ficticio
+corresponden a ejercicios independientes.
+
+Para reproducir los tres mapas ejecute el bloque 0 de cada práctica y su
+laboratorio espacial. En Python, actualice los paquetes con el instalador
+del puente indicado en el README. En R, la edición impresa y la web ofrecen
+figuras de referencia para comparar resultados.
+
+## Ruta de trabajo en ocho sesiones
+
+Los resultados siguientes sirven para comprobar la ejecución con las semillas
+del libro. Si cambia la muestra, explique las diferencias antes de corregir
+el código. Conserve la unidad original cuando compare dos estimaciones.
+
+### 1. Del marco al estimador
+
+Empiece con [iris](chapters/chapter01.qmd). El intervalo para la media de
+longitud del sépalo tiene una semiamplitud de 0,233 cm. ¿Bastaría para una
+meta de 0,20 cm? En [diseños probabilísticos](chapters/chapter02.qmd),
+compare el total de 1022,69 pies cúbicos de volumen con los 935,30 del censo.
+El desvío de una muestra no mide el sesgo del procedimiento. Termine con
+[planificación](chapters/chapter02-planificacion.qmd) y documente por qué
+11 escenarios exceden el marco. Use la [práctica 1](chapters/practica01.qmd)
+como diagnóstico e inicie la [práctica 2](chapters/practica02.qmd).
+
+### 2. Medición en campo
+
+En [parcelas](chapters/chapter03.qmd), el muestreo aleatorio simple y la
+selección espacialmente balanceada produjeron 433,67 y 436,27 tallos por
+hectárea. Repita los diseños antes de elegir uno. Contraste intercepción
+por puntos y líneas en la [práctica 3](chapters/practica03.qmd).
+En [transectos](chapters/chapter04.qmd), interprete el CV del 8,1 % de la
+densidad. En [cámaras](chapters/chapter05.qmd), explique por qué los eventos
+por 100 cámara-días y los individuos por hectárea requieren observaciones
+distintas.
+
+### 3. Intervenciones y ensayos
+
+En [estudios comparativos](chapters/chapter08.qmd), el efecto estimado del
+nitrógeno es 5,62 libras por parcela. Examine por qué retirar el bloque puede
+modificar el error estándar aunque el coeficiente apenas cambie. Después
+distinga la selección de participantes de su asignación en un ensayo y
+proponga una comparación cuasiexperimental.
+
+### 4. Estudios observacionales
+
+Abra el [laboratorio transversal](chapters/chapter08-transversal.qmd).
+En la sección final, identifique los pesos, estratos y unidades primarias de
+NHANES. La prevalencia cruda de HI_CHOL es 10,03 % y la ponderada, 11,21 %.
+Explique por qué la diferencia se expresa en puntos porcentuales y qué
+limitación introducen los 745 indicadores faltantes.
+
+### 5. Cohortes, casos y controles y supervivencia
+
+Retome [epidemiología](chapters/chapter08-epidemiologia.qmd) con la
+[práctica 4](chapters/practica04.qmd). Identifique la referencia del OR de
+4,20 en esoph y del HR de 0,599 en lung. Dibuje una línea temporal para cada
+estudio y justifique qué medida puede estimarse con su diseño.
+
+### 6. Poblaciones y observación imperfecta
+
+En [demografía](chapters/chapter10.qmd), compare el crecimiento por estadio
+con el umbral de estabilidad de uno. El intervalo de 0,747 a 0,810 describe
+la proyección del modelo. En [monitoreo](chapters/chapter09.qmd), el cambio
+anual del índice incluye el cero en su intervalo. ¿Qué pregunta responde cada
+análisis? Como ampliación, compare [captura](chapters/chapter06.qmd) y
+[ocupación](chapters/chapter07.qmd). Una abundancia cercana a 50 individuos
+y la probabilidad de ocupación de un sitio corresponden a estimandos distintos.
+
+### 7. Comunidades y uso de recursos
+
+En [comunidades](chapters/chapter11.qmd), equilibrar el peso de los manejos
+cambia la pertenencia conjunta del 6,3 % de los pares de sitios. Discuta a
+qué pregunta responde cada ponderación. Continúe con las curvas de uso y
+disponibilidad en [recursos](chapters/chapter11-interacciones.qmd) y empiece
+la [práctica 5](chapters/practica05.qmd).
+
+### 8. Interacciones y comunicación
+
+En [interacciones](chapters/chapter11-interacciones.qmd), interprete el
+solapamiento de Pianka de 0,620. Proponga una medición que ayude a distinguir
+competencia y disponibilidad compartida. Cierre con el
+[proyecto integrador](chapters/chapter12.qmd). Redacte una conclusión sobre
+la media de 15,11 especies por sitio y explique qué impide extenderla fuera
+de los 70 sitios observados.

@@ -33,3 +33,6 @@ renv/python/
 /Rplots.pdf
 /chapters/*.html
 /*_files*/
+
+.venv/
+.rpy2-library/

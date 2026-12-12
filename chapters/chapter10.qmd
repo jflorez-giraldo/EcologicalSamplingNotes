@@ -11,6 +11,23 @@ execute:
 
 {{< chapter-actions >}}
 
+::: {.callout-note collapse="true"}
+## Sesión 6 · ¿El crecimiento proyectado es robusto?
+
+**Laboratorio Python y R con rpy2.** Con los datos de `popbio`, compare el valor propio dominante con uno y examine el intervalo por remuestreo de parcelas. Comunique el cambio porcentual por paso y contraste la proyección con el periodo reservado para validación.
+:::
+
+La unidad anterior terminó con el tiempo hasta un evento clínico. Aquí el tiempo
+cambia de significado: ya no es un riesgo individual, sino el paso entre estadios
+de una población. La pregunta que organiza el capítulo es cómo se combinan
+supervivencia, crecimiento, reproducción y dispersión para producir cambio
+poblacional. La matriz de transición no es un fin en sí mismo; es una forma de
+contabilidad que obliga a declarar qué entra, qué permanece, qué cambia de estadio
+y qué sale. La aplicación con *Aquilegia chrysantha* muestra esa contabilidad con
+datos reales y, sobre todo, muestra dónde la proyección deja de estar validada por
+los datos. El lector debe terminar sabiendo distinguir una tasa observada, una
+proyección y una predicción.
+
 La demografía conecta destinos individuales con cambio poblacional. Nacimientos,
 supervivencia, crecimiento, reproducción y movimiento deben compartir población,
 intervalo y convención de censo. Una tasa sin denominador y periodo explícitos no
@@ -255,6 +272,12 @@ y discrepancias entre estructura observada y predicha. Sensibilidad razonable
 examina parcelas, periodos y definiciones de estadio, sin convertir una proyección
 en una recomendación automática.
 
+La contabilidad demográfica se pone a prueba con una planta real. El caso obliga
+a decidir qué estadios existen, cómo se estima la transición y dónde termina la
+información observada. La proyección aparece al final, después de auditar las
+tasas, y no antes: primero se construye la matriz, luego se interpreta su valor
+propio y finalmente se contrasta con el periodo reservado.
+
 ## Aplicación completa: demografía de *Aquilegia chrysantha*
 
 ### Procedencia, diseño, unidad y estimandos
@@ -421,9 +444,43 @@ data.frame(stage = stages, observed_initial = as.numeric(n_last),
            projected_next = prediction)
 ```
 
-La proyección posterior a 2003 es un escenario de tasas agrupadas, no una
-observación ni un pronóstico validado. Combina supervivencia aparente y
-reclutamiento asociado, con tasas constantes entre parcelas y años.
+### Supervivencia, transición y reclutamiento en la matriz
+
+La matriz agrupa dos preguntas que conviene separar. Primero, ¿qué les ocurre a
+las plantas ya censadas? Segundo, ¿cuántas plantas nuevas entran al sistema? La
+descomposición $A=T+F$ nombra esos componentes: $T$ reúne supervivencia y cambio
+de estadio de individuos presentes, mientras que $F$ contiene la incorporación
+estimada de nuevos individuos. Esa separación importa porque las columnas de $T$
+deben sumar como máximo uno —cada planta tiene un destino o muere—, pero las
+columnas de $A$ pueden superar uno cuando incluyen descendencia.
+
+```{r}
+#| label: ch10-descomposicion
+T_mat <- A
+T_mat["recruit", ] <- 0
+F_mat <- A - T_mat
+stopifnot(all(T_mat >= 0), all(F_mat >= 0),
+          isTRUE(all.equal(T_mat + F_mat, A)))
+data.frame(stage = stages,
+           sum_T = colSums(T_mat),
+           sum_A = colSums(A))
+data.frame(stage = stages, inicio_2003 = as.numeric(n_last))
+```
+
+La última comprobación revela el alcance de esta proyección concreta. En el corte
+inicial de 2003 hay tres reclutas, seis plantas pequeñas, cuatro grandes y
+**ninguna planta en flor**. Como `F_pooled` se coloca en la columna de plantas en
+flor, su aporte a este paso es cero. La proyección de un paso desde ese estado
+pone a prueba $T$, no la fecundidad. Esto no invalida el ejercicio, pero impide
+presentar la coincidencia con los destinos observados como validación del
+reclutamiento.
+
+Para validar $A$ haría falta un censo posterior que identifique entradas nuevas,
+no solo los destinos de las plantas seguidas. Si ese censo no existe para este
+corte, el componente $F$ debe declararse como no validado. La proyección posterior
+a 2003 es un escenario de tasas agrupadas, no una observación ni un pronóstico
+validado: combina supervivencia aparente y reclutamiento asociado, con tasas
+constantes entre parcelas y años.
 
 ### Tasa asintótica y estructura estable
 
@@ -534,19 +591,20 @@ validation <- d[d$year == max(d$year), ]
 n_origin <- table(factor(validation$stage, levels = stages))
 observed_fates <- table(factor(validation$fate,
                                levels = c(stages, "dead")))[stages]
-predicted_fates <- drop(A_train %*% as.numeric(n_origin))
-diagnostic <- data.frame(
-  stage = stages, observed = as.numeric(observed_fates), predicted = predicted_fates,
-  pearson = (as.numeric(observed_fates) - predicted_fates) /
-    sqrt(pmax(predicted_fates, 1))
-)
-diagnostic
+# Las plantas ya marcadas solo pueden transitar o morir.
+T_train <- A_train
+T_train["recruit", ] <- 0
+predicted_fates <- drop(T_train %*% as.numeric(n_origin))
+observados <- c(as.numeric(observed_fates), sum(validation$fate == "dead"))
+esperados <- c(predicted_fates, sum(n_origin) - sum(predicted_fates))
+stopifnot(sum(observados) == nrow(validation), all(esperados >= 0))
+data.frame(destino = c(stages, "dead"), observados, esperados,
+           diferencia = observados - esperados)
 ```
 
-La comparación es imperfecta porque el reclutamiento de la matriz se alinea por
-parcela-año, mientras los destinos validan plantas ya censadas. Residuos grandes
-señalan variación temporal, clasificación o reclutamiento no representado; no
-identifican por sí solos cuál proceso falló.
+De las 13 plantas seguidas, diez tienen un destino vivo y tres figuran como muertas. Ambas columnas de la tabla deben sumar 13. Esa identidad explica por qué retiramos la fila de reclutamiento del cálculo. Una planta nueva no es el destino de una planta marcada. En este corte el resultado numérico coincidiría al usar $A$ porque ninguna planta inicial estaba en flor. En un corte con floración, incluir $F$ mezclaría dos poblaciones y rompería el balance.
+
+La fila de reclutas es un cero estructural en esta comparación. No aporta evidencia de buen ajuste. Compare en cambio los destinos pequeños, grandes y en flor y el número de muertes. Con tan pocos individuos interesa la magnitud del desacuerdo y su dirección. Para atribuirlo a un cambio de supervivencia harían falta más intervalos independientes y comprobar la clasificación de las plantas.
 
 ### Sensibilidad entre parcelas y periodos
 
@@ -607,6 +665,14 @@ intervalo y la sensibilidad espacial y temporal deben acompañar la matriz.
 - Proyección, diagnóstico e incertidumbre son necesarios antes de interpretar
   dinámica poblacional.
 - Un patrón espacial no identifica por sí solo el proceso de dispersión.
+
+**Hacia el siguiente paso.** La matriz describe transiciones entre censos, pero
+no dice si la población observada está cambiando en el tiempo ni si el cambio es
+tendencia, ciclo o pulso. Para responder eso hace falta un programa de monitoreo
+con protocolo estable y una serie temporal. El siguiente capítulo traslada la
+pregunta demográfica al terreno del monitoreo: cómo separar señal de variación,
+cómo conservar la dependencia temporal y por qué un índice de capturas no es una
+tasa de crecimiento.
 
 ## Ejercicios
 

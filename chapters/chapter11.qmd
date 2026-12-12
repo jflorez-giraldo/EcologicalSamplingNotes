@@ -11,6 +11,22 @@ execute:
 
 {{< chapter-actions >}}
 
+::: {.callout-note collapse="true"}
+## Sesión 7 · ¿Qué comunidades pesan más en la comparación?
+
+**Laboratorio Python y R con rpy2.** Aplique `WeightedCluster` a distancias de Bray–Curtis de `vegan`. Compare pesos iguales por sitio con pesos que equilibran manejos. Cuantifique los pares de sitios que cambian de agrupación. Estos pesos definen dos resúmenes descriptivos y carecen de interpretación como probabilidades de inclusión.
+:::
+
+Los capítulos anteriores estimaron una especie o un sitio. Una comunidad obliga a
+cambiar de objeto: ahora la unidad de análisis contiene muchas especies y la
+pregunta se refiere a su conjunto. Esa escala trae decisiones nuevas. ¿Qué cuenta
+como especie observada? ¿Cómo se comparan sitios con distinto esfuerzo? ¿Qué
+significa un cero? ¿La distancia entre comunidades debe basarse en presencia o en
+abundancia? El capítulo avanza de la matriz comunitaria a los índices clásicos, de
+allí a las distancias y finalmente a la clasificación y ordenación. La aplicación
+con `dune` muestra que los índices son resúmenes dependientes de la escala y del
+diseño, no propiedades absolutas de la comunidad.
+
 Una muestra comunitaria no es una lista completa de especies. Es el resultado de
 una unidad espacial, un periodo, un método, un esfuerzo y una capacidad de
 detección. Por eso, riqueza, diversidad y composición solo son comparables cuando
@@ -125,17 +141,24 @@ Los autovalores negativos advierten que la distancia no es completamente
 euclidiana. La clasificación y la ordenación son vistas complementarias de la
 misma estructura, no pruebas independientes.
 
+La matriz conceptual se concreta en un conjunto real de comunidades. `dune`
+obliga a declarar qué significan sus valores, cómo se calculan los índices y qué
+decisiones de distancia y agrupación cambian la lectura. La aplicación no busca
+descubrir grupos verdaderos; busca mostrar cómo un mismo conjunto produce
+resúmenes distintos según la escala y la métrica elegidas.
+
 ## Aplicación con `vegan::dune`
 
 ### Procedencia, pregunta y auditoría
 
-`vegan::dune` contiene abundancias de 30 especies vegetales en 20 sitios de
-pastizales de dunas, y `dune.env` aporta variables ambientales y de manejo
-[@oksanen2024vegan]. Se describirá la diversidad local y se explorará si sitios
-con formas de manejo semejantes también son semejantes en composición. El caso
-es observacional y la documentación del objeto no proporciona un marco
-probabilístico completo; por ello no se atribuyen efectos causales ni se
-generaliza a todos los pastizales.
+`vegan::dune` contiene **clases de cobertura** de 30 especies vegetales en 20
+sitios de pastizales de dunas, y `dune.env` aporta variables ambientales y de
+manejo [@oksanen2024vegan]. Los valores son códigos de una escala ordinal
+(documentada de 0 a 9), no conteos de individuos. Se describirá la diversidad
+local y se explorará si sitios con formas de manejo semejantes también son
+semejantes en composición. El caso es observacional y la documentación del
+objeto no proporciona un marco probabilístico completo; por ello no se atribuyen
+efectos causales ni se generaliza a todos los pastizales.
 
 ```{r}
 #| label: ch11-datos
@@ -168,6 +191,19 @@ La coincidencia por orden se comprueba en este objeto distribuido por el paquete
 En un proyecto propio se usaría una columna identificadora en ambas tablas; unir
 por posición sin verificar claves es un error silencioso.
 
+### Qué significa la escala de `dune`
+
+Antes de calcular índices conviene fijar qué representan los números de la
+matriz. La documentación de `vegan` describe `dune` como una escala de cobertura
+vegetal; no son individuos ni biomasa. Duplicar un código no garantiza duplicar
+la cobertura física, y sumar códigos entre especies no produce una abundancia
+total interpretable. La **riqueza observada** sigue siendo clara: cuenta especies
+con un registro positivo. Jaccard sobre presencia y ausencia conserva esa
+lectura. Al normalizar los códigos para calcular Shannon o al aplicar
+Bray--Curtis, se impone una interpretación cuantitativa a una escala ordinal; el
+resultado es un resumen descriptivo de la composición registrada, no una
+probabilidad de extraer individuos.
+
 ### Riqueza, Shannon, Simpson y equidad
 
 ```{r}
@@ -180,7 +216,7 @@ evenness <- ifelse(richness > 1, shannon / log(richness), NA_real_)
 site_metrics <- data.frame(
   site = site_id,
   Management = env$Management,
-  total_abundance = rowSums(comm),
+  suma_codigos = rowSums(comm),
   richness = richness,
   shannon = shannon,
   simpson_1_D = simpson_1_D,
@@ -227,7 +263,21 @@ management_summary
 
 Las medias por manejo son resúmenes de grupos pequeños y desbalanceados. No
 constituyen por sí mismas una comparación causal ni corrigen diferencias de
-esfuerzo o detectabilidad.
+esfuerzo o detectabilidad. Los tamaños son 3, 5, 6 y 6 sitios para BF, HF, NM y
+SF. Si se da el mismo peso a cada sitio, la riqueza media es 9,85 especies; si se
+equilibra el peso total de cada manejo, asciende a 10,025. La diferencia no es
+un cambio de estimando poblacional: son dos resúmenes descriptivos con pesos
+distintos.
+
+```{r}
+#| label: ch11-pesos-manejo
+pesos_manejo <- 1 / as.numeric(table(env$Management)[as.character(env$Management)])
+c(media_por_sitio = mean(richness),
+  media_equilibrada_por_manejo = weighted.mean(richness, pesos_manejo))
+```
+
+Estos pesos describen el conjunto observado y no son probabilidades de inclusión.
+No deben confundirse con los pesos de calibración de un diseño probabilístico.
 
 ```{r}
 #| label: ch11-indices-figura
@@ -248,7 +298,7 @@ jaccard <- vegan::vegdist(comm > 0, method = "jaccard", binary = TRUE)
 bray <- vegan::vegdist(comm, method = "bray")
 
 distance_summary <- data.frame(
-  metric = c("Jaccard (presencia-ausencia)", "Bray-Curtis (abundancia)"),
+  metric = c("Jaccard (presencia-ausencia)", "Bray-Curtis (códigos de cobertura)"),
   minimum = c(min(jaccard), min(bray)),
   median = c(median(jaccard), median(bray)),
   maximum = c(max(jaccard), max(bray))
@@ -256,9 +306,17 @@ distance_summary <- data.frame(
 distance_summary
 ```
 
-Una correlación alta entre ambas matrices no las vuelve equivalentes. Jaccard
-pregunta por identidades; Bray-Curtis también conserva la distribución de
-abundancias.
+Jaccard responde a una pregunta sobre la identidad de las especies presentes. Bray–Curtis asigna más influencia a diferencias entre códigos altos de cobertura. Podemos evaluar cuánto depende la comparación de haber tratado las separaciones entre categorías como si fueran iguales.
+
+```{r}
+#| label: dune-escala-cobertura
+# La raíz conserva ceros y orden, pero comprime las categorías altas.
+bray_raiz <- vegan::vegdist(sqrt(comm), method = "bray")
+cambios <- abs(as.numeric(bray) - as.numeric(bray_raiz))
+c(pares = length(cambios), mediana = median(cambios), maximo = max(cambios))
+```
+
+Entre los 190 pares, el cambio absoluto mediano es 0,049 y el máximo alcanza 0,121 en una escala de cero a uno. Jaccard permanece idéntico porque ninguna especie cambia de presencia a ausencia. Si dos sitios se agrupan solo con determinada codificación, conviene revisar qué especies explican esa proximidad antes de darle un nombre ecológico al grupo. La transformación permite evaluar sensibilidad sin atribuir porcentajes de cobertura a los códigos.
 
 ### Clasificación jerárquica
 
@@ -308,7 +366,7 @@ a los autovalores positivos. La figura comprime información: proximidad sugiere
 composición semejante, pero solapamiento o separación visual no establece una
 diferencia poblacional.
 
-### Sensibilidad a abundancia y presencia
+### Sensibilidad a la escala y a la presencia
 
 ```{r}
 #| label: ch11-sensibilidad
@@ -325,17 +383,16 @@ ordination_distance_correlation <- cor(
 
 sensitivity <- data.frame(
   comparison = c("Pares agrupados igual: Bray frente a Jaccard",
-                 "Distancias en ordenación: abundancia frente a raíz"),
+                 "Distancias en ordenación: códigos frente a raíz"),
   agreement = c(cluster_agreement, ordination_distance_correlation)
 )
 sensitivity
 ```
 
 La primera medida compara decisiones de agrupación por pares; la segunda compara
-la geometría representada después de reducir la influencia de especies
-abundantes. Ninguna selecciona una versión vencedora. Si la lectura ecológica
-cambia, debe explicarse si la pregunta depende de identidad, abundancia o
-dominancia.
+la geometría representada después de reducir la influencia de los códigos altos.
+Ninguna selecciona una versión vencedora. Si la lectura ecológica cambia, debe
+explicarse si la pregunta depende de identidad, magnitud codificada o dominancia.
 
 ## Supuestos y alcance
 
@@ -344,7 +401,8 @@ dominancia.
 - Área, duración, método, periodo y resolución taxonómica son comparables.
 - Los ceros provienen de esfuerzo válido; los faltantes no se codifican como
   ausencia.
-- Conteos o abundancias son comparables entre sitios y no mezclan escalas.
+- Los códigos de cobertura comparten una definición y no se mezclan con conteos
+de individuos.
 - La detección imperfecta limita la interpretación de riqueza y composición.
 - La distancia y transformación corresponden a la pregunta ecológica.
 - Clasificación y ordenación describen los sitios observados; no identifican por
@@ -365,17 +423,26 @@ dominancia.
 
 ## Síntesis
 
-- Riqueza cuenta especies observadas; Shannon combina riqueza y abundancia;
-  Simpson enfatiza las especies comunes; la equidad compara Shannon con su
-  máximo para la riqueza registrada.
+- Riqueza cuenta especies observadas; Shannon combina riqueza y los códigos de
+  cobertura; Simpson enfatiza los códigos altos; la equidad compara Shannon con
+  su máximo para la riqueza registrada.
 - Jaccard representa identidad en presencia-ausencia y Bray-Curtis representa
-  diferencias de abundancia sin usar dobles ceros.
+  diferencias en los códigos sin usar dobles ceros.
 - Clasificación y ordenación resumen una matriz de disimilitud y dependen de las
   decisiones previas sobre unidad, métrica y transformación.
 - El diseño, el esfuerzo, la detección y la taxonomía limitan cualquier lectura
   ecológica de los índices.
 - Una aplicación responsable muestra auditoría, definiciones, sensibilidad y
   alcance, no solo una figura multivariada.
+
+**Hacia el siguiente paso.** Los índices y ordenaciones describen patrones de
+composición, pero no identifican los procesos que los producen. Dos comunidades
+pueden parecerse porque comparten hábitat, porque compiten, porque una depreda a
+la otra o porque comparten historia. El siguiente capítulo aborda esas
+interacciones de frente: uso y disponibilidad de recursos, competencia,
+depredación y redes tróficas. La pregunta cambia de “¿qué tan similares son estas
+comunidades?” a “¿qué mecanismo podría explicar el patrón, y qué observación
+permitiría distinguirlo?”.
 
 ## Actividad propuesta para el lector
 
@@ -386,6 +453,6 @@ dominancia.
 3. Repita la aplicación con enlace completo y enlace simple. Compare los
    dendrogramas sin afirmar que uno revela grupos verdaderos.
 4. Construya ordenaciones separadas con Jaccard y Bray-Curtis. Relacione los
-   cambios con identidad y abundancia.
+   cambios con identidad y magnitud codificada.
 5. Proponga un protocolo de campo que haga comparables área, esfuerzo, periodo,
    taxonomía y ceros entre unidades.

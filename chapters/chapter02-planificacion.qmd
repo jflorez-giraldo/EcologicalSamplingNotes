@@ -9,6 +9,23 @@ execute:
 
 {{< chapter-actions >}}
 
+::: {.callout-note collapse="true"}
+## Sesión 1 · ¿Es viable la precisión propuesta?
+
+**Laboratorio Python y R con rpy2.** Use `survey::calibrate` para reproducir el total calibrado con el producto del diámetro al cuadrado por la altura como auxiliar. Compare errores estándar, examine los pesos y separe los escenarios que exigen más contactos de los disponibles. Una ganancia de precisión debe justificarse antes de reducir el esfuerzo.
+:::
+
+Este capítulo es la consecuencia operativa del anterior. Una vez elegido el
+mecanismo de selección, todavía falta responder si el estudio es viable: cuántas
+unidades hay que contactar, cuánto costará, qué precisión se alcanzará y qué
+ocurre si la respuesta o el marco no cumplen lo previsto. La lógica se invierte
+respecto de la práctica común. No se parte de un número cómodo de muestras para
+ver qué sale; se parte del estimando, de una semiamplitud tolerable y de un
+presupuesto, y se calcula qué diseño puede sostener esa promesa. El capítulo
+avanza desde las fórmulas de tamaño hasta la calibración y el muestreo indirecto,
+siempre con la misma pregunta de fondo: ¿qué afirmación queda respaldada si el
+plan se ejecuta tal como fue escrito?
+
 ## Fundamentos: planear desde el estimando
 
 El tamaño de muestra no es una propiedad del estudio aislada de su pregunta. Se
@@ -48,18 +65,11 @@ $$
 n_0=\frac{z_{1-\alpha/2}^2S^2}{d^2}.
 $$
 
-Una forma convencional de aplicar la corrección por población finita (CPF) es
+Al imponer $z^2 S^2(1/n-1/N)\leq d^2$ obtenemos $1/n\leq 1/n_0+1/N$. Si el piloto estima $S^2$ con divisor $N-1$ en la población, se requiere
 
-$$
-n_{CPF}=\frac{n_0}{1+(n_0-1)/N}.
-$$
+$$n\geq \frac{Nn_0}{N+n_0}.$$
 
-Se redondea hacia arriba. La pequeña diferencia entre esta expresión y resolver
-directamente la fórmula de varianza anterior, $n=Nn_0/(N+n_0)$, procede de la
-convención usada para la varianza finita; debe declararse, pero rara vez cambia
-el entero final. La CPF solo corresponde cuando el marco tiene $N$ unidades, se
-muestrea sin reemplazo y la inferencia queda en esa población. No debe aplicarse
-porque el área de estudio parezca pequeña.
+Redondee hacia arriba una sola vez. Para una variable binaria, $S^2=NP(1-P)/(N-1)$. Al sustituir y cancelar $N$ se obtiene la fórmula siguiente. Las expresiones son equivalentes una vez convertida la dispersión. Conservar el mismo valor numérico y cambiar el divisor cambia el problema. La corrección requiere un marco finito y selección sin reemplazo.
 
 ### Proporción
 
@@ -166,26 +176,46 @@ deberían integrarse mediante un diseño previsto o reservarse; no se puede llam
 
 ### Funciones transparentes de planificación
 
+Si el piloto es constante o la proporción observada es cero o uno, revise el
+piloto antes de planificar. Use una dispersión positiva justificada o, para una
+proporción desconocida, el valor conservador 0.5. Las funciones rechazan esos
+extremos para evitar recomendar una muestra vacía.
+
 ```{r}
 #| label: plan-funciones
+validar_plan <- function(N, d, conf, deff, respuesta) {
+  valores <- list(N, d, conf, deff, respuesta)
+  escalar <- function(x) is.numeric(x) && length(x) == 1 && is.finite(x)
+  stopifnot(all(vapply(valores, escalar, logical(1))),
+            N > 1, N == floor(N), d > 0, conf > 0, conf < 1,
+            deff > 0, respuesta > 0, respuesta <= 1)
+}
+
+planificar <- function(N, varianza, d, conf, deff, respuesta, denom = N) {
+  z <- qnorm((1 - conf) / 2, lower.tail = FALSE)
+  n0 <- unname(deff * z^2 * varianza / d^2)
+  stopifnot(is.finite(n0), n0 > 0)
+  n_completa <- ceiling(N / (1 + denom / n0))
+  n_contactar <- unname(ceiling(n_completa / respuesta))
+  disponibles <- min(N, n_contactar)
+  esperadas <- unname(disponibles * respuesta)
+  margen <- z * sqrt(deff * varianza * (N - esperadas) /
+                       (denom * esperadas))
+  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar,
+    disponibles = disponibles, esperadas = esperadas, margen = unname(margen))
+}
+
 n_media <- function(N, S, d, conf = 0.95, deff = 1, respuesta = 1) {
-  stopifnot(N > 1, S >= 0, d > 0, deff > 0,
-            respuesta > 0, respuesta <= 1)
-  z <- qnorm(1 - (1 - conf) / 2)
-  n0 <- deff * z^2 * S^2 / d^2
-  n_completa <- min(N, ceiling(n0 / (1 + (n0 - 1) / N)))
-  n_contactar <- min(N, ceiling(n_completa / respuesta))
-  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar)
+  validar_plan(N, d, conf, deff, respuesta)
+  stopifnot(is.numeric(S), length(S) == 1, is.finite(S), S > 0)
+  planificar(N, S^2, d, conf, deff, respuesta)
 }
 
 n_proporcion <- function(N, P = 0.5, d, conf = 0.95,
                          deff = 1, respuesta = 1) {
-  stopifnot(P >= 0, P <= 1)
-  z <- qnorm(1 - (1 - conf) / 2)
-  n0 <- deff * z^2 * P * (1 - P) / d^2
-  n_completa <- min(N, ceiling(n0 / (1 + (n0 - 1) / N)))
-  n_contactar <- min(N, ceiling(n_completa / respuesta))
-  c(n0 = n0, n_completa = n_completa, n_contactar = n_contactar)
+  validar_plan(N, d, conf, deff, respuesta)
+  stopifnot(is.numeric(P), length(P) == 1, is.finite(P), P > 0, P < 1)
+  planificar(N, P * (1 - P), d, conf, deff, respuesta, denom = N - 1)
 }
 
 plan_media <- n_media(N, sd(piloto$Volume), d = 4,
@@ -238,15 +268,24 @@ escenarios <- expand.grid(
 )
 planes <- t(apply(escenarios, 1, function(a)
   n_media(N, a["S"], a["d"], deff = a["DEFF"],
-          respuesta = a["respuesta"])[c("n_completa", "n_contactar")]))
+          respuesta = a["respuesta"])[c("n_completa", "n_contactar",
+                                      "disponibles", "margen")]))
 sensibilidad <- cbind(escenarios, planes)
-sensibilidad[c(1, 8, 15, 22, 29, 36, 43, 50), ]
+sensibilidad$factible <- sensibilidad$n_contactar <= N
+stopifnot(sum(!sensibilidad$factible) == 11,
+          sensibilidad$n_contactar[15] == 35,
+          sensibilidad$disponibles[15] == 31)
+filas <- c(1, 8, 15, 22, 29, 36, 43, 50)
+sensibilidad[filas, c("S", "d", "DEFF", "respuesta", "n_completa")]
+sensibilidad[filas, c("n_contactar", "disponibles", "margen", "factible")]
 ```
 
 La precisión domina el esfuerzo porque $d$ entra al cuadrado. Una menor tasa de
-respuesta aumenta contactos, no información de quienes sí responden. Cuando la
-CPF acerca el plan a un censo, distintos supuestos pueden producir el mismo entero
-por el límite $N$; eso no significa que sean equivalentes en una población grande.
+respuesta aumenta contactos, no información de quienes sí responden. En 11 de los 54 escenarios la demanda supera el marco. En la fila 15 se
+necesitan 26 respuestas y 35 contactos. Los 31 disponibles producirían en promedio
+23.25 respuestas. La columna `margen` aproxima la semiamplitud al sustituir el
+tamaño por las respuestas esperadas en la fórmula de planificación con CPF.
+La factibilidad se evalúa en promedio y no garantiza alcanzar la meta.
 
 ## DEFF retrospectivo con `vegan::BCI`
 
@@ -536,6 +575,13 @@ produjo $n$. Si la tasa de respuesta fue menor, cambiaron conglomerados o se
 calibraron pesos, la incertidumbre debe incorporar esos hechos. Alcanzar el tamaño
 nominal no repara cobertura incompleta, detección imperfecta o error de medición.
 
+**Hacia el siguiente paso.** El plan ya tiene tamaño, costo y una precisión
+declarada, pero sigue siendo un plan sobre unidades abstractas. En ecología, esas
+unidades ocupan un territorio y su forma, tamaño y ubicación cambian lo que se
+observa. El siguiente capítulo baja del diseño al mapa: parcelas, cuadrantes e
+intercepción, y muestra por qué el soporte espacial es parte del estimando y no
+un detalle de campo.
+
 ## Ejercicios
 
 ### Teóricos
@@ -560,7 +606,7 @@ nominal no repara cobertura incompleta, detección imperfecta o error de medici�
 
 ### En R
 
-1. Modifique `n_media()` para devolver la semiamplitud esperada del entero final.
+1. Compare el margen previsto con el obtenido al redondear hacia abajo las respuestas esperadas.
 2. Repita `rep_aux` con `x_aux = Girth`; compare sesgo, DE y RMSE.
 3. Fuerce una meta auxiliar alejada de la muestra, examine pesos negativos y
    explique por qué una igualdad de calibración puede ser numéricamente correcta
@@ -615,8 +661,11 @@ Diseñe un estudio para estimar la riqueza media por hectárea en `vegan::BCI` c
 una semiamplitud elegida y justificada. Use un subconjunto reproducible de diez
 hectáreas como piloto, pero evalúe retrospectivamente el plan contra las 50 solo
 después de fijarlo. Compare MAS y franjas como conglomerados; estime ICC y `DEFF`,
-imponga un mínimo de seis unidades primarias, añada tres escenarios de respuesta
-y una función de costo con viaje y medición. Use tallos totales como auxiliar,
+imponga un mínimo de seis unidades primarias y explique por qué solo las diez
+columnas, entre las dos orientaciones de la cuadrícula de cinco filas, permiten
+cumplirlo. Añada tres escenarios de respuesta
+y una función de costo con viaje y medición. Antes de usar tallos totales como auxiliar, indique cómo se conocería su total
+antes del sorteo y qué costo tendría obtenerlo. Si está disponible,
 construya GREG y pesos calibrados en base R, diagnostique extremos y tamaño
 efectivo, y repita ambos diseños sobre el censo para comparar sesgo, RMSE y
 cobertura. Entregue una recomendación con magnitud, incertidumbre, supuestos,

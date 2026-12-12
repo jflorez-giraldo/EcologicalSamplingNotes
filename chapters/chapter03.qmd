@@ -9,6 +9,22 @@ execute:
 
 {{< chapter-actions >}}
 
+::: {.callout-note collapse="true"}
+## Sesión 2 · ¿Cómo influye la ubicación de las parcelas?
+
+**Laboratorio Python y R con rpy2.** Seleccione 15 parcelas espacialmente balanceadas con `spsurvey`. Compare la media ponderada de tallos por hectárea con el MAS y el censo de BCI. Repita la selección antes de recomendar un diseño. El error estándar del MAS solo describe ese diseño.
+:::
+
+El capítulo anterior planificó sobre unidades abstractas. En un bosque, un
+pastizal o un arrecife, esas unidades ocupan espacio y su forma decide qué
+organismos entran en la observación. Este capítulo introduce el **soporte** como
+parte del estimando: no es lo mismo contar tallos en una hectárea que en un
+cuadrante de 10 m, ni medir frecuencia que cobertura. La secuencia va de la
+geometría de la parcela a la estimación y de allí a la dependencia espacial y al
+cambio de soporte. La aplicación con Barro Colorado permite ver el efecto sobre
+datos reales: la misma comunidad produce números distintos cuando cambia la
+unidad, y esa diferencia es información sobre el diseño, no ruido.
+
 ## Convertir espacio en observaciones
 
 Cuando los organismos no se mueven —plantas sésiles, corales, algas incrustantes,
@@ -149,10 +165,11 @@ las unidades cercanas difieren menos que las lejanas. Es un diagnóstico de la
 estructura espacial —y un aviso sobre las réplicas—, pero no demuestra por sí
 solo un mecanismo biológico.
 
-En la aplicación que sigue veremos cómo estos conceptos se materializan en el
-censo de Barro Colorado: la hectárea como unidad de muestreo y soporte, la
-dependencia del soporte para una especie de presencia parcial, el semivariograma
-como lectura de la agregación, y la decisión del origen de la teselación.
+Las definiciones anteriores se vuelven operativas cuando se aplican a un censo
+real. Barro Colorado permite comparar parcelas de área fija, cambio de soporte y
+dependencia espacial sobre la misma comunidad. El caso no busca estimar todo el
+bosque: busca mostrar cómo el diseño y la geometría de la unidad cambian la
+estimación y su incertidumbre.
 
 ## Aplicación reproducible: parcelas de Barro Colorado
 
@@ -316,7 +333,7 @@ legend("bottomleft", c("Seleccionada", "No seleccionada"),
 ```
 
 ```{r}
-#| label: fig-mas-distribucion
+#| label: fig-bci-mas-distribucion
 #| fig-cap: "Distribución del número de tallos por hectárea en la población y en la muestra MAS."
 breaks_t <- pretty(range(marco$tallos), n = 7)
 hist(marco$tallos, breaks = breaks_t, freq = FALSE, col = "grey90",
@@ -387,7 +404,7 @@ round(metricas_evaluacion(rep_mas, mean(marco$tallos)), 3)
 ```
 
 ```{r}
-#| label: fig-mas-repeticion
+#| label: fig-bci-mas-repeticion
 #| fig-cap: "Distribución de la densidad estimada en 2000 repeticiones del MAS de 15 hectáreas."
 hist(rep_mas[, "est"], breaks = 30, col = "#a7c957", border = "white",
      xlab = "Densidad estimada (tallos/ha)", main = "")
@@ -1015,18 +1032,17 @@ registrar parcelas parciales con su área antes de observar, y no elegir el orig
 después de ver los datos.
 :::
 
+**Hacia el siguiente paso.** Con parcelas de área fija, todo organismo dentro del
+borde se supone detectado. En la práctica, la vegetación, la distancia al
+observador y la conducta hacen que la detección disminuya con la distancia. El
+siguiente capítulo relaja ese supuesto: en lugar de contar lo que aparece dentro
+de una parcela, modela la probabilidad de detectar a distintas distancias. Así, el
+soporte deja de ser solo un área y se convierte en un área efectiva de búsqueda.
+
 ## Actividad propuesta para el lector
 
-Use `vegan::varespec` y `vegan::varechem` (comunidad y variables de suelo de 24
-parcelas). Documente procedencia y limitaciones; verifique correspondencia de
-filas, faltantes, ceros y rangos; defina estratos, unidad de muestreo, soporte,
-unidad de observación y un estimando (densidad o frecuencia) para una especie
-focal; justifique una audaz elección de soporte y una regla de inclusión.
-Estime el parámetro con un MAS reproducible con su incertidumbre; evalúe por
-repetición sesgo, DE, RMSE y cobertura; compare una estratificación previa
-construida con una variable química y discuta si el criterio separa niveles;
-examine la asociación entre parcelas con la información disponible (ubicación o
-suelo); y evalúe la sensibilidad de la frecuencia y de la varianza al soporte
-(varios tamaños y orientación) y al origen de la teselación. Interprete el
-significado de los ceros, el alcance espacial de las conclusiones y qué cambia
-al usar frecuencia en lugar de abundancia.
+En `vegan::varespec`, elija una especie y compruebe que los identificadores de las 24 parcelas coinciden con los de `vegan::varechem`. Revise ceros, faltantes y rangos antes de resumir la cobertura. Para la misma especie, estime mediante MAS la frecuencia de parcelas con registro positivo y la cobertura media incluyendo los ceros. ¿Qué cantidad estimaría si promediara solo valores positivos?
+
+Compruebe que la cobertura media equivale a la frecuencia multiplicada por la media condicional entre parcelas positivas, siempre que exista algún registro positivo. Esta identidad permite distinguir una especie extendida de una que alcanza valores altos en pocos lugares. Explique por qué ninguna de las dos medidas proporciona una densidad de individuos.
+
+Repita la selección para evaluar sesgo, RMSE y cobertura de los intervalos. Compare con una estratificación por suelo solo si la variable química está disponible para todo el marco antes del sorteo. Para estudiar orientación y tamaño de las parcelas, retome la cuadrícula de Barro Colorado de la práctica 3. El orden de las filas de `varespec` no documenta vecindad espacial.
