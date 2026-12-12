@@ -56,7 +56,15 @@ for (chapter in chapters) {
     standalone <- append(standalone, c("references:", paste("  -", entries)), after = 1L)
   }
   writeLines(standalone, target_qmd, useBytes = TRUE)
-  notebook_source <- append(source, "jupyter: ir", after = 1L)
+  # La conversión solo necesita metadatos. Evitamos buscar IRkernel en el
+  # servidor de publicación o incluir rutas locales en las descargas.
+  notebook_source <- append(source, c(
+    "jupyter:",
+    "  kernelspec:",
+    "    name: ir",
+    "    language: R",
+    "    display_name: R"
+  ), after = 1L)
 
   temporary_qmd <- tempfile(fileext = ".qmd")
   writeLines(notebook_source, temporary_qmd, useBytes = TRUE)
@@ -73,6 +81,8 @@ for (chapter in chapters) {
   notebook <- jsonlite::read_json(target_ipynb)
   cells <- Filter(function(cell) cell$cell_type == "code", notebook$cells)
   stopifnot(notebook$metadata$kernelspec$name == "ir",
+            notebook$metadata$kernelspec$language == "R",
+            is.null(notebook$metadata$kernelspec$path),
             length(cells) == sum(grepl("^```[{]r", source)),
             all(vapply(cells, function(cell) length(cell$source) > 0, logical(1))))
 }
