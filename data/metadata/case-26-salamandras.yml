@@ -1,0 +1,24 @@
+dataset:
+  title: "Salamandras en transectos"
+  version: "2015"
+  source_url: "https://books.google.com/books?vid=ISBN9781466555150"
+  accessed: "2026-12-14"
+  license: "Taylor & Francis, 2015. Se citan cifras del estudio, sin redistribuir el libro."
+  citation: "ISBN 978-1-4665-5515-0, capítulo 9, Ejemplo 9.1, p. 126"
+  raw_files: []
+study:
+  purpose: "Trabajar con cifras publicadas redondeadas, sin reconstruir historias."
+  target_population: "Transectos del estudio ocupados por salamandras en 2001"
+  sampling_frame: "39 transectos y cinco visitas en 2001"
+  sampling_unit: "Transecto"
+  observation_unit: "Transecto"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Transecto"
+processing:
+  script: "chapters/chapter07.qmd"
+  output_files: []
+  transformations: ["Trabajar con cifras publicadas redondeadas, sin reconstruir historias."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "ocupación", "label": "Fracción de transectos positivos y estimación de ocupación"}
+  - {"name": "detección y esfuerzo", "label": "Probabilidad condicional por visita y número de visitas"}

@@ -67,6 +67,27 @@ c(fraccion_ausente=q_ausente, inferior=(1-q_ausente)*p_obs,
 
 Si el indicador está definido para todos, la prevalencia completa sería $(1-q)\widehat P_R+qP_{\mathrm{ausente}}$. Los extremos dejan variar el último parámetro entre cero y uno con los pesos fijos. Son límites de sensibilidad sin nivel de confianza. Si parte de las ausencias responde a inelegibilidad, primero habría que redefinir el dominio. Examine la tabla por edad antes de recomendar una imputación.
 
+## ¿Qué cambiaría si sustituyéramos el examen por una convocatoria abierta?
+
+Imaginemos que varios centros comunican sus resultados con el mismo indicador. Un equipo elige deliberadamente centros que cubren perfiles contrastantes. Otro visita los que encuentra durante su recorrido. Un tercero recibe a quienes deciden acudir. Estas reglas corresponden a juicio experto, selección informal y conveniencia. Pueden ser útiles para estudiar un protocolo o detectar problemas, pero ninguna proporciona por sí misma las probabilidades de inclusión de la encuesta [@ecoMethods10, pp. 147–151].
+
+En NHANES podemos comprobar una parte del problema. Separemos la composición por edad de la observación del indicador. La fracción ponderada de examinados sin indicador informa qué grupos aportan menos evidencia, incluso después de aplicar el peso de examen.
+
+```{r}
+#| label: nhanes-ausencia-edad
+# Mantener el diseño completo para el cálculo por dominios.
+por_edad <- survey::svyby(~I(as.numeric(is.na(HI_CHOL))), ~agecat,
+                           encuesta, survey::svymean, vartype="se")
+names(por_edad) <- c("grupo", "fraccion_sin_indicador", "EE")
+por_edad
+```
+
+La fracción sin indicador llega al 16,2 % en el grupo más joven y se sitúa entre 4,8 % y 6,2 % en los demás. Esta desigualdad justifica comprobar los criterios de elegibilidad por edad. La tabla no informa si las personas sin medición tenían concentraciones mayores o menores que las registradas.
+
+Suponga que conocemos las proporciones de edad de la población objetivo, $P_h$. La estandarización directa calcularía $\sum_h P_h\widehat P_{R,h}$. Para extenderla a toda la población necesitamos que, dentro de cada grupo, la prevalencia entre quienes aportan el indicador represente a quienes faltan y que haya observaciones elegibles en cada dominio relevante. Si la falta depende de la propia condición aun después de ajustar por edad, el balance de edades puede ser perfecto y el sesgo persistir.
+
+En una convocatoria abierta, revise primero qué perfiles no pueden llegar al centro. En NHANES, revise primero la elegibilidad del examen y los motivos de ausencia de la medición. Conocer un peso final permite reconstruir el cociente. Para cambiar su población de referencia hacen falta argumentos sobre selección y observación.
+
 **Hacia el siguiente paso.** ¿Qué cambia si queremos estudiar la aparición de casos nuevos? En una cohorte cerrada con seguimiento completo, el riesgo acumulado parte de las personas susceptibles al inicio. Para una tasa sumamos el tiempo que cada persona permaneció en riesgo. En un estudio de casos y controles, la cantidad de controles depende del plan de selección y no reconstruye por sí sola ninguno de esos denominadores. Al leer el próximo capítulo, identifique primero cómo entró cada persona al estudio y después elija la medida de asociación.
 
 ## Actividad propuesta para el lector

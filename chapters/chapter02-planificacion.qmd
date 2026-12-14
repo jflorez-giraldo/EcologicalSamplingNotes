@@ -558,6 +558,56 @@ se usa el divisor poblacional sobre las diez muestras (la `sd()` muestral sería
 sitios. En campo, enlaces omitidos, identificaciones duplicadas o $m_i$ medido
 solo dentro de la muestra introducen sesgo que esta enumeración no representa.
 
+## ¿Cuánto vale otra visita?
+
+Hasta aquí cada unidad contactada podía aportar una medición. Cuando la respuesta es presencia de una especie, una visita completada puede terminar sin registro aunque el sitio esté ocupado. En el presupuesto conviene separar el costo de abrir un sitio, $c_s$, del costo marginal de volver a observarlo, $c_v$. Con presupuesto $B$ y $K$ visitas por sitio podemos atender
+
+$$
+s(K)=\left\lfloor\frac{B}{c_s+Kc_v}\right\rfloor
+$$
+
+sitios, si no hay costos compartidos entre rutas. Esta expresión obliga a declarar qué incluye la apertura. Un desplazamiento largo que se paga en cada visita pertenece a $c_v$. La instalación inicial de una cámara pertenece a $c_s$.
+
+### Dos metas que pueden competir
+
+Suponga que una especie presente se detecta con probabilidad $p$ en cada visita y que las observaciones son independientes dado el estado, que permanece fijo. Fallar en todas tiene probabilidad $(1-p)^K$. Para alcanzar una probabilidad acumulada $q$ de al menos un encuentro se necesitan
+
+$$
+K_{\min}=\left\lceil\frac{\log(1-q)}{\log(1-p)}\right\rceil .
+$$
+
+La desigualdad cambia de sentido al dividir por un logaritmo negativo. La ganancia de la siguiente visita es $p(1-p)^K$. Una vez alta la detección acumulada, otra visita apenas cambia la clasificación del sitio. Sin embargo, el investigador necesita también estimar $p$ y explicar su variación [@ecoMethods9, pp. 140–142].
+
+Tomemos como antecedente las salamandras de 39 transectos del ejemplo 9.1 de MacKenzie. El ajuste publicado da $p=0,26$ y ocupación estimada de 0,59. Usaremos esas cifras redondeadas como valores de planificación. No tenemos los costos de aquella campaña. Para separar biología de presupuesto, expresaremos el costo de apertura en equivalentes de visita y el presupuesto en unidades de ese mismo costo.
+
+```{r}
+#| label: plan-visitas-ocupacion
+# Escenario presupuestario explícito, con parámetros del estudio publicado.
+presupuesto_visitas <- function(p, psi, B, apertura, K = 2:14) {
+  stopifnot(p > 0, p < 1, psi > 0, psi < 1, all(K >= 2),
+            B > 0, apertura >= 0)
+  s <- floor(B/(apertura + K))
+  stopifnot(all(s > 0))
+  q <- 1 - (1-p)^K
+  data.frame(K, s, q, registros = s*psi*q,
+             EE_referencia = sqrt(psi*(1-psi*q)/(s*q)))
+}
+plan_vis <- presupuesto_visitas(.26,.59,300,3)
+k90 <- ceiling(log(.1)/log1p(-.26))
+plan_vis[plan_vis$K %in% c(3,5,k90,10,14), ]
+plan_vis[which.min(plan_vis$EE_referencia), ]
+```
+
+¿De dónde procede el error estándar de referencia? Si $X$ cuenta los sitios con algún registro, bajo independencia entre sitios y ocupación homogénea, $X$ tiene distribución binomial con parámetros $s$ y $\psi q$. Con $q$ conocido, $\widehat\psi=X/(sq)$. Al dividir la varianza de $X$ por $s^2q^2$ resulta $\psi(1-\psi q)/(sq)$. Se trata de un escenario favorable. Estimar la detectabilidad con las mismas historias exige incorporar su incertidumbre y la covarianza con la ocupación.
+
+Con cinco visitas, aproximadamente el 22 % de los sitios ocupados quedaría sin registro. Ocho visitas superan el 90 % de detección acumulada, pero reducen los sitios de 37 a 27 en el presupuesto propuesto. Compare el mínimo de la última columna con la fila que cumple la meta del 90 %. Si la prioridad fuera localizar una población concreta en un sitio conocido, probablemente elegiríamos otra asignación que para estimar una proporción regional.
+
+### ¿Y si lo escaso son los reencuentros?
+
+En dos ocasiones de captura cerrada, con $M$ individuos marcados, población de referencia $N$ y segunda muestra de tamaño $n_2$, la media de recapturas es $Mn_2/N$. Para aspirar a $r$ recapturas en promedio necesitamos $M\ge rN/n_2$. La esperanza puede ocultar una probabilidad preocupante de obtener cero. Bajo mezcla uniforme y selección sin reemplazo esa probabilidad es $\binom{N-M}{n_2}/\binom N{n_2}$ [@ecoMethods7, pp. 91–92]. Use `phyper(0, M, N-M, n2)` para cada tamaño poblacional defendible según el piloto. Redondee los enteros y descarte combinaciones que excedan la población. Un protocolo que modifica la conducta de los marcados exige revisar el cálculo.
+
+**Para P1.** Registre qué valor del piloto utilizaría, cómo cambiaría la decisión si la detección fuera menor y qué parte del costo depende del acceso. Al llegar a las cámaras de zorro rojo volveremos a esta decisión con probabilidades diferentes para cada sitio.
+
 ## Incertidumbre, auditoría y decisiones
 
 Una auditoría previa al trabajo de campo debe conservar, al menos:

@@ -31,7 +31,7 @@ muestra.
 
 Un diseño probabilístico permite aprovechar de manera rigurosa los recursos disponibles para estudiar una población biológica. Su característica fundamental es que cada unidad —por ejemplo, un individuo, una parcela, un árbol o un punto de observación— tiene una probabilidad conocida de ser seleccionada. Esto permite utilizar la información obtenida en la muestra para hacer estimaciones sobre toda la población y, además, cuantificar la incertidumbre asociada a esas estimaciones.
 
-No existe un diseño de muestreo que sea el mejor en todas las situaciones. La elección depende de cómo se distribuye la población, de qué tan diferentes son sus unidades, de la información previa disponible, de las condiciones del territorio y de los costos del trabajo de campo [@manly2015ecological; @lohr2022sampling]. Por esta razón, no basta con seleccionar una muestra que visualmente parezca bien distribuida o representativa: es necesario establecer una regla de selección clara, probabilística y reproducible, que permita conocer cómo y con qué probabilidad fue elegida cada unidad.
+No existe un diseño de muestreo que sea el mejor en todas las situaciones. La elección depende de cómo se distribuye la población, de qué tan diferentes son sus unidades, de la información previa disponible, de las condiciones del territorio y de los costos del trabajo de campo [@ecoMethods2; @lohr2022sampling]. Por esta razón, no basta con seleccionar una muestra que visualmente parezca bien distribuida o representativa: es necesario establecer una regla de selección clara, probabilística y reproducible, que permita conocer cómo y con qué probabilidad fue elegida cada unidad.
 
 Consideremos una población finita formada por $N$ unidades, que representamos como $U={1,\ldots,N}$. Para cada unidad $i$, el indicador $I_i$ toma el valor $1$ si la unidad es seleccionada y $0$ si no lo es. Su probabilidad de inclusión se denota por $\pi_i=P(I_i=1)$, y el peso muestral correspondiente es $w_i=1/\pi_i$. Este peso indica cuántas unidades de la población representa aproximadamente cada unidad observada: cuanto menor sea su probabilidad de selección, mayor será su peso.
 El estimador de Horvitz–Thompson utiliza estos pesos para estimar el total de una variable $y$ en la población:
@@ -1450,6 +1450,132 @@ y ninguno repara una selección no probabilística.
   conservar probabilidades y variación de ambas etapas.
 - **Razón o regresión** aprovechan un marco auxiliar; no reparan una selección no
   probabilística ni una relación inestable.
+
+## Cuando el hallazgo modifica la muestra
+
+Al preparar una búsqueda de una especie agregada, la brigada propone explorar todas las celdas contiguas a cada hallazgo. La propuesta tiene una justificación biológica plausible. Para juzgarla estadísticamente debemos precisar qué oportunidades tuvo cada celda de entrar y cuánto terminará costando la búsqueda. Brown [@ecoMethods3, pp. 33–44] desarrolla esta idea con cercetas y con una planta rara de Castle Hill. La distinción crucial es entre escasez y agregación. Si cada hallazgo queda aislado, la expansión puede agotar el presupuesto en celdas vacías.
+
+### Un protocolo que se escribe antes del primer recorrido
+
+Volvemos al marco de 50 hectáreas de Barro Colorado. Queremos la fracción con al menos un registro de *Miconia argentea*. Seleccionamos 15 hectáreas por MAS sin reemplazo. Una presencia activa las vecinas que comparten lado. Se aplica la misma regla a cada nueva presencia hasta que no queden celdas por examinar. Una ausencia detiene esa rama. Cada celda se mide una sola vez, incluso si varias ramas llegan a ella.
+
+Una **red** reúne las celdas positivas conectadas. Una ausencia inspeccionada por estar junto a la red pertenece al **borde**. No contarla como positiva parece obvio. Más sutil es que entrar por una celda de borde negativa no permite descubrir la red. Dibuje dos manchas separadas por una ausencia y compruebe que esa ausencia podría visitarse desde cualquiera de ellas.
+
+### De las probabilidades de selección a los pesos
+
+Denotemos por $m_k$ el tamaño de la red $k$ y por $t_k$ la suma de la respuesta en ella. Para frecuencia, $t_k=m_k$. Si $n_0$ es el tamaño inicial y $M$ el del marco, la probabilidad de que ninguna unidad de un conjunto de tamaño $a$ aparezca inicialmente es
+
+$$
+q(a)=\frac{\binom{M-a}{n_0}}{\binom M{n_0}}.
+$$
+
+Todas las selecciones capaces de descubrir una red incluyen al menos una de sus celdas. Por complemento, $\alpha_k=1-q(m_k)$. Dos redes distintas son disjuntas y, por inclusión y exclusión, $\alpha_{kl}=1-q(m_k)-q(m_l)+q(m_k+m_l)$. En la diagonal usamos $\alpha_{kk}=\alpha_k$. El estimador de Horvitz–Thompson modificado suma una sola vez cada red descubierta en $\mathcal R$.
+
+$$
+\widehat F_{HT}=\frac{1}{M}\sum_{k\in\mathcal R}\frac{t_k}{\alpha_k},
+\qquad
+\widehat V=\frac{1}{M^2}\sum_{k,l\in\mathcal R}
+\left(1-\frac{\alpha_k\alpha_l}{\alpha_{kl}}\right)
+\frac{t_k t_l}{\alpha_k\alpha_l}.
+$$
+
+Para comprobar el insesgamiento, sustituya la suma sobre redes observadas por una suma sobre todas las redes multiplicada por sus indicadores. En la primera expresión la esperanza del indicador es $\alpha_k$. En la segunda, la esperanza del producto es $\alpha_{kl}$. La estimación de varianza requiere inclusiones conjuntas positivas para las parejas pertinentes. Una salida de varianza cero cuando no se descubre ninguna red no certifica ausencia.
+
+El estimador modificado de Hansen–Hurwitz conserva las entradas iniciales. A cada unidad inicial le asigna $w_i=t_{k(i)}/m_{k(i)}$ si pertenece a una red positiva y cero en otro caso. La media de los $w_i$ estima la frecuencia porque al sumar sobre todas las celdas se reconstruye cada total de red. Bajo el MAS inicial su varianza estimada es $(1-n_0/M)s_w^2/n_0$. Aquí cada $w_i$ positivo vale uno. Por eso esta segunda estrategia coincide exactamente con la frecuencia inicial. Para abundancia dentro de las redes, los promedios ya podrían ser distintos.
+
+### Una auditoría que solo podemos hacer con el censo
+
+```{r}
+#| label: ed-red-0
+# Una unidad se activa al detectar la especie. El borde no activa nuevas búsquedas.
+data(BCI, BCI.env, package = "vegan")
+pres <- as.integer(BCI[, "Miconia.argentea"] > 0)
+M <- length(pres)
+xy_bci <- BCI.env[c("UTM.EW", "UTM.NS")]
+lado <- as.matrix(dist(xy_bci)) == 100
+stopifnot(sum(lado) == 170, identical(rownames(BCI), rownames(BCI.env)))
+expandir <- function(inicio) {
+  vistas <- inicio
+  repeat {
+    activas <- vistas[pres[vistas] == 1]
+    nuevas <- which(rowSums(lado[, activas, drop = FALSE]) > 0)
+    mas <- union(vistas, nuevas)
+    if (length(mas) == length(vistas)) return(sort(vistas))
+    vistas <- mas
+  }
+}
+# El censo permite anticipar todas las redes para evaluar el diseño.
+alcance <- lapply(seq_len(M), expandir)
+redes <- unique(lapply(alcance[pres == 1], function(j) j[pres[j] == 1]))
+m_red <- lengths(redes)
+n_ini <- 15L
+omitir <- function(k) choose(M - k, n_ini) / choose(M, n_ini)
+alfa <- 1 - omitir(m_red)
+conj <- outer(m_red, m_red, function(a,b)
+  1 - omitir(a) - omitir(b) + omitir(a+b))
+diag(conj) <- alfa
+# Cada columna enumera los arranques individuales que alcanzan la parcela.
+llega <- t(vapply(alcance, function(a) seq_len(M) %in% a, logical(M)))
+costo_medio <- sum(1 - omitir(colSums(llega)))
+data.frame(unidades = m_red, inclusion = alfa)
+```
+
+Las seis redes contienen 1, 7, 1, 1, 10 y 3 celdas. Una presencia aislada tiene probabilidad 0,30 de entrar. La red de diez se descubre con probabilidad cercana a 0,982. Si tratáramos todas las parcelas finales como equiprobables, perderíamos esta distinción.
+
+En campo solo se trazan redes alcanzadas. Aquí enumeramos además el alcance de cada posible punto de partida para estudiar el costo. Una columna de `llega` identifica las unidades iniciales desde las cuales terminaríamos visitando una celda, incluidos los bordes compartidos. Sumando las probabilidades de visita obtenemos el número esperado de hectáreas inspeccionadas.
+
+```{r}
+#| label: ed-red-1
+# Solo las redes alcanzadas aportan al estimador y a su varianza.
+estimar_red <- function(inicio) {
+  final <- which(colSums(llega[inicio, , drop = FALSE]) > 0)
+  h <- which(vapply(redes, function(j) any(j %in% inicio), logical(1)))
+  z <- m_red[h] / alfa[h]
+  ij <- conj[h,h,drop = FALSE]
+  v <- sum((1 - outer(alfa[h], alfa[h]) / ij) * outer(z,z))
+  c(inicial = mean(pres[inicio]), ingenua = mean(pres[final]),
+    HT = sum(z)/M, var_HT = v/M^2, esfuerzo = length(final))
+}
+set.seed(3401)
+inicio_bci <- sample.int(M, n_ini)
+res_red <- estimar_red(inicio_bci)
+c(res_red, verdad = mean(pres), esfuerzo_esperado = costo_medio)
+```
+
+En la muestra inicial hay cuatro positivas. La búsqueda termina con 17 positivas entre 39 visitadas. La fracción final de 0,436 queda más cerca del censo de 0,46 que la estimación ponderada de 0,354. Sería tentador elegir el método por esta coincidencia. Repitamos el procedimiento antes de hacerlo.
+
+### Comparar a costo esperado equivalente
+
+La expansión demanda en promedio 41,70 visitas. Para construir una comparación con igual costo unitario mezclamos muestras simples de 41 y 42 parcelas, dando a la segunda la probabilidad indicada por la parte decimal. Así igualamos el esfuerzo esperado sin inventar tallos ni alterar el bosque.
+
+```{r}
+#| label: ed-red-2
+# El MAS alterna dos enteros para igualar el número esperado de visitas.
+set.seed(3402)
+ensayos <- t(replicate(3000, {
+  a <- estimar_red(sample.int(M, n_ini))
+  k <- floor(costo_medio) + rbinom(1, 1, costo_medio %% 1)
+  c(a, MAS_costo = mean(pres[sample.int(M, k)]))
+}))
+errores <- ensayos[,c("inicial","ingenua","HT","MAS_costo")] - mean(pres)
+round(rbind(sesgo = colMeans(errores), RMSE = sqrt(colMeans(errores^2)),
+            EE_MC_sesgo = apply(errores,2,sd)/sqrt(nrow(errores))), 4)
+c(var_teorica = sum((conj - outer(alfa,alfa)) *
+                     outer(m_red/alfa,m_red/alfa))/M^2,
+  media_var_est = mean(ensayos[,"var_HT"]),
+  DE_costo = sd(ensayos[,"esfuerzo"]),
+  prob_mas_40 = mean(ensayos[,"esfuerzo"] > 40))
+```
+
+En 3000 repeticiones, el RMSE baja de aproximadamente 0,111 para el MAS inicial a 0,077 para HT adaptativo. Pero el MAS de costo comparable alcanza cerca de 0,032. La media ingenua también parece competitiva en este marco. Su sesgo empírico es pequeño en relación con el error Monte Carlo y eso no establece una propiedad general del estimador. El valor de comprobar la varianza HT contra la expresión exacta es poder auditar los pesos sin depender de esa coincidencia.
+
+La brigada que solo dispone de 40 visitas excedería su presupuesto en cerca del 74 % de los recorridos. Detener la expansión a mitad de red modificaría las probabilidades utilizadas arriba. Si el límite es rígido, hay que rediseñar la búsqueda antes de salir. Si el desplazamiento domina el costo, sustituya el conteo de visitas por una función que incluya recorridos. La comparación económica podría cambiar.
+
+**Transferencia a P2 y P3.** El marco contiene 21 especies registradas en una sola parcela, 19 en dos y 10 en tres. Declare cómo seleccionaría una especie antes de evaluar la precisión. Para una especie con una sola presencia, deduzca cuánto cambia la probabilidad de descubrirla al expandir desde celdas positivas. Explique qué información aportan entonces las visitas adicionales.
+
+### Estratificación posterior y adaptación
+
+Si se conocen los tamaños poblacionales de clases de hábitat después de extraer la muestra inicial, puede estimarse la media como $\sum_h (M_h/M)\bar y_{s,h}$. La postestratificación requiere resolver qué hacer con clases sin observaciones y reconocer que los tamaños muestrales por clase son aleatorios [@ecoMethods2, p. 23]. Aquí la composición final depende además de la respuesta. Ajustar por hábitat sin reconstruir las probabilidades de visita dejaría sin resolver la selección inducida por los hallazgos.
 
 ## Reproducibilidad y alcance
 

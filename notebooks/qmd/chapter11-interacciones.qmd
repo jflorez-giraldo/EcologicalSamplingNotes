@@ -534,6 +534,37 @@ esos vínculos sean falsos: muestra dependencia del esfuerzo y la regla de
 clasificación. Comparar redes exige estandarizar visitas, métodos, taxonomía y
 periodo, o modelar explícitamente detección.
 
+## ¿Una asociación positiva refuta la competencia?
+
+En las cámaras del capítulo anterior se registraron coyotes y zorros rojos en los mismos sitios. Ambas especies podrían utilizar senderos, responder a ambientes parecidos o cambiar su conducta al encontrarse. Antes de interpretar una tabla de coocurrencia necesitamos precisar si sus celdas representan uso real o detección acumulada durante tres visitas.
+
+```{r}
+#| label: interaccion-camaras
+# Conservar sitios sin detecciones y la condición de sendero.
+data(MesoCarnivores, package="unmarked")
+pares_cam <- with(MesoCarnivores, data.frame(
+  zorro=rowSums(redfox)>0, coyote=rowSums(coyote)>0,
+  sendero=sitecovs$Trail))
+stopifnot(!anyNA(pares_cam), nrow(pares_cam)==1437)
+tab_cam <- with(pares_cam, table(zorro,coyote,sendero))
+tab_cam
+# Contrastar probabilidades de registro con y sin estratificación.
+prop_cam <- function(d) {
+  a <- mean(d$zorro[d$coyote]); b <- mean(d$zorro[!d$coyote])
+  c(con_coyote=a,sin_coyote=b,diferencia=a-b)
+}
+contr_cam <- rbind(global=prop_cam(pares_cam),
+  sin_sendero=prop_cam(subset(pares_cam,sendero==0)),
+  con_sendero=prop_cam(subset(pares_cam,sendero==1)))
+round(contr_cam,3)
+```
+
+Fuera de senderos, el zorro aparece en 18 de 163 sitios con registro de coyote y en 55 de 810 sin él. En senderos las proporciones son 56 de 238 y 32 de 226. Las diferencias mantienen el signo dentro de ambos grupos y se reducen frente al contraste global. Parte de la asociación agregada coincide con una composición distinta de sitios. No sabemos todavía cuánto corresponde a hábitat compartido, visibilidad o respuesta conductual.
+
+Una especie podría evitar al competidor durante unas horas y aun así utilizar el mismo sitio durante la temporada. La agregación temporal ocultaría esa evitación. Para discriminar mecanismos, conservaría las horas de encuentro y de funcionamiento de las cámaras, repetiría mediciones fuera de senderos y mediría la disponibilidad de presas. Antes de ajustar un modelo de ocupación conjunta definiría qué dependencia se permite entre detecciones condicionadas al uso de ambas especies. Tres visitas con pocos encuentros conjuntos limitan la complejidad identificable.
+
+**Para la defensa de P5.** Dibuje por separado el vínculo trófico hipotético y la asociación observada en cámaras. Indique qué evidencia exigiría para pasar de coexistencia espacial a consumo directo o a un efecto sobre el crecimiento del competidor. El registro empírico permite examinar una asociación. Las trayectorias didácticas anteriores permiten estudiar las consecuencias de un mecanismo especificado. Mantenga esa distinción al comunicar resultados.
+
 ## Interpretación integrada
 
 - Selección compara uso con una disponibilidad definida; no basta informar uso.

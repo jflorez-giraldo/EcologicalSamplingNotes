@@ -1,0 +1,24 @@
+dataset:
+  title: "Pinos negros japoneses"
+  version: "3.1-9"
+  source_url: "https://cran.r-project.org/package=spatstat.data"
+  accessed: "2026-12-14"
+  license: "Consultar la licencia del paquete y la atribución del conjunto en su ayuda."
+  citation: "spatstat.data::japanesepines"
+  raw_files: ["package:spatstat.data/japanesepines"]
+study:
+  purpose: "Conservar las posiciones. La trayectoria publicada se interpreta por separado."
+  target_population: "Pinos registrados en la ventana de observación japonesa"
+  sampling_frame: "65 plántulas en un cuadrado normalizado"
+  sampling_unit: "Plántula"
+  observation_unit: "Plántula"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Plántula"
+processing:
+  script: "chapters/chapter03.qmd"
+  output_files: []
+  transformations: ["Conservar las posiciones. La trayectoria publicada se interpreta por separado."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "x", "label": "Abscisa reescalada"}
+  - {"name": "y", "label": "Ordenada reescalada"}

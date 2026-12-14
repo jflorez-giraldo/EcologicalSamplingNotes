@@ -117,6 +117,13 @@ format:
     number-depth: 3
     colorlinks: true
     keep-tex: false
+    include-in-header:
+      text: |
+        \usepackage{fvextra}
+        \AtBeginDocument{%
+          \fvset{breaklines=true,breakanywhere=true}%
+          \RecustomVerbatimEnvironment{verbatim}{Verbatim}{}%
+        }
     fig-align: center
     fig-cap-location: bottom
     tbl-cap-location: top

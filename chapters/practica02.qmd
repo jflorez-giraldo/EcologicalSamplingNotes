@@ -558,6 +558,28 @@ en una muestra y (b) los residuos de la razón con su suavizado.
 diámetro (`x_G = Girth`) y compare el RMSE con el del auxiliar completo
 `x_aux`. ¿Qué le dice la diferencia sobre la calidad del auxiliar?
 
+## Trabajo conjunto con P3 · El presupuesto de una búsqueda adaptativa
+
+En las 50 hectáreas de Barro Colorado busque *Miconia argentea*. Antes de ejecutar, escriba la regla de expansión con vecindad por lado, presencia como umbral y visita única por hectárea. Fije el estimando como fracción de hectáreas positivas. Compare el costo esperado de la búsqueda con un límite operativo de 40 visitas. El marco completo se utiliza para evaluar el procedimiento después de fijar las reglas [@ecoMethods3].
+
+```{r}
+#| label: p2-protocolo-adaptativo
+#| eval: false
+# COMPLETAR. El censo se carga aquí para que el ejercicio sea autónomo.
+data(BCI, BCI.env, package="vegan")
+positivo <- BCI[,"Miconia.argentea"] > 0
+vecinos <- as.matrix(dist(BCI.env[c("UTM.EW","UTM.NS")])) == 100
+set.seed(3401)
+inicial <- sample.int(50,15)
+expandir_red <- function(inicio, positivo, vecinos) {
+  ____
+}
+visitadas <- expandir_red(inicial,positivo,vecinos)
+stopifnot(!anyDuplicated(visitadas),all(inicial %in% visitadas))
+```
+
+Registre el número de nuevas visitas en cada ola. Compruebe que, si repite la expansión desde el conjunto final, no se incorporan más unidades. Presente por separado la fracción inicial, la fracción de las unidades visitadas y el estimador que pondera las redes. Compare con un MAS de costo esperado equivalente y reporte error Monte Carlo y probabilidad de exceder el límite. Si los costos de desplazamiento son desconocidos, precise el alcance de la comparación. Lleve a P3 el protocolo y el mapa de unidades activas y de borde.
+
 ## Síntesis y comprobación
 
 Reúna los RMSE de los métodos evaluados sobre `trees` (el mismo estimando: el

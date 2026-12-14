@@ -329,6 +329,21 @@ una sensibilidad a estado funcional. Los dos modelos se ajustan sobre las mismas
 observación; el HR de sexo cambia aproximadamente de 0.60 a 0.58. Esto no elimina
 confusión por variables no registradas.
 
+## De la última consulta al último reencuentro
+
+Considere una persona atendida hasta el día 180 y cuyo estado vital posterior se desconoce. En Kaplan–Meier, si al día 180 seguía viva y concluyó allí el seguimiento, contribuye a los conjuntos en riesgo hasta ese momento. El análisis requiere que la censura sea independiente del futuro tiempo de evento dadas las variables pertinentes. Si el deterioro motiva el abandono, conviene investigar esa selección antes de interpretar la curva.
+
+Ahora piense en un individuo animal marcado, ausente en la segunda búsqueda y observado otra vez en la tercera. La historia `101` contiene evidencia que se perdería al cerrar el seguimiento en el primer cero. Bajo una supervivencia aparente constante $\phi$ por intervalo y una recaptura condicional $p$, su probabilidad después del marcado es $\phi(1-p)\phi p$. En cambio, la historia `100` admite salida definitiva antes de la segunda ocasión, salida posterior o permanencia sin registro. Los mecanismos de observación requieren términos distintos en la verosimilitud [@ecoMethods8].
+
+| Registro | Información disponible | Pregunta antes de ajustar |
+|---|---|---|
+| Muerte confirmada | Evento y fecha o intervalo | ¿Qué definición de evento se aplicó? |
+| Última consulta con vida | Supervivencia documentada hasta esa fecha | ¿Qué explica la pérdida posterior? |
+| Búsqueda sin reencuentro | Se buscó, pero no se registró al individuo | ¿Puede seguir presente y no ser detectado? |
+| Ocasión sin búsqueda | Falta información de observación | ¿Cómo se documentó el esfuerzo omitido? |
+
+En P4 dibuje ambas líneas temporales. Explique por qué ni la censura clínica equivale a una muerte ni el primer cero ecológico fija una fecha de desaparición. En demografía retomaremos la diferencia entre la supervivencia de un individuo y su permanencia en el área de estudio.
+
 ## Ejercicios y actividad
 
 1. Clasifique cinco preguntas propias como transversal, cohorte, caso-control,

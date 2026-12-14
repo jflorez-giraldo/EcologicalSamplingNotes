@@ -3,7 +3,7 @@ dir.create(".rpy2-library/advanced", recursive = TRUE, showWarnings = FALSE)
 lib <- normalizePath(".rpy2-library/advanced")
 .libPaths(c(lib, .Library), include.site = FALSE)
 paquetes <- c("survey", "sampling", "TeachingSampling", "spsurvey", "sf",
-              "units", "spdep", "terra",
+              "units", "spdep", "terra", "spatstat.data", "nlme",
               "Distance", "Rcapture", "secr", "WeightedCluster", "srvyr",
               "unmarked", "survival", "vegan", "popbio")
 faltan <- setdiff(paquetes, rownames(installed.packages()))

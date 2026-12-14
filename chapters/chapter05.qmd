@@ -66,7 +66,7 @@ longitud y ancho. Si el área efectiva no es conocida, el resultado es un índic
 El muestreo por distancias añade distancias perpendiculares o radiales para modelar
 la disminución de detección, pero necesita medición correcta, ubicación inicial,
 independencia y detección cierta en la línea o punto según el diseño
-[@sutherland2006census; @manly2015ecological].
+[@sutherland2006census; @ecoMethods1].
 
 ### Capturas, señales y cámaras
 
@@ -325,6 +325,22 @@ data.frame(paquete = "Distance",
 - ajustar por distancia sin cumplir el diseño de muestreo por distancias;
 - eliminar estaciones influyentes solo porque cambian el resultado;
 - generalizar desde sitios accesibles como si fueran probabilísticos.
+
+## Cómo decidir qué protocolo merece un piloto
+
+Pida a la brigada que describa qué dos registros podría reconocer como procedentes de la misma unidad. La respuesta descarta métodos antes de que intervenga el software. En el caso de las cámaras, almacenar hora y estación permite medir actividad. Un rasgo individual persistente y verificable abriría la posibilidad de estudiar reencuentros. Una fotografía adicional del mismo animal sin esa identificación solo modifica la serie de eventos.
+
+| Evidencia disponible | Parámetro defendible y método candidato | Comprobación de campo decisiva |
+|---|---|---|
+| Tallos inmóviles y área conocida | Densidad en parcelas | Regla de inclusión y doble conteo en bordes |
+| Localización de individuos desde puntos elegidos | Densidad por búsquedas de distancia | Visibilidad de los vecinos y límites de la ventana |
+| Encuentros durante recorridos | Densidad mediante transectos | Posición inicial, ancho y detección en el origen |
+| Identidad persistente | Abundancia cerrada o supervivencia aparente | Pérdida de marcas, mezcla y duración |
+| Detecciones repetidas por sitio | Probabilidad de uso | Cierre dentro de temporada y falsas detecciones |
+| Retiro documentado de individuos | Abundancia inicial por remoción | Entradas, esfuerzo y agotamiento |
+| Presencias concentradas en manchas | Total por redes adaptativas | Expansión completa y costo de acceder al borde |
+
+**Decisión con las cámaras.** Vuelva a B2 y proponga dos explicaciones de su influencia, una vinculada a la posición del equipo y otra a los recorridos repetidos de un individuo. Para la primera haría falta auditar el ángulo, el sendero y la superficie visible. Para la segunda se necesitan rasgos que permitan vincular eventos. Mover una cámara tras encontrar actividad alta cambiaría simultáneamente la selección y el proceso de observación. Registrar ese cambio resulta esencial para distinguir una intervención de una simple comparación.
 
 ## Síntesis
 

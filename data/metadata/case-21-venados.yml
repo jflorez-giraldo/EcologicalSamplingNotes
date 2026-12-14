@@ -1,0 +1,25 @@
+dataset:
+  title: "Venados de Logan, Utah"
+  version: "2015"
+  source_url: "https://books.google.com/books?vid=ISBN9781466555150"
+  accessed: "2026-12-14"
+  license: "Taylor & Francis, 2015. Se citan cifras del estudio, sin redistribuir el libro."
+  citation: "ISBN 978-1-4665-5515-0, capítulo 5, Ejemplo 5.2, pp. 71–72"
+  raw_files: []
+study:
+  purpose: "Calcular balance. Tamaños 400 solo para ilustrar la incertidumbre."
+  target_population: "Venados del área de Logan antes de las pérdidas del invierno de 1938–1939"
+  sampling_frame: "Dos proporciones y pérdidas de invierno de 1938–1939"
+  sampling_unit: "Clase de edad y periodo"
+  observation_unit: "Clase de edad y periodo"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Clase de edad y periodo"
+processing:
+  script: "chapters/chapter06.qmd"
+  output_files: []
+  transformations: ["Calcular balance. Tamaños 400 solo para ilustrar la incertidumbre."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "antes", "label": "Proporción inicial de crías"}
+  - {"name": "despues", "label": "Proporción final de crías"}
+  - {"name": "pérdidas", "label": "Crías y adultos perdidos en invierno"}

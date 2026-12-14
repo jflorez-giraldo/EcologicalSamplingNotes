@@ -11,6 +11,8 @@ Imports:
     IRkernel,
     jsonlite,
     knitr,
+    nlme,
+    spatstat.data,
     popbio,
     renv,
     rmarkdown,

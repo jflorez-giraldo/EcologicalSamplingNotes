@@ -12,13 +12,16 @@ dis <- survey::svydesign(ids=~1, fpc=~poblacion,
 total <- survey::svytotal(~Volume, dis)
 tabla <- srvyr::summarise(srvyr::as_survey(dis), volumen=srvyr::survey_total(Volume))
 stopifnot(abs(ht-coef(total))<1e-7, abs(ht-tabla$volumen)<1e-7)
-c(total_HT=as.numeric(ht), EE=as.numeric(survey::SE(total)), error_censo=as.numeric(ht)-sum(U$Volume))
+stopifnot(sum(pres)==23, length(redes)==6, res_red[["esfuerzo"]]==39)
+c(costo_red=costo_medio, HT_red=res_red[["HT"]],
+  RMSE_HT=sqrt(mean(errores[,"HT"]^2)), RMSE_MAS=sqrt(mean(errores[,"MAS_costo"]^2)),
+  total_HT=as.numeric(ht), EE=as.numeric(survey::SE(total)), error_censo=as.numeric(ht)-sum(U$Volume))
 # chapter02-planificacion
 dis <- survey::svydesign(ids=~1, fpc=~poblacion, data=transform(s, poblacion=nrow(U)))
 cal <- survey::calibrate(dis, ~x_aux, c("(Intercept)"=nrow(U), x_aux=sum(U$x_aux)))
 total <- survey::svytotal(~Volume, cal)
 stopifnot(abs(coef(total)-Y_cal)<1e-6)
-c(total_calibrado=as.numeric(coef(total)), EE=as.numeric(survey::SE(total)),
+c(visitas_90=k90, visitas_precision=plan_vis$K[which.min(plan_vis$EE_referencia)], total_calibrado=as.numeric(coef(total)), EE=as.numeric(survey::SE(total)),
   inviables=sum(!sensibilidad$factible), deficit_fila15=sensibilidad$n_contactar[15]-N)
 # chapter03
 set.seed(310)
@@ -26,12 +29,12 @@ set.seed(310)
 puntos <- sf::st_as_sf(marco, coords=c("UTM.EW","UTM.NS"), crs=32617)
 grts <- spsurvey::grts(puntos, n_base=nrow(s))$sites_base
 stopifnot(nrow(grts)==nrow(s), all(grts$wgt>0))
-c(MAS=D_hat, EE_MAS=SE_D, GRTS=weighted.mean(grts$tallos, grts$wgt),
+c(Byth=unname(por_area(completas)["Byth"]), robles=nrow(robles), MAS=D_hat, EE_MAS=SE_D, GRTS=weighted.mean(grts$tallos, grts$wgt),
   censo=mean(marco$tallos))
 # chapter04
 dens <- fit_final$dht$individuals$D
 stopifnot(nrow(dens)==1, dens$lcl <= dens$Estimate, dens$Estimate <= dens$ucl)
-c(densidad=dens$Estimate, EE=dens$se, LI=dens$lcl, LS=dens$ucl, CV=dens$cv)
+c(CV_centro=mar$CV_pct[2]/100, CV_sur=mar$CV_pct[3]/100, densidad=dens$Estimate, EE=dens$se, LI=dens$lcl, LS=dens$ucl, CV=dens$cv)
 # chapter05
 c(eventos_100_dias=tasa, LI=resultado_tasa$LI_95, LS=resultado_tasa$LS_95,
   dispersion=as.numeric(dispersion)[1])
@@ -41,10 +44,10 @@ cerrado <- Rcapture::closedp(as.matrix(v1[cols_y]))$results
 loadNamespace("secr")
 data(secrdemo, package="secr")
 espacial <- predict(secrdemo.0)
-c(N_perfil=m0$N, N_loglineal=cerrado["M0","abundance"], EE=cerrado["M0","stderr"],
+c(remocion=rem$N, regresion=unname(N_reg), EE_venados=ee_ven, N_perfil=m0$N, N_loglineal=cerrado["M0","abundance"], EE=cerrado["M0","stderr"],
   demo_D_ha=espacial["D","estimate"], demo_LI=espacial["D","lcl"], demo_LS=espacial["D","ucl"])
 # chapter07
-c(ocupacion_media=mean(psi_hat), deteccion_media=mean(p_hat),
+c(colonizacion=pr_din[[2]], extincion=pr_din[[3]], inicio=tray[1], fin=tray[9], ocupacion_media=mean(psi_hat), deteccion_media=mean(p_hat),
   sitios_ocupados_sin_registro=sum(psi_hat*(1-p_hat)^3))
 # chapter08
 c(efecto_N=unname(coef(fit)["N1"]), LI=intervals["N1",1], LS=intervals["N1",2],
@@ -64,9 +67,9 @@ c(prev_cruda=mean(nhanes$HI_CHOL, na.rm=TRUE),
   OR_alcohol=unname(exp(coef(fit_esoph)[grep("^alcgp",names(coef(fit_esoph)))[1]])),
   HR_mujer=hr[[1]], LI_HR=hr[[2]], LS_HR=hr[[3]])
 # chapter09
-c(cambio_anual_pct=annual_change[[1]], LI=annual_change[[2]], LS=annual_change[[3]], phi=co[["ar1"]])
+c(pendiente_panel=unname(nlme::fixef(m_pend)["t100"]), var_inicio=var_entre[1], var_final=tail(var_entre,1)[[1]], cambio_anual_pct=annual_change[[1]], LI=annual_change[[2]], LS=annual_change[[3]], phi=co[["ar1"]])
 # chapter10
-c(lambda=asymptotic[["lambda"]], LI=boot_intervals["lambda",1],
+c(phi_diaria=unname(plogis(b_pol[1])), p_recaptura=unname(plogis(b_pol[2])), N_22=N_aj[[3]], lambda=asymptotic[["lambda"]], LI=boot_intervals["lambda",1],
   LS=boot_intervals["lambda",3], crecimiento_pct=100*(asymptotic[["lambda"]]-1))
 # chapter11
 # Dos objetivos descriptivos. Igual peso por sitio o igual peso total por manejo.
@@ -75,13 +78,13 @@ pam <- function(pesos) WeightedCluster::wcKMedoids(bray, k=4, weights=pesos, clu
 a <- pam(rep(1,nrow(comm)))
 b <- pam(w/mean(w))
 pares <- upper.tri(as.matrix(bray))
-c(riqueza_media=mean(richness), riqueza_por_manejo=weighted.mean(richness,w),
+c(lista_1=unname(esfuerzo_com[1,"media"]), lista_3=unname(esfuerzo_com[3,"media"]), riqueza_media=mean(richness), riqueza_por_manejo=weighted.mean(richness,w),
   pares_que_cambian=mean((outer(a,a,"==") != outer(b,b,"=="))[pares]))
 # chapter11-interacciones
-c(Pianka=pianka(use_prop[1,],use_prop[2,]), bosque_A=selection_ratio[1,1],
+c(dif_global=contr_cam[1,3], dif_sin=contr_cam[2,3], dif_con=contr_cam[3,3], Pianka=pianka(use_prop[1,],use_prop[2,]), bosque_A=selection_ratio[1,1],
   bosque_B=selection_ratio[2,1], conectancia=connectance)
 # chapter12
-c(media=richness_result[["estimate"]], LI=richness_result[["lower"]],
+c(fraccion_H=frac_contraste[["Hummock"]], media=richness_result[["estimate"]], LI=richness_result[["lower"]],
   LS=richness_result[["upper"]], contraste=richness_contrast[["difference"]])
 # practica01
 c(poblacion=N, piloto=nrow(piloto), sd_piloto=sd(piloto$Volume))

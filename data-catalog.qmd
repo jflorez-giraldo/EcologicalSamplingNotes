@@ -2,8 +2,7 @@
 
 ## Criterios de selección
 
-Cada aplicación empírica principal utiliza observaciones distribuidas con R o
-con un paquete instalado. Los ejemplos simulados o didácticos se identifican
+Las aplicaciones utilizan registros distribuidos con R o sus paquetes y tablas de frecuencias publicadas. Los casos de lectura crítica conservan los resúmenes de la fuente y se distinguen de los ajustes a observaciones individuales. Los ejemplos simulados o didácticos se identifican
 como tales y se usan cuando el mecanismo debe conocerse para evaluar un método.
 
 ::: {.callout-important}
@@ -24,7 +23,7 @@ lo que la documentación permite y limita sus conclusiones al diseño conocido.
 | C4 | Chochines de Montrave | `Distance::wren_lt` | `chapter04` | Transectos y función de detección |
 | C5 | Duikers en cámaras | `Distance::DuikerCameraTraps` | `chapter05` | Eventos, esfuerzo y métodos de censo |
 | C6 | Mosquero de alisos | CSV incluidos en `unmarked` | `chapter06` | Historias cerradas y captura-recaptura |
-| C7 | Mesocarnívoros | `unmarked::MesoCarnivores` | `chapter07` | Ocupación y detección repetida |
+| C7 | Mesocarnívoros | `unmarked::MesoCarnivores` | `chapter07`, `chapter11`, `chapter11-interacciones` y P5 | Ocupación, esfuerzo y registro compartido |
 | C8 | Ensayo de fertilización NPK | `datasets::npk` | `chapter08` | Comparaciones ajustadas por bloque |
 | C9 | Capturas históricas de lince | `datasets::lynx` | `chapter09` | Índices, tendencia y dependencia temporal |
 | C10 | *Aquilegia chrysantha* | `popbio::aq.trans`, `aq.census` | `chapter10` | Transiciones y demografía por estadios |
@@ -35,6 +34,15 @@ lo que la documentación permite y limita sus conclusiones al diseño conocido.
 | C15 | Carpinteros belloteros | `popbio::woodpecker` | `chapter10` | Supervivencia juvenil y adulta |
 | C16 | NHANES 2009–2010 | `survey::nhanes` | [Laboratorio transversal](chapters/chapter08-transversal.qmd) | Prevalencia ponderada |
 | C17 | Capturas ficticias de Density | `secrdemo.0` en `secr` | Laboratorio Python de captura | Densidad espacial |
+| C18 | Robles de Lansing | `spatstat.data::lansing` | 03 y P3 | Densidad por distancias |
+| C19 | Pinos japoneses | `spatstat.data::japanesepines` | 03 | Patrón y trayectoria de búsqueda |
+| C20 | Remoción de arañas | Tabla 5.2 [@ecoMethods5] | 06 | Verosimilitud de agotamiento |
+| C21 | Venados de Utah | Ejemplo 5.2 [@ecoMethods5] | 06 | Cambio de composición |
+| C22 | Polillas de Dale | Tablas 8.1–8.3 [@ecoMethods8] | 10 y P4 | Seguimiento abierto |
+| C23 | Piquituerto común | `unmarked::crossbill` | 07 | Ocupación entre temporadas |
+| C24 | Crecimiento de árboles | `nlme::Spruce` | 09 | Panel de árboles por parcela |
+| C25 | Cachalotes | Tabla 4.2 [@ecoMethods4] | 04 | Precisión por estrato |
+| C26 | Salamandras | Ejemplo 9.1 [@ecoMethods9] | 02-planificacion, 07 y P1 | Detección acumulada |
 
 ## Procedencia y límites
 
@@ -97,6 +105,14 @@ WTMEC2YR, conservando estratos y unidades primarias. De 8591 registros,
 El laboratorio de captura usa el modelo preajustado `secrdemo.0` de `secr`.
 Sus 235 capturas de 76 animales son ficticias. La estimación espacial
 ilustra otra unidad de medida y no corresponde al mosquero de alisos.
+
+### C18–C26. Qué se puede reconstruir
+
+Los mapas de Lansing y de pinos japoneses utilizan coordenadas normalizadas. El análisis de robles vuelve a seleccionar puntos sobre un censo fijo [@ecoMethods6]. Los archivos de `unmarked` y `nlme` conservan fechas o réplicas reales. Los árboles de `Spruce` ilustran el modelo de mediciones repetidas y tienen otra unidad y otro origen que las estaciones de mercurio de Robinson y Brown [@ecoMethods11].
+
+Para las arañas y polillas se incluyen los conteos necesarios para la verosimilitud. Los datos de venado permiten calcular la abundancia por cambio en razón, mientras que la precisión supone dos tamaños ilustrativos. Para los cachalotes se recuperan errores estándar aproximados de cifras redondeadas. Para las salamandras se comprueba el cálculo de omisión. En ninguno de estos dos últimos casos se dispone aquí de las observaciones necesarias para reajustar el modelo original.
+
+Los ejemplos sobre cercetas, plantas de Castle Hill, nidos, liebres, pinzones y mercurio son lecturas de estudios publicados. No se imputan localizaciones, historias ni trayectorias a partir de sus figuras. Cuando se propone un trabajo futuro con los archivos originales, hará falta documentar fuente, permisos, esfuerzo y claves de enlace antes de combinar registros.
 
 ## Política de datos
 

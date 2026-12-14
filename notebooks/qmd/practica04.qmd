@@ -1,4 +1,6 @@
 ---
+references:
+  - {"author":[{"family":"Manly","given":"Bryan"},{"family":"Alberto","given":"Jorge A. Navarro"},{"family":"McDonald","given":"Trent"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods8","issued":{"date-parts":[[2015]]},"page":"101-122","publisher":"Chapman and Hall/CRC","title":"Open-population mark-recapture models","type":"chapter"}
 lang: es
 title: "Práctica 4: Epidemiología y tiempo hasta evento"
 subtitle: "Medidas de efecto, caso-control y supervivencia en R"
@@ -260,6 +262,12 @@ c(n = sum(cc),
    modelo es correcto?
 3. Compare el HR de sexo en la misma muestra antes y después de ECOG. ¿Qué
    amenaza aborda y qué confusión puede permanecer?
+
+## Transición al seguimiento biológico
+
+En el informe incorpore una línea temporal de `lung` para un paciente censurado antes del año y otra para una polilla con historia `10111` en los días 19, 20, 21, 22 y 24 de julio [@ecoMethods8, tabla 8.1]. Marque qué observaciones certifican presencia, cuáles corresponden a una búsqueda sin reencuentro y dónde termina el seguimiento. El intervalo final de dos días debe conservar su longitud.
+
+Describa el error que cometería si convirtiera la primera ausencia de registro en una muerte. Compare la probabilidad de la historia observada bajo supervivencia aparente diaria y recaptura constante con la que resultaría si el día 20 no hubiera habido búsqueda. Identifique qué factor se elimina y qué tiempo sigue transcurriendo. No combine los individuos de ambos estudios ni traslade las tasas entre ellos.
 
 ## Síntesis
 

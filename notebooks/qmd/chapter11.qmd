@@ -398,6 +398,43 @@ la geometría representada después de reducir la influencia de los códigos alt
 Ninguna selecciona una versión vencedora. Si la lectura ecológica cambia, debe
 explicarse si la pregunta depende de identidad, magnitud codificada o dominancia.
 
+## ¿Cuántas especies puede revelar el protocolo?
+
+Un cero en la matriz de comunidad puede resultar de ausencia local, indisponibilidad temporal o una búsqueda fallida. Al pasar de una especie a muchas, la riqueza suma las consecuencias de esos errores. Sea $Z_s$ el estado de la especie $s$ en un sitio y $I_s$ el indicador de al menos un registro. Si no hay falsos positivos y se realizan $K$ visitas condicionalmente independientes, con detectabilidad constante por especie dentro del periodo,
+
+$$
+E(S_{\mathrm{obs}})=E\left(\sum_s I_s\right)
+=\sum_s\psi_s[1-(1-p_s)^K].
+$$
+
+La linealidad de la esperanza permite sumar incluso si las especies están asociadas. Para obtener la varianza habría que añadir dos veces la suma de covarianzas entre indicadores. Una condición meteorológica común a varias especies puede afectar simultáneamente sus detecciones y alterar esa varianza. Además, reemplazar todas las $p_s$ por su promedio es problemático. Para $K>1$ la detección acumulada es cóncava en $p$. Con igual ocupación, usar el promedio sobrestima la detección acumulada media si hay heterogeneidad.
+
+### Una comprobación de esfuerzo con tres especies observadas
+
+Recuperemos las cámaras de `MesoCarnivores`. La unidad sigue siendo el sitio. Para tres carnívoros con historias en las mismas visitas calcularemos el número medio de especies registradas al usar una, dos o las tres visitas. En vez de elegir el orden más favorable enumeraremos todas las combinaciones de cada tamaño.
+
+```{r}
+#| label: comunidad-replicas
+# Una presencia cuenta una sola vez por especie y sitio en cada subconjunto.
+data(MesoCarnivores,package="unmarked")
+camaras <- MesoCarnivores[c("bobcat","coyote","redfox")]
+stopifnot(all(vapply(camaras,function(a)
+  identical(dim(a),dim(camaras[[1]])) && all(a %in% 0:1),logical(1))))
+riqueza_vis <- function(j) {
+  registros <- sapply(camaras,function(a) rowSums(a[,j,drop=FALSE])>0)
+  mean(rowSums(registros))
+}
+esfuerzo_com <- t(sapply(1:3,function(k) {
+  z <- combn(1:3,k,FUN=riqueza_vis)
+  c(visitas=k, media=mean(z), minimo=min(z), maximo=max(z))
+}))
+esfuerzo_com
+```
+
+El incremento de la primera a la tercera fila mide cuánto cambió la lista observada al permitir más oportunidades de registro. El rango entre combinaciones depende del calendario y comparte sitios. No es un intervalo de confianza. El máximo teórico de este ejercicio es tres porque elegimos tres especies. Sería incorrecto anunciar que estimamos la riqueza completa de mamíferos del paisaje.
+
+En `dune`, veinte filas son veinte lugares. Reordenarlas no crea visitas repetidas dentro del mismo sitio. Su riqueza observada y su composición se pueden comparar en la escala documentada. Para estimar ocupación multiespecie haría falta una matriz de sitio por visita por especie, registrar esfuerzo y verificar el cierre. Para extrapolar riqueza mediante cobertura de muestra o números de Hill, distinga datos de incidencia replicada de conteos de individuos. Las clases ordinales de cobertura vegetal no son tamaños de muestra de individuos.
+
 ## Supuestos y alcance
 
 - Las filas representan unidades comparables y no submuestras tratadas como

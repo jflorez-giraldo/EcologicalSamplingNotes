@@ -1,0 +1,25 @@
+dataset:
+  title: "Zygaena filipendulae de Dale, Gales"
+  version: "2015"
+  source_url: "https://books.google.com/books?vid=ISBN9781466555150"
+  accessed: "2026-12-14"
+  license: "Taylor & Francis, 2015. Se citan cifras del estudio, sin redistribuir el libro."
+  citation: "ISBN 978-1-4665-5515-0, capítulo 8, Tabla 8.1, p. 106"
+  raw_files: []
+study:
+  purpose: "Ponderar por frecuencias y mantener el intervalo final de dos días."
+  target_population: "Polillas presentes en Dale en cada ocasión de captura de julio de 1968, incluidas las no detectadas"
+  sampling_frame: "140 individuos observados en julio de 1968"
+  sampling_unit: "Historia de cinco ocasiones"
+  observation_unit: "Historia de cinco ocasiones"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Historia de cinco ocasiones"
+processing:
+  script: "chapters/chapter10.qmd"
+  output_files: []
+  transformations: ["Ponderar por frecuencias y mantener el intervalo final de dos días."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "patron", "label": "Historia binaria ordenada por fecha"}
+  - {"name": "frec", "label": "Individuos con esa historia"}
+  - {"name": "dias_pol", "label": "Días de julio de las capturas"}

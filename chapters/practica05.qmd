@@ -17,9 +17,7 @@ execute:
 
 ## Presentación
 
-El núcleo de la práctica usa R base. La extensión espacial utiliza `terra`. Todos los conteos son
-**didácticos** y todas las trayectorias se identifican como **simulaciones**. No
-representan un estudio real ni deben citarse como evidencia biológica.
+El núcleo de la práctica usa R base y la extensión espacial utiliza `terra`. Los conteos de uso de recursos y la red trófica son didácticos. Las trayectorias son simulaciones. El contraste final usa registros reales de cámaras de `unmarked`.
 
 **Duración sugerida:** 120 minutos. **Producto grupal:** un script completado,
 tres figuras y una ficha de interpretación de máximo una página.
@@ -314,6 +312,24 @@ qué? Después eliminen vínculos observados una sola vez usando los conteos
 `c(9, 7, 6, 4, 2, 5, 1)` y discutan detección.
 
 ::: {.callout-note collapse="true"}
+## Contraste empírico para la defensa
+
+Recuperen `MesoCarnivores` de `unmarked`. La pregunta es si la diferencia de registro de zorro entre sitios con y sin registro de coyote cambia al separar cámaras con y sin sendero. Mantengan los sitios con tres ceros. La tabla de cámaras es independiente de la red didáctica y del paisaje hipotético del taller.
+
+```{r}
+#| label: p5-registro-compartido
+#| eval: false
+# COMPLETAR. Cada sitio debe contribuir una vez al contraste.
+data(MesoCarnivores,package="unmarked")
+zorro <- ____
+coyote <- ____
+sendero <- MesoCarnivores$sitecovs$Trail
+tabla <- table(zorro,coyote,sendero)
+stopifnot(sum(tabla)==1437)
+```
+
+Comparen la diferencia global de proporciones y las dos diferencias por sendero. Un integrante defenderá la hipótesis de hábitat compartido y otro la de detectabilidad diferencial. Identifiquen una medición que distinga ambas y una que permita evaluar evitación temporal. Expliquen por qué el solapamiento espacial admite competencia y por qué un vínculo de consumo requiere otra evidencia. Incorporen una sola conclusión consensuada al informe y documenten las contribuciones individuales.
+
 ## Comprobación numérica
 
 Bloque 1: A usa aproximadamente `(0.579, 0.263, 0.125, 0.033)` y B

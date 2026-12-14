@@ -10,7 +10,7 @@ ecológico.
 - R 4.5 o posterior
 - paquetes de R administrados con `renv`
 - Jupyter e IRkernel para los notebooks de R, o Python con rpy2 para los de Python
-- una distribución de LaTeX para producir el PDF
+- una distribución de LaTeX con `fvextra` para ajustar las líneas de código en el PDF
 
 ## Desarrollo local
 
@@ -18,6 +18,7 @@ ecológico.
 Rscript -e 'renv::restore()'
 Rscript scripts/build-notebooks.R
 Rscript scripts/check-planning.R
+Rscript scripts/check-expansions.R
 python3 scripts/build-python.py
 quarto preview
 ```

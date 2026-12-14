@@ -1,13 +1,15 @@
 # Muestreo en poblaciones biológicas
-## Propuesta de libro para la Maestría en Estadística y Ciencia de Datos
+## Plan editorial de la próxima edición · 14 de diciembre de 2026
 
-**Decisión editorial propuesta.** Organizar la lectura obligatoria en ocho unidades, una por sesión. Conservar los capítulos actuales como fuentes y lecturas de ampliación hasta validar la secuencia. Cada unidad debe responder qué población se estudia, cómo se selecciona u observa, qué se estima, con qué incertidumbre y qué conclusión admite el diseño.
+**Estado.** Edición implementada localmente. Véanse los [resultados y límites de la ejecución](planificacion/EJECUCION_MANLY.md). La [inspección de la edición publicada](planificacion/INSPECCION_FINAL.md) documenta el punto de partida. Se conservan las ocho unidades, los 15 capítulos, el laboratorio transversal de NHANES, las cinco prácticas y sus rutas. Las ampliaciones se integraron dentro de esas fuentes. Los dos laboratorios avanzados se plantean como itinerarios formativos dentro de capítulos existentes.
+
+**Objetivo.** Conectar el diseño de selección, el proceso biológico y la observación. En cada caso, pedir al lector que identifique la población, el parámetro, los registros que permiten estimarlo, los supuestos identificadores y la decisión que admite la incertidumbre obtenida. El [programa de ampliaciones](#ampliaciones) y el [inventario de casos](#casos) distinguen el trabajo futuro de los resultados ya disponibles.
 
 **Base institucional.** Syllabus aportado, páginas impresas 48–51, apartados 43–49. Asignatura obligatoria del tercer cuatrimestre, 3 créditos, 40 horas acompañadas y 80 independientes. El cronograma pide ocho sesiones. Propongo repartir 5 y 10 horas por sesión, respectivamente, siguiendo el plan docente local. El reparto uniforme y los pesos internos de los talleres son decisiones docentes.
 
 ## Criterio de escritura y revisión previa
 
-La [revisión de coherencia de los quince capítulos](planificacion/COHERENCIA_CAPITULOS.md) forma parte de este plan. Para cada fuente identifica qué conservar, qué relación teórica desarrollar, cómo leer la aplicación y cómo evaluar la transferencia. Sus precisiones metodológicas deben incorporarse antes de dar por terminada cada unidad.
+La [revisión de coherencia de los quince capítulos](planificacion/COHERENCIA_CAPITULOS.md) forma parte de este plan. Para cada fuente identifica qué conservar, qué relación teórica desarrollar, cómo leer la aplicación y cómo evaluar la transferencia. Usarla junto con la inspección final para comprobar que las ampliaciones conservan las correcciones ya realizadas.
 
 El libro se dirige a estudiantes de maestría con buenas bases en probabilidad, inferencia y programación. La voz docente plantea una decisión, hace explícitos sus supuestos, desarrolla la matemática necesaria y vuelve a los datos para discutir las consecuencias. Se admite toda la extensión que contribuya a esa comprensión. La guía de las ocho sesiones delimita el trabajo en clase, sin imponer un tope de páginas a los capítulos. La ruta impresa debe ser suficiente para entender el argumento. Los notebooks permiten reproducirlo, modificarlo y ponerlo a prueba.
 
@@ -15,16 +17,16 @@ El libro se dirige a estudiantes de maestría con buenas bases en probabilidad, 
 
 Los códigos corresponden al nombre de archivo en chapters, sin el prefijo chapter. P1–P5 identifican las prácticas actuales.
 
-| Sesión y título propuesto | Lectura base | Trabajo y evidencia de aprendizaje | Ajuste editorial pendiente |
+| Sesión | Fuentes | Núcleo y evidencia | Complemento de la próxima edición |
 |---|---|---|---|
-| 1. Del marco al estimador | 01, 02 y 02-planificacion | Con trees, comparar media, proporción y razón bajo dos diseños. Justificar tamaño, sesgo y precisión. P1 diagnóstica e inicio de P2. | Separar el repaso previo de R, probabilidad e intervalos. Repartir GREG, calibración y multiplicidad entre esta unidad y las siguientes. |
-| 2. Parcelas, transectos e intersección de puntos | 03 y fundamentos de 04 | Diseñar un protocolo con BCI, calcular densidad y cobertura, distinguir punto de línea. Entregar P2 e iniciar P3. | Usar el ejercicio N4 de 03 para contrastar la intercepción puntual con la lineal de P3. Retomar el muestreo indirecto por vínculos. |
-| 3. Experimentos, cuasi-experimentos y ensayos clínicos | 08 | Comparar asignación y selección en NPK y en un ensayo hipotético. Justificar control, tamaño por brazo y pérdidas. Entregar P3 de la sesión previa. | Dar unidad propia al diseño experimental. Añadir un protocolo de ensayo con criterios de inclusión y seguimiento. |
-| 4. Selección en estudios observacionales | 08 y comienzo de 08-epidemiologia | Dibujar el marco y el mecanismo de selección de un transversal. Estimar prevalencia y comparar una estimación ponderada con la cruda. Avance de P4. | Usar el caso transversal NHANES incorporado en Python. Retomar calibración con totales auxiliares y discutir qué sesgos quedan. |
-| 5. Cohortes, casos y controles y supervivencia | 08-epidemiologia | En P4, distinguir riesgo, tasa y odds, justificar la selección de controles en esoph y explicar la censura en lung. | Separar las decisiones de selección de las de modelado. Añadir una comparación de diseños para una misma pregunta. |
-| 6. Estructura, tablas de vida, crecimiento y dispersión | 10, con apoyo de 09 | Construir una tabla de vida, interpretar crecimiento y distinguir dispersión espacial de cambio temporal. | Crear un taller formativo que conecte edad, estadio, supervivencia y movimiento. |
-| 7. Comunidades y utilización de recursos | 11 y primera sección de 11-interacciones | Auditar la escala de cobertura de dune, comparar diversidad y construir curvas de utilización frente a disponibilidad. Iniciar P5. | Trasladar la lectura de uso de recursos a esta unidad. Diferenciar una curva continua de una razón por hábitat. |
-| 8. Competencia, depredación y redes tróficas | Resto de 11-interacciones y síntesis de 12 | Interpretar una red, proponer mecanismos alternativos y defender P5. Resolver el parcial individual. | Reservar el análisis de datos para antes de clase. Usar la sesión para discusión, defensa y evaluación. |
+| 1. Diseños muestrales | 01, 02 y 02-planificacion | Estimar con trees, justificar la precisión y el presupuesto. P1 diagnóstica e inicio de P2. | De iris a BCI, distinguir cobertura del marco, disponibilidad y detección. Introducir la regla adaptativa. Conservar GREG, calibración y multiplicidad. |
+| 2. Parcelas, transectos e intercepción | 03, 04 y consulta de 05 | Entregar P2 e iniciar P3. Distinguir cobertura por intercepción, densidad por distancia y actividad por unidad de esfuerzo. | Contrastar expansión adaptativa, métodos sin parcelas y detección sobre la línea. Elegir un solo caso avanzado para el trabajo autónomo. |
+| 3. Experimentos, cuasiexperimentos y ensayos clínicos | 08 | Entregar P3. Defender asignación, tamaño por brazo, pérdidas y bloqueo a partir de NPK y del protocolo de ensayo. | Comparar selección de sitios con asignación de tratamientos. Mantener la bibliografía experimental y clínica especializada. |
+| 4. Selección en estudios observacionales | 08-transversal | Avanzar P4. Comparar prevalencias de NHANES y explicar pesos, estratos, unidades primarias y faltantes. | Contrastar marcos probabilísticos, selección por juicio, informal y por conveniencia. Precisar qué puede compensar la calibración. |
+| 5. Cohortes, casos y controles y supervivencia | 08-epidemiologia | Cerrar P4. Defender denominadores, selección de controles en esoph y censura en lung. | Comparar censura, pérdida de seguimiento y falta de recaptura. Preparar la transición a supervivencia aparente. |
+| 6. Estructura, tablas de vida, crecimiento y dispersión | 10 como eje, 09, 06 y 07 como apoyo | Construir una tabla de vida, interpretar crecimiento y diferenciar movimiento, distribución y desaparición aparente. | Elegir una ruta formativa de estimación de abundancia o monitoreo. Preservar el tiempo de demografía. |
+| 7. Comunidades y utilización de recursos | 11 y primera sección de 11-interacciones | Iniciar P5. Interpretar la escala de dune y las curvas de uso frente a disponibilidad. | Relacionar detectabilidad diferencial y riqueza observada. Delimitar qué réplicas exigiría estimar riqueza latente. |
+| 8. Competencia, depredación y redes tróficas | Resto de 11-interacciones y síntesis de 12 | Defender P5, contrastar mecanismos y resolver el parcial individual. | Preparar antes de la clase una propuesta para la siguiente campaña de mite. Integrarla en el informe existente. |
 
 ## Cómo decidir hasta dónde llega cada resultado
 
@@ -45,13 +47,15 @@ Al cerrar cada capítulo, el estudiante debe poder escribir **qué se estimó, p
 | 01 · S1 | Media de longitud del sépalo, varianza con corrección finita, EE e intervalo t. | Repetir el MAS sobre iris. Comparar varianza estimada con la exacta y cobertura con 95 %. | Las 150 flores constituyen el marco didáctico. Una muestra no revela el sesgo del método. |
 | 02 · S1 | Probabilidades de inclusión, pesos y totales. Conservar el estimando en todos los diseños. | Contrastar error, RMSE y DEFF contra MAS al mismo tamaño. Variar orden y orientación de conglomerados. | Un solo arranque sistemático puede impedir estimar la varianza. La proximidad al censo en una selección no ordena diseños. |
 | 02-planificacion · S1 | Precisión, contactos requeridos y posibles, balance de calibración y pesos extremos. | Cambiar dispersión, respuesta y costo. Contrastar GREG y calibración sobre la misma muestra. | La respuesta esperada no garantiza la meta. Un auxiliar correlacionado no subsana falta de cobertura. |
-| 03 · S2 | Densidad, frecuencia y cobertura con su denominador. Distinguir parcela, línea y punto. | Variar soporte y orientación. Usar Moran global y semivariograma para definir separación entre parcelas. | Asociación entre hectáreas no identifica la ubicación de los árboles ni el mecanismo que generó el patrón. |
+| 03 · S2 | Densidad, frecuencia y cobertura con su denominador. Distinguir parcela, línea y punto. | Variar soporte y orientación. Evaluar si Moran global o el semivariograma aportan evidencia sobre la separación entre parcelas. | Asociación entre hectáreas no identifica la ubicación de los árboles ni el mecanismo que generó el patrón. |
 | 04 · S2 | Densidad, probabilidad de detección, esfuerzo, EE, CV e intervalo del ajuste. | Cambiar truncamiento y función de detección. Retirar una línea cada vez. | Las distancias al transecto no son coordenadas individuales. La detección en la línea y el marco recorrido condicionan la expansión. |
 | 05 · S2 | Tasa por 100 cámara-días, ceros y esfuerzo por estación. | Remuestrear estaciones y retirar las de mayor influencia. Revisar sobredispersión. | La tasa de eventos no identifica individuos ni densidad. Una superficie de eventos sin esfuerzo localizado confundiría observación y abundancia. |
 | 06 · S6 | Abundancia cerrada y detección. Examinar recapturas, heterogeneidad e intervalo de perfil. | Contrastar modelos comparables de las mismas historias y retirar ocasiones justificadamente. | No extrapolar a densidad sin detectores georreferenciados y área de referencia. El ejemplo ficticio previo de secr queda como ilustración opcional. |
 | 07 · S6 | Ocupación y detección por separado, historia de ceros, convergencia e intervalos. | Contrastar modelos de detección y estimar visitas adicionales con probabilidades por sitio. | Un cero no confirma ausencia. La extrapolación depende de cierre, replicación y covariables observadas. |
 | 08 · S3 | Efecto absoluto por parcela, unidad de asignación, bloqueo, EE e intervalo. | Comparar con y sin bloques. Retirar un bloque y distinguir aleatorización de selección. | Un efecto en las parcelas experimentales no establece representatividad territorial ni transportabilidad clínica. |
-| 08-epidemiologia · S4–5 | Prevalencia y EE de diseño en NHANES. OR e intervalo en esoph. HR, censura e intervalo en lung. | Cuantificar faltantes, contrastar ponderación y revisar riesgos proporcionales y cambios de muestra. | OR, HR y prevalencia tienen denominadores distintos. Estratos y unidades primarias no son ubicaciones. |
+| 08-transversal · S4 | Prevalencia y EE de diseño en NHANES. | Cuantificar faltantes, contrastar ponderación y examinar elegibilidad. | Los estratos y unidades primarias no proporcionan coordenadas. |
+| 08-epidemiologia · S5 | OR e intervalo en esoph. HR, censura e intervalo en lung. | Revisar riesgos proporcionales, conjuntos en riesgo y cambios de muestra. | OR, HR y prevalencia responden a preguntas diferentes. |
+
 | 09 · S6 | Cambio anual, intervalo en escala porcentual y autocorrelación residual. | Cambiar ventana y estructura temporal, revisar años influyentes. | Un intervalo que incluye cero admite disminución y aumento. El índice de capturas no mide por sí solo la población. |
 | 10 · S6 | Transiciones, supervivencia y crecimiento por paso con intervalo por parcela. | Separar validación temporal de remuestreo. Revisar parcelas y periodos influyentes. | El crecimiento asintótico depende de tasas y estructura. No inferir movimiento individual de una matriz de estadios. |
 | 11 · S7 | Riqueza, escala de cobertura y comparabilidad del esfuerzo. Especificar qué faltaría para evaluar completitud. | Contrastar métricas de disimilitud, transformación y pesos por sitio o manejo. | Ponderar manejos cambia el resumen. No genera pesos de inclusión ni demuestra grupos naturales. |
@@ -62,7 +66,7 @@ Al cerrar cada capítulo, el estudiante debe poder escribir **qué se estimó, p
 
 En la sesión 1 se evalúa el procedimiento con un marco conocido. En la 2 se distingue cubrir territorio de estimar bien una media. En las sesiones 3–5 se defiende la interpretación de un efecto según la selección y el seguimiento. En la 6 se separa observación de proceso poblacional. En la 7 se revisan esfuerzo y escala. La sesión 8 exige defender una conclusión y señalar qué nueva observación podría modificarla. La ficha se integra en las entregas actuales y no cambia las ponderaciones.
 
-## Laboratorios de Python y R por capítulo
+## Laboratorios de Python y R por capítulo · base de la edición publicada
 
 Cada capítulo combina una pregunta de diseño, una derivación, el ajuste en R y una decisión escrita en Python. Las fórmulas manuales sirven de referencia para comprobar la implementación. Cuando se comparan diseños, se conserva el estimando y se repite la selección. Cuando se comparan modelos, se mantiene la misma base analítica o se documenta cómo cambió.
 
@@ -86,9 +90,9 @@ Cada capítulo combina una pregunta de diseño, una derivación, el ajuste en R 
 
 **08. Intervención y asignación.** En NPK, el efecto estimado del nitrógeno es 5,62 libras por parcela, con intervalo de 2,13 a 9,10. Al omitir los bloques se conserva el coeficiente en estos datos. Comparar errores estándar, discutir balance y formular un protocolo de ensayo que separe selección, aleatorización y pérdidas. Contrastar con diferencias en diferencias cuando no hay asignación aleatoria.
 
-**08-epidemiologia, primera lectura. Estudio transversal.** Abrir la sesión 4 con NHANES 2009–2010. Construir el diseño con estratos, unidades primarias y pesos de examen. HI_CHOL presenta 745 faltantes entre 8591 registros. La proporción cruda entre registros observados es 10,03 % y la ponderada 11,21 %. Explicar la diferencia de 1,18 puntos porcentuales y distinguirla de un efecto causal. Examinar si la falta del indicador compromete el alcance del resultado.
+**08-transversal. Estudio transversal.** Abrir la sesión 4 con NHANES 2009–2010. Construir el diseño con estratos, unidades primarias y pesos de examen. HI_CHOL presenta 745 faltantes entre 8591 registros. La proporción cruda entre registros observados es 10,03 % y la ponderada 11,21 %. Explicar la diferencia de 1,18 puntos porcentuales y distinguirla de un efecto causal. Examinar si la falta del indicador compromete el alcance del resultado.
 
-**08-epidemiologia, segunda lectura. Selección por evento y seguimiento.** En la sesión 5, el OR ajustado de esoph para 40–79 frente a 0–39 g/día es 4,20. En otra población, survival estima en lung un HR de 0,599 para mujeres frente a hombres ajustado por edad, con intervalo de 0,431 a 0,831. Exigir una línea temporal y el denominador de cada medida. No combinar estas cifras ni darles interpretación clínica individual.
+**08-epidemiologia. Selección por evento y seguimiento.** En la sesión 5, el OR ajustado de esoph para 40–79 frente a 0–39 g/día es 4,20. En otra población, survival estima en lung un HR de 0,599 para mujeres frente a hombres ajustado por edad, con intervalo de 0,431 a 0,831. Exigir una línea temporal y el denominador de cada medida. No combinar estas cifras ni darles interpretación clínica individual.
 
 ### Unidad 6 · Poblaciones y procesos de observación
 
@@ -166,10 +170,11 @@ El apartado 47 prescribe 60 % en talleres y trabajos y 40 % en un único parcial
 
 ## Secuencia de edición propuesta
 
-1. Conservar las rutas actuales. Resolver primero las decisiones metodológicas de la revisión de coherencia sobre varianza finita, cobertura vegetal, puntos y líneas, tendencias y reclutamiento.
-2. Iniciar la reescritura con las unidades 3–5. Son tres sesiones distintas y hoy comparten dos fuentes. Probar el caso transversal y la transición al seguimiento.
-3. Ajustar las unidades 1–2 y 6–8, verificar la carga con un ensayo de las prácticas y cotejar la bibliografía del apartado 49 con las lecturas efectivamente citadas.
-4. Publicar la nueva navegación solo cuando cada sesión tenga lectura delimitada, actividad, evidencia, tiempo y comprobación reproducible. Este documento es una propuesta, sin cambios de orden en el libro actual.
+1. Auditar procedencia, versión, permisos de reutilización, variables y unidad de cada caso. Registrar cuáles admiten cálculo reproducible y cuáles se trabajarán mediante interpretación. Verificar los suplementos antes de prometer descargas.
+2. Aprovechar los casos existentes. Priorizar BCI en 01–03, la comparación de detección en 04, las arañas en 06 y la planificación de visitas en 02-planificacion y 07. Mantener la continuidad de P1–P3.
+3. Preparar la transición de P4 a demografía. Desarrollar captura abierta, ocupación dinámica y tendencias por sitio según los datos disponibles. Comprobar la carga de las dos rutas formativas antes de asignarlas.
+4. Enlazar comunidades, recursos y P5 con el rediseño de la campaña de 12. Revisar bibliografía por autor de capítulo y cotejar los objetivos de las ocho sesiones.
+5. Solo durante la ejecución editorial, validar cálculos manuales frente a R, contrastar resultados recuperados por rpy2 y revisar que cada interpretación corresponda a las salidas. Regenerar descargas, ejecutar cuadernos, comprobar HTML, PDF y enlaces y revisar el tiempo real de las prácticas. Conservar una ruta de lectura impresa autosuficiente.
 
 ## Lecturas y decisiones que conviene validar
 
@@ -184,3 +189,110 @@ El cotejo del apartado 49 con references.bib muestra coincidencias de autor y a�
 | Manly y colaboradores | 2000 | 2002 | Verificar la referencia del simposio antes de equipararla al libro sobre selección de recursos. |
 
 El apartado 46 menciona otro contexto institucional y encuestas oficiales. La propuesta conserva sus objetivos estadísticos explícitos y toma los contenidos biológicos del cronograma como eje. Conviene confirmar con la coordinación la redacción institucional antes de reproducirla en el libro.
+
+<a id="ampliaciones"></a>
+
+## Programa de ampliaciones a partir de Manly y Navarro Alberto
+
+El volumen de 2015 se usará como complemento de métodos de campo, inferencia poblacional y monitoreo. Las páginas indicadas corresponden a la numeración impresa. Conservar el desarrollo propio en encuestas complejas, epidemiología, demografía matricial, diversidad, interacción entre especies y reproducibilidad.
+
+### Prioridad 1 · Siete ampliaciones esenciales para la edición
+
+La prioridad corresponde al trabajo editorial. En clase se seleccionarán los fundamentos y una decisión aplicada por sesión. Las derivaciones adicionales, comparaciones de modelos y análisis extensos quedarán disponibles para consulta autónoma.
+
+| Ampliación y destino | Desarrollo teórico previsto | Aplicación y criterio de aceptación | Extensión orientativa |
+|---|---|---|---|
+| A1. Muestreo adaptativo, 02 y 03, P2–P3 | Definir muestra inicial, umbral, vecindad, expansión, redes y bordes. Derivar probabilidades de inclusión de redes bajo MAS inicial, probabilidades conjuntas, estimadores modificados de Hansen–Hurwitz y Horvitz–Thompson y sus varianzas. | BCI. Distinguir unidades seleccionadas inicialmente y alcanzadas por expansión. Comparar estimadores, incluida la media ingenua como diagnóstico, a costo esperado comparable. Informar tamaño final, dispersión del costo, riesgo de exceder presupuesto y precisión. | 12–18 pp. |
+| A2. Muestreo sin parcelas, 03 y P3 | Deducir la distribución de distancia desde un punto aleatorio al individuo más próximo bajo Poisson homogéneo. Desarrollar T-square y contrastar con cuadrante errante. Separar distancia punto–árbol y árbol–árbol. | Con posiciones individuales y ventana conocidas, contrastar la densidad con el censo del área. Examinar agregación, efectos de borde, escala y sensibilidad a la trayectoria. Si faltan posiciones, limitarse a interpretar el estudio publicado. | 10–15 pp. |
+| A3. Transectos avanzados, 04 y 05 | Distinguir intercepción puntual, transecto lineal y transecto de puntos. Precisar la referencia angular al convertir distancias. Desarrollar error de medición, sesgo de tamaño de grupo y detección imperfecta en el origen. | Mantener Montrave y contrastar con cachalotes. Descomponer incertidumbre de encuentros, detección y tamaño de grupo según el diseño. Registrar esfuerzo y variación entre transectos. Exigir historias emparejadas de observadores para estimar detección sobre la línea. | 8–12 pp. |
+| A4. Remoción y captura cerrada, 06 | Derivar la verosimilitud conjunta de abundancia y capturabilidad en remoción. En cambio en razón, examinar el denominador y el método delta. Introducir la familia de Otis con tiempo, conducta, heterogeneidad y sus combinaciones. | Reconstruir las seis remociones de arañas y comparar regresión con máxima verosimilitud. Revisar perfil, ajuste, agotamiento y última ocasión. Mantener el mosquero para M0. Seleccionar alternativas identificables según ocasiones y recapturas. | 15–20 pp. |
+| A5. Captura abierta, 10 y 06, transición desde 08-epidemiologia | Diferenciar supervivencia real, permanencia, emigración, detección y entrada. Contrastar Cormack–Jolly–Seber condicionado a la primera captura con Jolly–Seber para una población abierta. | Preservar Aquilegia para tasas y proyección. Usar historias independientes del caso abierto para separar supervivencia aparente y recaptura. Revisar parámetros confundidos, bondad de ajuste y sobredispersión. No inferir abundancia total de un ajuste CJS convencional. | 15–20 pp. |
+| A6. Ocupación dinámica y planificación, 07 y 02-planificacion | Conectar ocupación simple y transición entre temporadas mediante persistencia, extinción local y colonización. Derivar detección acumulada y visitas mínimas bajo independencia condicional. | Con el zorro, comparar añadir sitios o visitas bajo un presupuesto declarado. Separar detección acumulada de precisión de la ocupación. Para dinámica exigir temporadas reales con réplicas, cierre intratemporada y esfuerzo. Interpretar expansión geográfica sin atribuir trayectorias individuales. | 12–18 pp. |
+| A7. Monitoreo longitudinal, 09 y 12 | Comparar sitios permanentes, paneles rotativos, selección sistemática y balanceada, reservas y reemplazos. Pasar de tendencias por sitio a un modelo conjunto con interceptos y pendientes aleatorios cuando el diseño lo permita. | Conservar lynx como serie agregada. Para un panel real, distinguir tendencia media e individual, componentes de varianza, correlación intercepto–pendiente y dependencia residual. Evaluar ajustes singulares, influencia de sitios, años y escala temporal. Fundamentar la elección entre más estaciones y más visitas. | 15–25 pp. |
+
+**Presupuesto de extensión.** Las siete ampliaciones sumarían entre 87 y 128 páginas si se desarrollan por completo. Sobre las 374 de la edición consultada, la referencia de planificación es de 461 a 502 páginas antes de ajustar maquetación y solapamientos. No hay cuota ni máximo. El criterio de cierre es que se pueda reconstruir el razonamiento y defender la decisión.
+
+### Prioridad 2 · Profundización dentro de cada recorrido
+
+- **01, 02 y 02-planificacion.** Volver desde iris al umbral de diámetro de BCI. Distinguir unidad biológica, unidad espacial, unidad de selección y población detectable. Separar errores muestrales, de cobertura y observación. Retomar postestratificación, información auxiliar y planificación de cuántos individuos marcar cuando haya datos piloto.
+- **03, 04 y 05.** Preparar una matriz de elección de métodos según movilidad, identificación, agregación, esfuerzo y detectabilidad. Contrastar individuos, grupos, sitios y eventos por cámara-día. La doble observación y la corrección por tamaño de grupo quedan sujetas a la información registrada.
+- **08, 08-transversal y 08-epidemiologia.** Mantener NPK, NHANES, esoph y lung. Usar Manly como apoyo para representatividad, validez externa y seguimiento. Comparar censura y falta de reencuentro mediante una línea temporal que distinga muerte, pérdida de observación y emigración.
+- **10, 09, 06 y 07.** Retomar heterogeneidad de captura, cambio en razón, posible sobredispersión, diagnóstico temporal y optimización del esfuerzo en los casos de A4–A7. Pedir al estudiante que indique qué observación adicional resolvería la ambigüedad del modelo.
+- **11.** Relacionar riqueza observada con presencia y detección por especie. Mantener dune para composición y escala ordinal. Sin réplicas válidas, discutir la riqueza no observada sin ajustar ocupación multiespecie. Buscar bibliografía específica para completitud, cobertura de muestra y números de Hill.
+- **11-interacciones.** Contrastar área disponible, uso, detectabilidad diferencial y selección de recursos. Separar coocurrencia, interacción y mecanismo. Priorizar la búsqueda de estudios empíricos independientes sobre competencia, depredación y redes. Mantener identificadas las simulaciones didácticas existentes.
+- **12.** Pedir un diseño prospectivo para la siguiente campaña de mite. Debe especificar objetivo, marco, estratos, selección, separación, repetición, precisión, costo y contingencias. Usar la influencia por franjas y la dependencia residual para argumentar decisiones sin atribuir a los 70 sitios un diseño desconocido.
+
+### Prioridad 3 · Lecturas optativas
+
+Reservar para consulta recuperación de animales muertos, telemetría, captura multiestado y transiciones entre áreas, ocupación multiespecie avanzada, variantes adaptativas, ajustes históricos mediante series de Fourier y muestreo espacial BAS frente a GRTS. Incluir una lectura solo cuando aclare una decisión o limitación concreta del caso principal.
+
+<a id="casos"></a>
+
+## Inventario de casos y condiciones para utilizarlos
+
+**Cálculo** indica que existen observaciones o resúmenes suficientes para el análisis delimitado. **Interpretación** permite trabajar con resultados publicados. **Diseño** pide definir o comparar protocolos. Una posible aplicación con datos originales queda condicionada a verificar acceso, correspondencia con el estudio y permisos. Ningún caso requiere inventar registros ni reconstruir observaciones individuales a partir de estimaciones agregadas.
+
+| Caso de referencia y páginas | Destino | Modalidad inicial y decisión |
+|---|---|---|
+| Patos de alas azules, 36–39 | A1 | Diseño. Identificar redes y bordes. Ejecutar la expansión sobre la cuadrícula real de BCI. |
+| Plantas de Castle Hill, 43–44 | A1 | Diseño. Comparar rareza y agregación antes de recomendar asignación adaptativa. |
+| Nidos de aves acuáticas, 52–53 | A3 | Interpretación. Comparar el histograma de distancias con la función ajustada en el caso principal. |
+| Cachalotes del golfo de California, 57–59 | A3 | Interpretación. Contrastar ausencia de detecciones al norte y CV de abundancia de 102,11 % y 55,77 % en centro y sur. Justificar qué estrato exigiría más información. |
+| Arañas cangrejo, 68–69 | A4 | Cálculo. Seis remociones, 182 observaciones acumuladas. Contrastar con los valores publicados de 350 por regresión y 324 por máxima verosimilitud. Documentar diferencias de algoritmo e intervalo. |
+| Venados, 71–72 | A4 | Interpretación. Auditar cantidades removidas y denominadores antes de calcular la varianza del cambio en razón. |
+| Árboles de Lansing Woods, 79–81 | A2 | Diseño. Comprobar ventana, unidades, grupos taxonómicos y correspondencia de lansing con el estudio de 2251 árboles antes de calcular densidades. |
+| Pinos japoneses, 84–85 | A2 | Diseño. Verificar japanesepines, escala y límites antes de evaluar trayectorias. |
+| Liebres americanas, 94–96 | A4 | Interpretación. Evaluar qué historias permitirían separar conducta, tiempo y heterogeneidad. |
+| Polillas, 105–107 | A5 | Interpretación. Identificar encuentros, entradas y supervivencia. Ajustar solo con historias o estadísticos suficientes para el modelo elegido. |
+| Salamandras, 126 | A6 | Cálculo parcial. Con 18 de 39 transectos positivos y cinco visitas, contrastar 0,46 observado con 0,59 estimado. Comprobar la omisión condicional con p de 0,26. El reajuste requiere las historias. |
+| Pinzón mexicano, 132–137 | A6 | Interpretación. Examinar 694 rutas durante seis años de interés. Verificar réplicas, cobertura desigual, distancias y esfuerzo antes de modelar colonización y extinción. |
+| Mercurio en peces, 167–185 | A7 | Interpretación. Analizar diez estaciones durante doce años. Discutir el 14,87 % de variación entre estaciones en el año inicial y su dependencia del tiempo. El ajuste requiere registros por estación y año. |
+
+### Comprobación preliminar que orienta A1
+
+En las 50 hectáreas de BCI, Miconia argentea figura en 23. Con la semilla 3401 de P3, MAS inicial de 15, umbral de al menos un registro y expansión recursiva por lados, se pasa de 4 positivas iniciales a 17 en 39 parcelas visitadas. Hay seis redes positivas y el tamaño final esperado es de 41,70 parcelas bajo esa regla. El capítulo 02 reproduce estos resultados y contrasta su precisión a costo comparable.
+
+El interés de este caso es el costo de expansión. Para estudiar rareza, BCI ofrece 21 especies registradas en una parcela, 19 en dos y 10 en tres. Definir la especie y el criterio antes de comparar diseños. Una frecuencia baja por sí sola no garantiza agregación ni ventaja adaptativa. Conservar los centros de parcela como soporte de vecindad. Las distancias entre árboles, K de Ripley y T-square requieren ubicaciones individuales y ventana conocida.
+
+## Prácticas y laboratorios formativos
+
+| Práctica | Incorporación prevista | Producto dentro de la entrega existente |
+|---|---|---|
+| P1 | Costos de sitios, visitas e individuos marcados. Retomar el cálculo al estudiar 07. | Tabla de alternativas viables que separe detección objetivo y precisión requerida. |
+| P2 | Selección adaptativa frente a MAS y balance espacial. | Protocolo con umbral, vecindad, probabilidad de inclusión y presupuesto comparable. |
+| P3 | Aplicar el protocolo de P2 sobre BCI y contrastar soportes. Dejar T-square como extensión con datos individuales. | Explicar qué se estima con intercepción, distancia al transecto y distancia al vecino. |
+| P4 | Conectar los denominadores de epidemiología con seguimiento ecológico. | Línea temporal que explique por qué una recaptura ausente admite varios estados biológicos. |
+| P5 | Evaluar disponibilidad, detección diferencial y explicaciones alternativas del solapamiento. | Defensa de una conclusión y de la observación necesaria para distinguir mecanismos. |
+
+**Ruta A · Estimación de abundancia.** En 06, comparar remoción y captura cerrada, auditar incertidumbre y discutir qué cambia cuando hay entradas o salidas. Volver a la supervivencia aparente de 10.
+
+**Ruta B · Monitoreo poblacional.** En 07 y 09, distinguir visitas, temporadas y sitios. Contrastar cambios de ocupación con tendencias por estación y justificar dónde invertir esfuerzo adicional. Conservar poblaciones y escalas separadas.
+
+En la sesión 6 cada estudiante elegirá una ruta dentro de las cuatro horas autónomas de análisis previstas. Si no hay microdatos, se trabajará la interpretación de los resultados publicados con una aplicación reproducible del capítulo actual. Ambas rutas son formativas. Se conservan P1 diagnóstica, los cuatro talleres calificados y el parcial único.
+
+## Integración computacional y validación de las ampliaciones
+
+- **R y Python.** Derivar el estimador, comprobarlo en R y recuperar por rpy2 estimación, incertidumbre y diagnósticos relevantes. En Python interpretar una decisión o contrastar resultados. Identificar cuándo dos métodos usan distintas unidades, muestras o supuestos.
+- **Diseño y espacio.** Mantener survey, srvyr, sampling, TeachingSampling y spsurvey. Valorar spatstat.data, spatstat.geom y spatstat.explore para A2. Usar sf y terra solo con geometría, escala y pregunta documentadas. Reservar spdep para vecindades justificadas.
+- **Detección.** Conservar Distance, Rcapture y unmarked. Evaluar mrds para doble observador, marked para captura abierta y unmarked::colext para temporadas múltiples. Mantener secr como ilustración opcional cuando proceda. No atribuir identidad individual a eventos de cámaras.
+- **Tendencias.** Evaluar lme4 para efectos mixtos, nlme para correlación residual, glmmTMB para respuestas no gaussianas, emmeans para contrastes y performance o DHARMa para diagnósticos pertinentes. Justificar cualquier simulación diagnóstica por el modelo y el objetivo. No crear bases sintéticas para incorporar una técnica.
+- **Compatibilidad.** Antes de adoptar paquetes nuevos, verificar disponibilidad y versiones en el entorno renv del libro, el entorno separado de rpy2 y GitHub Actions. Las herramientas candidatas no forman parte de las dependencias aprobadas por este plan.
+- **Alcance.** Aplicar la [matriz de validación](planificacion/ALCANCE_Y_VALIDACION.md). Con verdad conocida por censo o mecanismo declarado, evaluar sesgo, RMSE, cobertura, sesgo de varianza y error Monte Carlo según corresponda. En estudios observacionales, separar incertidumbre estimada, sensibilidad e influencia de cantidades verdaderas no observables. Documentar qué supuesto podría cambiar la decisión.
+
+## Bibliografía de la próxima edición
+
+Registrar a Bryan F. J. Manly y Jorge A. Navarro Alberto como editores de *Introduction to Ecological Sampling* (Chapman & Hall/CRC, 2015). Al ejecutar la edición, sustituir las citas genéricas donde corresponda por referencias a los capítulos y sus autores. Distinguir este volumen de la obra sobre selección de recursos del syllabus.
+
+| Capítulo | Autoría para la ficha bibliográfica | Páginas impresas |
+|---|---|---|
+| 1. Introducción | Bryan Manly y Jorge Navarro | 1–6 |
+| 2. Diseños estándar | Bryan Manly | 7–32 |
+| 3. Diseños adaptativos | Jennifer Brown | 33–46 |
+| 4. Transectos | Jorge Navarro y Raúl Díaz-Gamboa | 47–62 |
+| 5. Remoción y cambio en razón | Lyman McDonald y Bryan Manly | 63–74 |
+| 6. Muestreo sin parcelas | Jorge Navarro | 75–86 |
+| 7. Captura cerrada | Jorge Navarro, Bryan Manly y Roberto Barrientos-Medina | 87–100 |
+| 8. Captura abierta | Bryan Manly, Jorge Navarro y Trent McDonald | 101–122 |
+| 9. Ocupación | Darryl MacKenzie | 123–144 |
+| 10. Diseño del monitoreo | Trent McDonald | 145–166 |
+| 11. Tendencias | Timothy Robinson y Jennifer Brown | 167–186 |

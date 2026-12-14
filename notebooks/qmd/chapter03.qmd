@@ -1,12 +1,13 @@
 ---
 references:
   - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
-  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
   - {"author":[{"family":"Henderson","given":"Peter A."},{"family":"Southwood","given":"T. R. E."}],"edition":"4","id":"henderson2016ecological","issued":{"date-parts":[[2016]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Ecological methods","type":"book"}
   - {"URL":"https://CRAN.R-project.org/package=vegan","author":[{"family":"Oksanen","given":"Jari"},{"family":"Simpson","given":"Gavin L."},{"family":"Blanchet","given":"F. Guillaume"},{"family":"Kindt","given":"Roeland"},{"family":"Legendre","given":"Pierre"},{"family":"Minchin","given":"Peter R."},{"family":"O’Hara","given":"R. B."},{"family":"Solymos","given":"Peter"},{"family":"Stevens","given":"M. Henry H."},{"family":"Szoecs","given":"Eduard"},{"family":"Wagner","given":"Helene"},{"family":"Barbour","given":"Matt"},{"family":"Bedward","given":"Michael"},{"family":"Bolker","given":"Ben"},{"family":"Borcard","given":"Daniel"},{"family":"Carvalho","given":"Gustavo"},{"family":"Chirico","given":"Michael"},{"family":"De Caceres","given":"Miquel"},{"family":"Durand","given":"Sebastien"},{"family":"Evangelista","given":"Heloisa B. A."},{"family":"FitzJohn","given":"Rich"},{"family":"Friendly","given":"Michael"},{"family":"Furneaux","given":"Brendan"},{"family":"Hannigan","given":"Geoffrey"},{"family":"Hill","given":"Mark O."},{"family":"Lahti","given":"Leo"},{"family":"McGlinn","given":"Dan"},{"family":"Ouellette","given":"Marie-Helene"},{"family":"Ribeiro Cunha","given":"Eduardo"},{"family":"Smith","given":"Tyler"},{"family":"Stier","given":"Adrian"},{"family":"Ter Braak","given":"Cajo J. F."},{"family":"Weedon","given":"James"}],"id":"oksanen2024vegan","issued":{"date-parts":[[2024]]},"note":"R package","title":"Vegan: Community ecology package","title-short":"Vegan","type":"book"}
   - {"DOI":"10.1126/science.1066854","author":[{"family":"Condit","given":"Richard"},{"family":"Pitman","given":"Nigel"},{"family":"Leigh","given":"Egbert G."},{"family":"Chave","given":"Jérôme"},{"family":"Terborgh","given":"John"},{"family":"Foster","given":"Robin B."},{"family":"Núñez","given":"Percy"},{"family":"Aguilar","given":"Salomón"},{"family":"Valencia","given":"Renato"},{"family":"Villa","given":"Gorky"},{"family":"Muller-Landau","given":"Helene C."},{"family":"Losos","given":"Elizabeth"},{"family":"Hubbell","given":"Stephen P."}],"container-title":"Science","id":"condit2002beta","issue":"5555","issued":{"date-parts":[[2002]]},"page":"666-669","title":"Beta-diversity in tropical forest trees","type":"article-journal","volume":"295"}
   - {"DOI":"10.1111/j.1365-2745.2001.00615.x","author":[{"family":"Harms","given":"Kyle E."},{"family":"Condit","given":"Richard"},{"family":"Hubbell","given":"Stephen P."},{"family":"Foster","given":"Robin B."}],"container-title":"Journal of Ecology","id":"harms2001habitat","issue":"6","issued":{"date-parts":[[2001]]},"page":"947-959","title":"Habitat associations of trees and shrubs in a 50-ha neotropical forest plot","type":"article-journal","volume":"89"}
   - {"DOI":"10.2307/3237007","author":[{"family":"Pyke","given":"Christopher R."},{"family":"Condit","given":"Richard"},{"family":"Aguilar","given":"Salomón"},{"family":"Lao","given":"Suzanne"}],"container-title":"Journal of Vegetation Science","id":"pyke2001floristic","issue":"4","issued":{"date-parts":[[2001]]},"page":"553-566","title":"Floristic composition across a climatic gradient in a neotropical lowland forest","type":"article-journal","volume":"12"}
+  - {"author":[{"family":"Manly","given":"Bryan"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods2","issued":{"date-parts":[[2015]]},"page":"7-32","publisher":"Chapman and Hall/CRC","title":"Standard sampling methods and analyses","type":"chapter"}
+  - {"author":[{"family":"Alberto","given":"Jorge A. Navarro"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods6","issued":{"date-parts":[[2015]]},"page":"75-86","publisher":"Chapman and Hall/CRC","title":"Plotless sampling","type":"chapter"}
 lang: es
 title: "Parcelas, cuadrantes e intercepción"
 subtitle: "Densidad, frecuencia y cobertura en marcos espaciales"
@@ -101,7 +102,7 @@ $N$ se mezclaría una suma parcial de la muestra con el total de unidades del ma
 Para un dominio de área $A=Na$, el total estimado es $\widehat Y=A\widehat D$:
 multiplique la densidad por el área, tal como en el capítulo anterior se extendía
 la media por $N$. La expansión solo es válida si la selección representa el
-dominio y el área es conocida para todo el marco [@manly2015ecological].
+dominio y el área es conocida para todo el marco [@ecoMethods2].
 
 Cuando las parcelas no son iguales, ya no hay una única "densidad". Suponga que
 $y_i$ es el conteo y $a_i$ el área de la parcela $i$. Dos estimadores naturales
@@ -702,6 +703,126 @@ compensan. Son opciones legítimas registrar las parcelas parciales con su área
 real, usar una teselación compatible con el borde o aleatorizar el origen y
 conservar esa regla en la inferencia. Lo que no es defendible es elegir el origen
 después de mirar los datos: el protocolo se fija antes de observar.
+
+## ¿Podemos estimar densidad sin delimitar parcelas?
+
+En BCI cada fila reúne los conteos de una hectárea. Si alguien nos pidiera medir la distancia del punto de entrada al roble más cercano, la tabla sería insuficiente. Dos hectáreas con idéntico conteo pueden concentrar todos sus árboles junto a la entrada o en el extremo opuesto. Cambiaremos de archivo para conservar exactamente la información que requiere la pregunta [@ecoMethods6].
+
+### Del área vacía a la intensidad
+
+Considere un punto elegido independientemente de los árboles en el interior de un proceso de Poisson homogéneo de intensidad $\lambda$. El evento $R>r$ significa que un disco de área $\pi r^2$ no contiene ningún árbol. Como el conteo en ese disco es Poisson de media $\lambda\pi r^2$,
+
+$$
+P(R>r)=\exp(-\lambda\pi r^2),\qquad
+f_R(r)=2\pi r\lambda\exp(-\lambda\pi r^2).
+$$
+
+La transformación $A=\pi R^2$ tiene distribución exponencial de tasa $\lambda$. Con $n$ búsquedas independientes bajo este modelo, maximizar $n\log\lambda-\lambda\sum_i A_i$ da $n/\sum_i A_i$. Como el recíproco de una media es una función convexa, el estimador tiende a sobrestimar la intensidad. Si la suma es gamma con forma $n>1$, la corrección exacta bajo independencia es $(n-1)/\sum_i A_i$.
+
+La derivación no garantiza que dos búsquedas en el mismo mapa sean independientes. Pueden llegar al mismo árbol. Además, un bosque agregado deja claros extensos, que un punto uniforme encuentra con frecuencia. Una búsqueda iniciada en un árbol, en cambio, suele comenzar dentro de una mancha. La discrepancia entre ambas mediciones es una pista sobre la estructura espacial.
+
+### La geometría de T-square
+
+Desde el punto de muestreo $P$ se encuentra el árbol $I$ más próximo y se mide $x$. Ahora se traza por $I$ la perpendicular al segmento que viene de $P$. En el semiplano opuesto a $P$ se busca el vecino $Q$ más próximo a $I$ y se mide $z$. La condición $(Q-I)^\top(P-I)<0$ evita regresar al disco que acabamos de inspeccionar. El área de esta segunda búsqueda es $\pi z^2/2$.
+
+El estimador de Byth combina ambas distancias medias,
+
+$$
+\widehat D_T=(\sqrt{8}\,\bar x\,\bar z)^{-1}.
+$$
+
+Para entender el factor, integre la probabilidad de cola de la primera distancia. Se obtiene $E(X)=1/(2\sqrt\lambda)$. Para el semidisco, $E(Z)=1/\sqrt{2\lambda}$. El producto de ambas esperanzas multiplicado por $\sqrt 8$ da el área media por individuo bajo el modelo. El producto de medias muestrales retiene información de ambos recorridos. No hay garantía de compensación exacta en un patrón agregado o regular.
+
+### Un censo que permite comprobar el recorrido
+
+Usaremos `spatstat.data::lansing`, con 2251 árboles en un cuadrado reescalado a lado uno. Agrupamos robles negros, rojos y blancos siguiendo la definición del ejemplo 6.1 [@ecoMethods6, pp. 79–81]. Cada origen se sortea dentro de una de 25 celdas. Las posiciones de los árboles se mantienen fijas. Nuestra selección es reproducible y puede diferir de la figura publicada.
+
+```{r}
+#| label: ed-puntos-0
+# Las coordenadas están reescaladas al cuadrado unidad.
+data(lansing, japanesepines, package = "spatstat.data")
+stopifnot(lansing$n == 2251, japanesepines$n == 65)
+bosque <- cbind(x = lansing$x, y = lansing$y)
+robles <- bosque[grepl("oak$", lansing$marks), , drop = FALSE]
+stopifnot(!anyDuplicated(robles), all(robles >= 0 & robles <= 1))
+# El azar se aplica a las posiciones de muestreo, nunca a los árboles.
+set.seed(603)
+cuadros <- as.matrix(expand.grid(x = 0:4, y = 0:4))
+origenes <- (cuadros + matrix(runif(50),25,2))/5
+medir_T <- function(P, arboles) {
+  desde <- function(q) sweep(arboles, 2, q, "-")
+  norma <- function(a) sqrt(rowSums(a^2))
+  d <- norma(desde(P))
+  I <- arboles[which.min(d), ]
+  elegible <- drop(desde(I) %*% (P-I)) < 0
+  z <- if (any(elegible)) min(norma(desde(I))[elegible]) else NA_real_
+  # El círculo completo contenido es una garantía conservadora.
+  c(x = min(d), z = z, seguro = min(d) <= min(P,1-P) &&
+      is.finite(z) && z <= min(I,1-I))
+}
+T_obs <- t(apply(origenes,1,medir_T,arboles=robles))
+summary(T_obs)
+```
+
+El control del borde tiene una interpretación geométrica. Si el radio hasta el primer árbol supera la distancia al límite, alguien fuera del mapa podría estar más cerca. Para la segunda distancia comprobamos conservadoramente el disco completo, aunque solo buscamos en un semidisco. Un registro marcado para revisión puede ser válido. Lo que falta es garantía geométrica.
+
+```{r}
+#| label: ed-puntos-1
+por_area <- function(a) {
+  x <- a[,"x"]; z <- a[,"z"]
+  c(disco = 1/(pi*mean(x^2)), semidisco = 2/(pi*mean(z^2)),
+    Byth = 1/(sqrt(8)*mean(x)*mean(z)))
+}
+completas <- T_obs[complete.cases(T_obs),,drop=FALSE]
+seguras <- completas[completas[,"seguro"]==1,,drop=FALSE]
+rbind(completas = por_area(completas), interiores = por_area(seguras))
+c(censo = nrow(robles), medidas = nrow(completas), interiores = nrow(seguras))
+```
+
+El censo de 929 robles por cuadrado unidad permite juzgar esta selección. Los estimadores de disco, semidisco y Byth dan aproximadamente 829, 854 y 821. El último sube a 826 al conservar las 23 mediciones interiores. Excluir casos en función de la distancia observada también selecciona recorridos cortos. Esta sensibilidad no constituye una corrección universal del borde. Si el objetivo exige unidades físicas, recupere el área original y divida el número estimado por esa superficie antes de etiquetar el eje en hectáreas.
+
+```{r}
+#| label: ed-puntos-2
+# Mostrar qué parte de la ventana resulta sensible a los bordes.
+plot(robles, pch=16, cex=.4, col="grey65", asp=1, xlab="Este", ylab="Norte")
+rect(0,0,1,1)
+points(origenes, pch=21, bg=ifelse(T_obs[,"seguro"]==1,"#238b77","#d97937"))
+legend("topright", c("Interior garantizado","Revisar borde"), pch=21,
+       pt.bg=c("#238b77","#d97937"), cex=.75)
+```
+
+### Incertidumbre de la selección sobre el mapa fijo
+
+La aproximación delta para $A_T=1/\widehat D_T$ contiene el término de covarianza entre $x$ y $z$. Bajo pares independientes e idénticamente distribuidos,
+
+$$
+\widehat V(A_T)\simeq\frac{8}{n}
+\left(\bar z^2s_x^2+\bar x^2s_z^2+2\bar x\bar z s_{xz}\right).
+$$
+
+Si ambos límites de un intervalo para el área son positivos, al invertirlos se invierte también su orden. Aquí solo hay un origen por celda. No podemos estimar la variación dentro de cada celda con su única distancia. Aprovecharemos el mapa completo para repetir el diseño y estudiar cuánto depende la conclusión de los orígenes.
+
+```{r}
+#| label: lansing-repeticion
+# Mantener fijos los 929 robles y volver a seleccionar solo las posiciones.
+set.seed(604)
+rep_T <- replicate(300, {
+  P <- (cuadros + matrix(runif(50),25,2))/5
+  a <- t(apply(P, 1, medir_T, arboles=robles))
+  if (all(complete.cases(a))) por_area(a)["Byth"] else NA_real_
+})
+err_T <- rep_T[is.finite(rep_T)] - nrow(robles)
+c(incompletas=sum(is.na(rep_T)), sesgo_condicional=mean(err_T),
+  EE_MC=sd(err_T)/sqrt(length(err_T)), RMSE=sqrt(mean(err_T^2)))
+```
+
+En 4 de los 300 recorridos quedó alguna búsqueda sin vecino admisible. En los 296 completos, el estimador quedó en promedio 101,3 robles por debajo del censo, con un error estándar Monte Carlo de 7,5. La magnitud del sesgo condicional supera ampliamente el ruido de la simulación. Para evaluar el protocolo completo haría falta decidir de antemano cómo proceder ante una búsqueda fallida. Distinga el error respecto al censo de esta parcela de la incertidumbre que surgiría al elegir otros bosques. El primer error se puede medir aquí. El segundo requeriría replicación a otra escala.
+
+### Otra trayectoria cambia el conjunto de candidatos
+
+En el cuadrante errante se fija una dirección y se avanza desde cada individuo hacia el siguiente dentro del sector permitido. Una decisión temprana condiciona las distancias posteriores. En el ejemplo 6.2, los 65 pinos japoneses dan lugar a una trayectoria publicada con 27 distancias y densidad estimada de 63,55 por unidad de área. El archivo `japanesepines` permite comprobar el patrón, pero la trayectoria requiere además orígenes, orientación y regla de parada.
+
+**Para P3.** Dibuje el mapa de los pinos a igual escala en ambos ejes. Antes de recorrerlo marque dónde una búsqueda podría salir de la ventana. Explique por qué obtener un valor cercano a 65 con una sola trayectoria no valida la independencia de las distancias. Para estudiar agrupación a varias escalas se justificaría una función K o L con corrección de borde y una hipótesis de referencia explícita. La pregunta de densidad de este apartado se resuelve sin esa prueba adicional.
 
 ## Interpretación y reproducibilidad
 

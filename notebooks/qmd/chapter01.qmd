@@ -1,8 +1,8 @@
 ---
 references:
   - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
-  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
   - {"DOI":"10.1201/9780429298899","author":[{"family":"Lohr","given":"Sharon L."}],"edition":"3","id":"lohr2022sampling","issued":{"date-parts":[[2022]]},"publisher":"CRC Press","publisher-place":"Boca Raton, FL","title":"Sampling: Design and analysis","title-short":"Sampling","type":"book"}
+  - {"author":[{"family":"Manly","given":"Bryan"},{"family":"Alberto","given":"Jorge A. Navarro"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods1","issued":{"date-parts":[[2015]]},"page":"1-6","publisher":"Chapman and Hall/CRC","title":"Introduction","type":"chapter"}
 lang: es
 title: "Del problema ecológico al diseño"
 execute:
@@ -32,7 +32,7 @@ Una investigación ecológica comienza por decidir **qué cantidad**, **en qué
 población**, **durante qué período** y **con qué unidad** se quiere estimar. El
 diseño conecta pregunta, marco, selección, medición y análisis. Un intervalo
 estrecho no compensa una población mal delimitada ni una medición que responde a
-otra pregunta [@sutherland2006census; @manly2015ecological].
+otra pregunta [@sutherland2006census; @ecoMethods1].
 
 Una declaración operativa útil tiene esta forma:
 
@@ -322,6 +322,27 @@ El bloque contiguo es sensible al orden histórico por especie y no tiene la
 protección del MAS. Aumentar $n$ reduce incertidumbre, con ganancias marginales
 decrecientes. Ninguna de las dos sensibilidades resuelve la falta de sitio,
 fecha, sexo, etapa vital o marco de selección original.
+
+## Del archivo completo a un bosque que solo observamos en parte
+
+En `iris`, una vez elegida una fila conocemos su longitud. Traslademos esa regla a una hectárea de Barro Colorado. ¿En qué momento podemos afirmar que conocemos el número de árboles que hay en ella? Delimitar la hectárea resuelve qué superficie se inspecciona. Todavía necesitamos fijar el diámetro mínimo, decidir si dos tallos unidos cuentan por separado y garantizar que dos brigadas apliquen la misma regla en el borde. El protocolo determina la variable que acabaremos sumando [@ecoMethods1].
+
+El censo que estudiaremos registra tallos de al menos 10 cm de diámetro a la altura del pecho. Una parcela del marco, un tallo que satisface el umbral y un registro de especie son tres objetos distintos. Si preguntamos por todos los árboles jóvenes, ni siquiera inspeccionar las 50 hectáreas de ese archivo recuperará los tallos excluidos por definición.
+
+### Dos probabilidades que conviene mantener separadas
+
+Sea $I_i$ el indicador de selección de la parcela y $D_{ij}$ el de registro del tallo elegible $j$ cuando se visita $i$. Si hay $Y_i$ tallos elegibles y no hay falsos positivos, el conteo observado es $C_i=\sum_{j=1}^{Y_i}D_{ij}$. Escribamos $p_{ij}=P(D_{ij}=1\mid I_i=1)$. Por esperanza iterada,
+
+$$
+E\left(\sum_i\frac{I_i C_i}{\pi_i}\right)
+=\sum_i\sum_{j=1}^{Y_i}p_{ij}.
+$$
+
+La cancelación de $\pi_i$ deja intactas las probabilidades de detección. No necesitamos independencia entre tallos para esta igualdad. Sí la necesitaríamos, o tendríamos que modelar su dependencia, para ciertas fórmulas de varianza. Si todos los $p_{ij}$ fueran iguales a uno, recuperaríamos el total objetivo. Si fueran menores en vegetación densa, una comparación entre hábitats mezclaría diferencias biológicas y de visibilidad.
+
+Con animales móviles aparece una etapa adicional. Un ave puede usar el sitio durante la temporada y estar fuera del radio de escucha durante la visita. Si la detección exige disponibilidad, su probabilidad se factoriza en disponibilidad y registro condicionado a estar disponible. Una única visita rara vez permite separar ambos componentes.
+
+**Decisión de campo.** Antes de aumentar el número de parcelas, diga qué error pretende reducir. Si faltan áreas del marco, revise la cobertura. Si dos brigadas discrepan sobre los mismos tallos, programe una verificación independiente. Si la dispersión entre parcelas domina y el protocolo es comparable, entonces resulta informativo aumentar la muestra o estratificar. Esta distinción acompañará las comparaciones de diseño del capítulo siguiente.
 
 ## Interpretación y reproducibilidad
 

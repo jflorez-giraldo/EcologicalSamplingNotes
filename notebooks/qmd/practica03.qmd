@@ -1,4 +1,6 @@
 ---
+references:
+  - {"author":[{"family":"Alberto","given":"Jorge A. Navarro"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods6","issued":{"date-parts":[[2015]]},"page":"75-86","publisher":"Chapman and Hall/CRC","title":"Plotless sampling","type":"chapter"}
 lang: es
 title: "Práctica 3: Parcelas, cuadrantes e intercepción"
 subtitle: "Densidad, frecuencia y cobertura en R"
@@ -24,7 +26,7 @@ intercepción (el censo no contiene longitudes de línea). El documento es
 autocontenido: construye todos los objetos que necesita, por lo que se resuelve
 en una sesión nueva de R sin depender del resto del capítulo.
 
-**Materiales.** El núcleo requiere `vegan`. La extensión espacial utiliza `sf`, `spdep`.
+**Materiales.** El núcleo requiere `vegan`. La extensión espacial utiliza `sf` y `spdep`. Para el ejercicio de distancias se necesita `spatstat.data`.
 
 **Cómo trabajar.** La práctica es de construcción guiada: el código de cada
 bloque está incompleto. Los huecos están marcados con `# COMPLETAR` y, en el
@@ -527,6 +529,28 @@ observaciones (semilla 3411). Discuta cuándo la estratificación puede ser
 #| eval: false
 # COMPLETAR: Swamp (semilla 3408) y OldHigh (semilla 3411) como en el bloque.
 ```
+
+## Del mapa de redes a la búsqueda de vecinos
+
+Para comprobar el protocolo de P2, reproduzca con la semilla 3401 el sorteo de 15 hectáreas. Marque por separado las redes positivas contactadas y las hectáreas negativas del borde. Señale una situación en la que detener el recorrido al llegar al límite de visitas dejaría incompleta una red. Justifique qué cambiaría en las probabilidades de inclusión.
+
+**Extensión optativa con posiciones individuales.** Use `spatstat.data::lansing` para los tres tipos de roble. La escala es el cuadrado unidad. Sorteando un origen dentro de cada celda de una malla de cinco por cinco con semilla 603, obtenga el árbol más próximo y luego el vecino admisible en el semiplano opuesto [@ecoMethods6]. Conserve todos los puntos de búsqueda aunque deba marcar algunos como incompletos.
+
+```{r}
+#| label: p3-medicion-t
+#| eval: false
+# COMPLETAR. No sustituya las coordenadas de árboles por centros de hectárea.
+data(lansing,package="spatstat.data")
+arboles <- cbind(lansing$x,lansing$y)[grepl("oak$",lansing$marks),]
+set.seed(603)
+P <- (as.matrix(expand.grid(x=0:4,y=0:4))+matrix(runif(50),25,2))/5
+medir <- function(origen,arboles) {
+  ____
+}
+distancias <- t(apply(P,1,medir,arboles=arboles))
+```
+
+Entregue una figura que permita verificar el ángulo y el borde de al menos una búsqueda. Compare la estimación con el censo de robles. En una frase por método, indique qué observación entra al numerador y qué superficie o esfuerzo entra al denominador de intercepción puntual, transecto de puntos y T-square. Concluya cuál permitiría estimar cobertura de vegetación baja.
 
 ## Síntesis y comprobación
 

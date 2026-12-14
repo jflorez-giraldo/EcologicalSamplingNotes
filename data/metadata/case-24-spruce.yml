@@ -1,0 +1,26 @@
+dataset:
+  title: "Mediciones longitudinales de árboles"
+  version: "3.1-168"
+  source_url: "https://cran.r-project.org/package=nlme"
+  accessed: "2026-12-14"
+  license: "Consultar la licencia del paquete y la atribución del conjunto en su ayuda."
+  citation: "nlme::Spruce"
+  raw_files: ["package:nlme/Spruce"]
+study:
+  purpose: "Usar ocho fechas a partir del día 469. Centrar el tiempo y dividir por 100."
+  target_population: "Árboles seguidos en las cuatro parcelas durante el segundo periodo"
+  sampling_frame: "79 árboles en cuatro parcelas y 13 fechas"
+  sampling_unit: "Árbol y fecha"
+  observation_unit: "Árbol y fecha"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Árbol y fecha"
+processing:
+  script: "chapters/chapter09.qmd"
+  output_files: []
+  transformations: ["Usar ocho fechas a partir del día 469. Centrar el tiempo y dividir por 100."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "Tree", "label": "Identificador del árbol"}
+  - {"name": "plot", "label": "Parcela de seguimiento"}
+  - {"name": "days", "label": "Día de medición"}
+  - {"name": "logSize", "label": "Logaritmo del volumen estimado del tronco"}

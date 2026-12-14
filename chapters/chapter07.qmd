@@ -43,7 +43,7 @@ $$
 
 Una historia positiva confirma detección; `000` es una mezcla. Con una sola
 visita la probabilidad marginal de detección es exactamente $\psi p$, y ambos parámetros no se separan
-sin información adicional [@manly2015ecological; @sutherland2006census].
+sin información adicional [@ecoMethods9; @sutherland2006census].
 
 ## Diseño y significado
 
@@ -334,6 +334,113 @@ data.frame(paquete = "unmarked",
            objeto = "MesoCarnivores", especie = "redfox",
            convergencia = ajuste_occ@opt$convergence, R = R.version.string)
 ```
+
+## Ruta formativa B · De la detección incompleta al cambio de distribución
+
+Antes de introducir varias temporadas, volvamos a las salamandras del ejemplo 9.1 [@ecoMethods9, p. 126]. En cinco visitas a 39 transectos se detectó la especie en 18. El ajuste publicado estima detección por visita de 0,26 y ocupación de 0,59. Dado que las cifras están redondeadas, la siguiente reconstrucción comprueba la relación entre observación y estado sin sustituir un ajuste a las historias originales.
+
+```{r}
+#| label: occ-salamandras
+# La omisión se condiciona en que el transecto esté ocupado.
+q_salam <- 1-(1-.26)^5
+c(detectada=18/39, omision=1-q_salam, corregida=(18/39)/q_salam)
+# El zorro tiene probabilidades distintas por sitio.
+ganancia <- sapply(1:6, function(k)
+  sum(psi_sitio*(1-p_sitio)^k*p_sitio))
+data.frame(visitas_previas=1:6, registros_nuevos_esperados=ganancia)
+```
+
+La ocupación reconstruida es cercana a 0,59. El 22 % de omisión se refiere a transectos ocupados. Para las cámaras, cada sumando pondera la ganancia de una nueva visita por la probabilidad de uso. La suma anticipa resultados antes de conocer las historias. Para decidir a qué sitios volver una vez observados los ceros, utilice en cambio el cálculo condicional del apartado anterior. Identifique cuál de las dos preguntas tendría que contestar quien prepara el presupuesto anual.
+
+### Persistencia, colonización y extinción local
+
+Una temporada reúne ocasiones suficientemente próximas para defender que $Z_{it}$ permanece fijo. Entre temporadas permitimos cambios. Escribimos $\gamma=P(Z_{i,t+1}=1\mid Z_{it}=0)$ y $\varepsilon=P(Z_{i,t+1}=0\mid Z_{it}=1)$. La ley de probabilidad total da
+
+$$
+\psi_{t+1}=\psi_t(1-\varepsilon)+(1-\psi_t)\gamma.
+$$
+
+El primer término cuenta la ocupación que persiste y el segundo la nueva. La diferencia es $(1-\psi_t)\gamma-\psi_t\varepsilon$. Es perfectamente posible que haya colonizaciones y extinciones locales abundantes con cambio neto próximo a cero. Para tasas constantes y $\gamma+\varepsilon>0$, el equilibrio es $\psi_\star=\gamma/(\gamma+\varepsilon)$. Esa cantidad depende de la hipótesis de estabilidad temporal.
+
+### Cómo se utiliza una historia de varios años
+
+En un sitio ocupado, cada visita observada aporta $p^y(1-p)^{1-y}$. En uno desocupado solo una serie de ceros tiene probabilidad positiva cuando descartamos falsos positivos. Una visita sin observación aporta factor uno en ambos estados. Confundirla con una ausencia introduce información que no se obtuvo.
+
+Para calcular la verosimilitud, comience con las probabilidades $(1-\psi_1,\psi_1)$, multiplíquelas por las probabilidades de las observaciones de la primera temporada en cada estado y propague los dos pesos mediante
+
+$$
+T=\begin{pmatrix}1-\gamma & \gamma\\
+\varepsilon & 1-\varepsilon\end{pmatrix}.
+$$
+
+En esta convención la fila es el estado de origen y el vector de pesos es fila. En demografía usamos vectores columna. Compruebe la orientación antes de programar la multiplicación. Después de la última temporada, sumar ambos pesos produce la probabilidad marginal de la historia. La recursión evita enumerar todas las secuencias latentes.
+
+### Nueve temporadas de piquituerto común en Suiza
+
+`unmarked::crossbill` conserva 267 cuadrículas de un kilómetro cuadrado con tres posibles visitas por año entre 1999 y 2007 [@kellner2023unmarked]. Es un archivo independiente del zorro. Examinamos la secuencia de columnas explícitamente, pues una matriz con las mismas dimensiones y las fechas permutadas también podría producir un ajuste numérico.
+
+```{r}
+#| label: ed-din-0
+# Ordenar primero por temporada y después por réplica.
+data(crossbill, package="unmarked")
+campos <- unlist(lapply(sprintf("%02d", (1999:2007) %% 100),
+                        function(a) paste0("det",a,1:3)))
+y_din <- as.matrix(crossbill[,campos])
+stopifnot(!anyDuplicated(crossbill$id), all(na.omit(c(y_din)) %in% 0:1))
+c(sitios=nrow(y_din), faltantes=sum(is.na(y_din)),
+  positivos=sum(y_din,na.rm=TRUE))
+marco_din <- unmarked::unmarkedMultFrame(y=y_din,numPrimary=9)
+aj_din <- unmarked::colext(psiformula=~1, gammaformula=~1,
+  epsilonformula=~1, pformula=~1, data=marco_din)
+stopifnot(aj_din@opt$convergence==0)
+beta_din <- unmarked::coef(aj_din)
+pr_din <- plogis(beta_din)
+ee_din <- sqrt(diag(unmarked::vcov(aj_din)))
+cbind(prob=pr_din, LI=plogis(beta_din-1.96*ee_din),
+      LS=plogis(beta_din+1.96*ee_din))
+```
+
+De las 7209 oportunidades hay 536 sin medición y 1362 detecciones. El ajuste con probabilidades constantes da una ocupación inicial de 0,311, colonización de 0,123, extinción local de 0,174 y detección de 0,517 por visita. Los intervalos se calcularon en escala logit y se llevaron a la escala de probabilidad. Reflejan incertidumbre dentro del modelo, condicionada en la selección de sitios y el mecanismo de visitas faltantes.
+
+A primera vista sorprende que la extinción local supere la colonización y la ocupación aumente. En el primer intervalo hay alrededor del 69 % de sitios disponibles para colonizar y solo el 31 % puede perder la especie. Multiplique cada tasa por su conjunto de origen antes de compararlas.
+
+```{r}
+#| label: ed-din-1
+# Comparar con la fracción de sitios visitados con detección.
+tray <- numeric(9); tray[1] <- pr_din[1]
+for (t in 2:9) tray[t] <- tray[t-1]*(1-pr_din[3]) + (1-tray[t-1])*pr_din[2]
+bruta <- sapply(1:9, function(t) {
+  yy <- y_din[,3*t - 2:0]
+  mean(rowSums(yy,na.rm=TRUE)[rowSums(!is.na(yy))>0] > 0)
+})
+plot(1999:2007, bruta, type="b", ylim=range(bruta,tray), pch=16,
+     xlab="Temporada", ylab="Proporción de sitios")
+lines(1999:2007,tray,lwd=2,col="#23736a")
+legend("topright",c("Con registro","Ocupación marginal del modelo"),
+       lty=1,col=c("black","#23736a"),cex=.75)
+round(rbind(bruta,tray),3)
+```
+
+La trayectoria marginal va de 0,311 a 0,409 y se aproxima al equilibrio de 0,415. La línea es la predicción del modelo homogéneo antes de condicionar en las historias particulares. Las fracciones observadas oscilan considerablemente. Una comparación más justa debe tener en cuenta las visitas efectivas de cada sitio.
+
+```{r}
+#| label: occ-diagnostico-anual
+# Proyectar la observación bajo el esfuerzo real de cada temporada.
+pred_reg <- vapply(1:9, function(t) {
+  K <- rowSums(!is.na(y_din[,3*t - 2:0]))
+  tray[t] * mean(1-(1-pr_din[4])^(K[K > 0]))
+}, numeric(1))
+data.frame(anio=1999:2007, registrada=bruta, prevista=pred_reg,
+           diferencia=bruta-pred_reg)
+```
+
+El primer paso ante una discrepancia anual es comprobar fechas, cambios de observador y composición de los sitios visitados. Un efecto anual en detección y un cambio biológico real pueden generar oscilaciones parecidas. Antes de flexibilizar las cuatro partes del modelo, proponga una covariable del proceso de observación, por ejemplo el día de búsqueda, y otra del estado, como cobertura forestal. Compare en el mismo conjunto de registros y examine incertidumbre y convergencia.
+
+### Distribución y movimiento a escalas distintas
+
+En el ejemplo 9.2 se analizaron 694 rutas del programa norteamericano de aves durante seis años de interés, considerando bandas de distancia al área de introducción del pinzón mexicano [@ecoMethods9, pp. 132–137]. Las paradas de una ruta son réplicas espaciales. Para interpretarlas como oportunidades de detección hay que definir el estado a escala de ruta y defender el modelo de disponibilidad dentro de ella. El patrón de colonización de rutas puede documentar expansión geográfica sin identificar el viaje de un ave concreta.
+
+**Defensa de la ruta B.** Compare la ganancia de volver a las cámaras con la de incorporar sitios nuevos a un panel. Con un presupuesto fijo, diga si pretende reducir falsos ceros, estimar una transición o detectar un cambio regional. Explique por qué una sola visita anual a muchos sitios puede aportar cobertura territorial y dejar mal determinada la detectabilidad.
 
 ## Errores frecuentes
 

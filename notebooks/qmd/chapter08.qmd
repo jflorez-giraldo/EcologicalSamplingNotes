@@ -1,12 +1,12 @@
 ---
 references:
-  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
   - {"DOI":"10.1201/9780429298899","author":[{"family":"Lohr","given":"Sharon L."}],"edition":"3","id":"lohr2022sampling","issued":{"date-parts":[[2022]]},"publisher":"CRC Press","publisher-place":"Boca Raton, FL","title":"Sampling: Design and analysis","title-short":"Sampling","type":"book"}
   - {"author":[{"family":"Woodward","given":"Mark"}],"edition":"3","id":"woodward2014epidemiology","issued":{"date-parts":[[2014]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Epidemiology: Study design and data analysis","title-short":"Epidemiology","type":"book"}
   - {"author":[{"family":"Gerstman","given":"B. Burt"}],"edition":"3","id":"gerstman2013epidemiology","issued":{"date-parts":[[2013]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Epidemiology kept simple: An introduction to traditional and modern epidemiology","title-short":"Epidemiology kept simple","type":"book"}
   - {"edition":"3","editor":[{"family":"Gregg","given":"Michael B."}],"id":"gregg2008field","issued":{"date-parts":[[2008]]},"publisher":"Oxford University Press","publisher-place":"New York","title":"Field epidemiology","type":"book"}
   - {"author":[{"family":"Hulley","given":"Stephen B."},{"family":"Cummings","given":"Steven R."},{"family":"Browner","given":"Warren S."},{"family":"Grady","given":"Deborah G."},{"family":"Newman","given":"Thomas B."}],"edition":"4","id":"hulley2013designing","issued":{"date-parts":[[2013]]},"publisher":"Lippincott Williams & Wilkins","publisher-place":"Philadelphia","title":"Designing clinical research","type":"book"}
   - {"author":[{"family":"Lash","given":"Timothy L."},{"family":"VanderWeele","given":"Tyler J."},{"family":"Haneuse","given":"Sebastien"},{"family":"Rothman","given":"Kenneth J."}],"edition":"4","id":"lash2021modern","issued":{"date-parts":[[2021]]},"publisher":"Wolters Kluwer","publisher-place":"Philadelphia","title":"Modern epidemiology","type":"book"}
+  - {"author":[{"family":"McDonald","given":"Trent"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods10","issued":{"date-parts":[[2015]]},"page":"145-166","publisher":"Chapman and Hall/CRC","title":"Sampling designs for environmental monitoring","type":"chapter"}
 lang: es
 title: "Estudios comparativos, intervenciones y sesgos"
 subtitle: "Diseño, estimandos y comparaciones ajustadas"
@@ -66,7 +66,7 @@ La asignación aleatoria hace comparables las condiciones en expectativa y da un
 base para atribuir diferencias a la intervención. La selección aleatoria, en
 cambio, sustenta la generalización a una población. Ninguna reemplaza a la otra.
 Sin información explícita sobre selección, el alcance se limita a las unidades
-estudiadas [@manly2015ecological; @gregg2008field].
+estudiadas [@ecoMethods10; @gregg2008field].
 
 Un bloque reúne unidades parecidas antes de asignar condiciones. El contraste se
 realiza dentro de bloque y luego se combina:
@@ -143,6 +143,22 @@ esenciales. El estimando también debe decir si pondera por individuo o por
 conglomerado: no son iguales cuando sus tamaños varían.
 
 ::: {.callout-important}
+## Dos sorteos, dos poblaciones de referencia
+
+Piense en la decisión de un equipo que debe elegir fincas para evaluar una intervención. Puede construir un marco regional y sortear fincas o invitar a productores con quienes ya mantiene convenios. Dentro de cada finca, en ambos casos, puede asignar el tratamiento al azar. ¿Qué parte del argumento cambia al pasar de una estrategia a la otra?
+
+Denotemos por $\tau_i$ la diferencia potencial media en la finca $i$ y por $\widehat\tau_i$ el contraste obtenido mediante asignación interna. Si la asignación permite estimar sin sesgo $\tau_i$, la esperanza del promedio de esos contrastes, condicionada al conjunto participante $s$, es $|s|^{-1}\sum_{i\in s}\tau_i$. La asignación ha resuelto una comparación dentro de cada finca. Queda por justificar qué distribución de fincas debe entrar en el promedio regional [@ecoMethods10].
+
+Cuando conocemos el número regional $M$ y las probabilidades positivas de inclusión $\pi_i$, un candidato para el efecto medio por finca es
+
+$$
+\widehat\tau_U=\frac{1}{M}\sum_{i\in s}\frac{\widehat\tau_i}{\pi_i}.
+$$
+
+La esperanza iterada permite comprobar el resultado. Su varianza combina la variación entre muestras de fincas y la que produce la asignación dentro de ellas. Si la pregunta se refiere a la hectárea promedio, el tamaño de las fincas vuelve a entrar en la ponderación. Una muestra de voluntarios sin probabilidades conocidas no permite aplicar directamente esa expresión.
+
+En NPK disponemos de una comparación agronómica bloqueada. Antes de trasladarla a otra región, habría que conocer qué suelos, estaciones y niveles de fertilidad modifican la respuesta y si están representados. En un ensayo clínico la misma dificultad aparece cuando los criterios de inclusión excluyen perfiles frecuentes en la población de interés. Escriba por separado la regla de admisión, la de asignación y el mecanismo de seguimiento. Un problema en cualquiera de ellas requiere una solución distinta.
+
 ## Lista de control de un ensayo
 
 Registre unidad de asignación y de observación, generación y ocultamiento de la

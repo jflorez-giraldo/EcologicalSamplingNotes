@@ -39,6 +39,7 @@ jobs:
         run: |
           Rscript scripts/build-notebooks.R
           Rscript scripts/check-planning.R
+          Rscript scripts/check-expansions.R
           python3 scripts/build-python.py
 
       - name: Renderizar libro

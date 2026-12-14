@@ -81,7 +81,7 @@ $$
 donde $g$ puede ser identidad o logaritmo. En escala logarítmica, $100(e^{\beta_1}-1)$
 es el cambio porcentual anual aproximado del índice. La pendiente resume un cambio
 medio monotónico; no describe ciclos, pulsos ni mecanismos. El año de referencia
-$t_0$ mejora interpretación y estabilidad numérica [@manly2015ecological].
+$t_0$ mejora interpretación y estabilidad numérica [@ecoMethods11].
 
 Observaciones consecutivas suelen parecerse. Si
 $\operatorname{Cor}(\varepsilon_t,\varepsilon_{t-1})=\rho$, tratar los años como
@@ -280,6 +280,138 @@ resume los pulsos dominantes. Sin esfuerzo, área efectiva, regulación y detecc
 no puede llamarse abundancia ni atribuirse a una causa ecológica. Para monitoreo
 actual se necesitarían sitios o rutas replicados, esfuerzo registrado y una fase
 de calibración cuando cambie el protocolo.
+
+## Ruta formativa B · Cuando observamos las mismas unidades a lo largo del tiempo
+
+El registro de linces tiene un límite que ningún modelo temporal puede superar. Con un total por año ignoramos si todos los lugares cambiaron en el mismo sentido o si unas pocas zonas dominan la serie. Para responder esa pregunta necesitamos preservar la identidad de cada unidad y su calendario.
+
+### Primero se diseña el panel
+
+Una estación fija permite comparar un lugar consigo mismo. Si los niveles persistentes entre estaciones difieren mucho, el cambio emparejado elimina parte de esa variabilidad. Para dos fechas con igual varianza $\sigma^2$ y correlación $\rho$, la varianza de una diferencia individual es $2\sigma^2(1-\rho)$. La ventaja aumenta con la correlación positiva. Pero una red fija que solo permanece en caminos accesibles puede dejar de representar la región.
+
+Un panel rotativo conserva una parte de las estaciones para estimar cambios y renueva otra para cubrir el marco actualizado. Especifique qué pares de fechas comparten sitios, con qué probabilidad y cómo se incorporan sitios nuevos. Si la ruta se interrumpe, atender primero las estaciones cercanas puede convertir una selección balanceada en una muestra de conveniencia [@ecoMethods10, pp. 151–164].
+
+| Necesidad de gestión | Propuesta de diseño | Registro que hace posible auditarla |
+|---|---|---|
+| Cambio en sitios de referencia | Panel permanente con protocolo estable | Identificador, fecha, esfuerzo y cambios de instrumento |
+| Estado regional y cambio | Paneles solapados y selección probabilística | Probabilidades por ronda e inclusión conjunta entre rondas |
+| Cubrir un gradiente con presupuesto incierto | Muestra espacialmente balanceada y reserva ordenada | Orden de selección, motivo de sustitución y pesos finales |
+| Distinguir estacionalidad de tendencia | Repetición en ventanas comparables | Calendario y covariables de las visitas omitidas |
+
+En P2, GRTS redujo el radio medio de cobertura de 225,48 a 199,95 metros sin demostrar una reducción del RMSE del conteo. El balance espacial y la precisión sobre la variable de interés son criterios distintos. BAS ofrece otra forma de repartir sitios en el espacio. Compararlo con GRTS valdría la pena si la pregunta fuera cuál conserva mejor la cobertura al interrumpir una ruta, manteniendo fijos el marco y el presupuesto.
+
+### Dos análisis de la misma pregunta
+
+Robinson y Brown [@ecoMethods11, pp. 167–185] estudian mercurio en peces en diez estaciones durante doce años. Una pregunta de gestión se refiere a la tendencia media del lago. Otra se refiere a cuánto varían las trayectorias entre estaciones. Ajustar rectas separadas permite ver heterogeneidad y fechas influyentes. Promediar las mediciones de todas las estaciones en cada año puede ocultar esa heterogeneidad y cambiar la composición si faltan visitas.
+
+Un modelo conjunto para una respuesta continua es
+
+$$
+Y_{it}=\beta_0+\beta_1 t + b_{0i}+b_{1i}t+e_{it},
+\qquad
+G=\operatorname{Var}\begin{pmatrix}b_{0i}\\ b_{1i}\end{pmatrix}.
+$$
+
+Los efectos aleatorios tienen media cero. El intercepto individual describe cuánto se aparta la unidad del promedio en la fecha de referencia y la pendiente individual cuánto se aparta su cambio. Con $G$ de entradas $g_{00},g_{01},g_{11}$, la varianza entre unidades en $t$ es
+
+$$
+v(t)=g_{00}+2t g_{01}+t^2g_{11}.
+$$
+
+La fracción $v(t)/(v(t)+\sigma_e^2)$ compara dos observaciones independientes en su error dentro de una misma unidad y fecha. Para fechas diferentes, la covarianza inducida por los efectos aleatorios es $g_{00}+(t+s)g_{01}+tsg_{11}$. Añada la covarianza de los errores si persiste dependencia temporal. En el estudio de mercurio se atribuye a las estaciones alrededor del 14,87 % de la variación inicial. No dé por hecho que ese porcentaje se conserva doce años.
+
+### Un panel reproducible de árboles
+
+Para trabajar directamente con registros repetidos usaremos `nlme::Spruce`. La respuesta es el logaritmo de una estimación del volumen del tronco. Hay 79 árboles en cuatro parcelas y 13 fechas. Entre los días 258 y 469 hay un intervalo largo sin observaciones. Delimitamos el segundo periodo, con ocho fechas comunes, para estudiar variación de crecimiento dentro de esa ventana. El archivo procede de un experimento de exposición a ozono. Nuestro análisis es descriptivo y controla diferencias de nivel entre parcelas. Los árboles no proporcionan 79 asignaciones independientes del ambiente.
+
+Centramos el tiempo en la fecha media observada y lo expresamos en centenas de días. Primero calcularemos una recta por árbol. Después preguntaremos qué ganamos permitiendo pendientes aleatorias además del intercepto. Comparamos estructuras aleatorias con la misma parte fija y los mismos registros mediante máxima verosimilitud restringida.
+
+```{r}
+#| label: ed-panel-0
+suppressPackageStartupMessages(library(nlme))
+# El segundo periodo observado evita interpolar el intervalo sin mediciones.
+data(Spruce, package="nlme")
+panel <- subset(as.data.frame(Spruce), days >= 469)
+panel$t100 <- (panel$days - mean(panel$days))/100
+stopifnot(!anyDuplicated(panel[c("Tree","days")]), !anyNA(panel))
+pend_arbol <- vapply(split(panel,panel$Tree), function(a)
+  unname(coef(lm(logSize ~ t100, a))[2]), numeric(1))
+summary(pend_arbol)
+# Controlar niveles de parcela y comparar estructuras con iguales efectos fijos.
+m_int <- nlme::lme(logSize ~ t100 + plot, random = ~1|Tree, data=panel)
+m_pend <- update(m_int, random = ~t100|Tree)
+AIC(m_int,m_pend)
+nlme::VarCorr(m_pend)
+summary(m_pend)$tTable["t100",]
+```
+
+Las pendientes separadas van de aproximadamente −0,060 a 0,612. La pendiente media conjunta es 0,365 por cien días, con EE cercano a 0,012 bajo el modelo lineal. En la escala original, $\exp(0,365)-1$ representa un incremento de aproximadamente 44 % en la trayectoria geométrica de referencia por cien días. Transformar el promedio del logaritmo no produce automáticamente la media aritmética de volúmenes.
+
+El AIC baja de −323,3 a −366,3 al permitir pendientes diferentes. La desviación estimada de las pendientes es 0,085 y su correlación con el intercepto ronda −0,20. Reubicar el origen temporal cambia el significado del intercepto y su correlación con la pendiente. Antes de interpretar esta última como compensación biológica, examine el ajuste de la trayectoria media.
+
+```{r}
+#| label: panel-trayectorias
+# Contrastar la dispersión de rectas separadas con el ajuste parcial conjunto.
+b_conjunto <- nlme::ranef(m_pend)[,"t100"] + nlme::fixef(m_pend)["t100"]
+names(b_conjunto) <- rownames(nlme::ranef(m_pend))
+par_ant <- par(mfrow=c(1,2))
+plot(panel$days,panel$logSize,type="n",xlab="Día",ylab="Logaritmo del volumen")
+for (a in split(panel,panel$Tree)) lines(a$days,a$logSize,col="#246d6645")
+plot(pend_arbol,b_conjunto[names(pend_arbol)],pch=16,col="#346c79",
+     xlab="Pendiente separada",ylab="Pendiente conjunta",asp=1)
+abline(0,1,lty=2)
+par(par_ant)
+```
+
+Las pendientes individuales del modelo mixto toman información de la distribución conjunta. Un valor extremo con mediciones imprecisas se acerca más al promedio que otro respaldado por una serie larga y estable. Este ajuste parcial no resuelve un problema común a todos los árboles, como una curva de crecimiento que cambia de velocidad.
+
+### ¿Queda estructura en los residuos?
+
+```{r}
+#| label: ed-panel-1
+# La covarianza intercepto-pendiente modifica la heterogeneidad en el tiempo.
+G <- as.matrix(nlme::getVarCov(m_pend, type="random.effects"))
+xt <- sort(unique(panel$t100))
+Zt <- cbind(1,xt)
+var_entre <- rowSums((Zt %*% G)*Zt)
+data.frame(dia=sort(unique(panel$days)), var_entre,
+  fraccion=var_entre/(var_entre+m_pend$sigma^2))
+res_panel <- residuals(m_pend,type="normalized")
+round(tapply(res_panel,panel$days,mean),3)
+m_curva <- update(m_pend, fixed=logSize ~ t100 + I(t100^2) + plot)
+print(summary(m_curva)$tTable[1:3,])
+print(tapply(residuals(m_curva,type="normalized"),panel$days,mean))
+# Comparar cambios en la especificación, manteniendo el calendario.
+print(head(nlme::ACF(m_curva,resType="normalized"),4))
+print(tapply(pend_arbol,as.character(panel$plot[match(names(pend_arbol),panel$Tree)]),mean))
+```
+
+La proporción de variación entre árboles ronda 0,97 condicionada en la parcela. Es una propiedad de estas mediciones, sin relación numérica necesaria con el 14,87 % de las estaciones del lago. Los residuos normalizados del modelo lineal son positivos alrededor del día 579 y negativos al final. El término cuadrático de aproximadamente −0,154 indica desaceleración. La pendiente instantánea en la escala transformada pasa a ser $\beta_1+2\beta_2t$. La recta anterior debe leerse como resumen de ventana.
+
+La autocorrelación residual por orden de visita sigue mostrando estructura. En particular, la del segundo rezago ronda −0,53. Los días entre visitas no son iguales. Un rezago de dos observaciones no equivale a un número fijo de días. Antes de defender intervalos para una tendencia de largo plazo, revise el calendario y contraste una estructura de error que respete el tiempo transcurrido. Una varianza de pendiente casi nula, una correlación de efectos próxima a los límites o una falta de convergencia exigirían simplificar el modelo. Para contrastar partes fijas con AIC habría que reajustar por máxima verosimilitud ordinaria.
+
+```{r}
+#| label: panel-omisiones
+# La omisión de una fecha o parcela cuestiona el resumen lineal de ventana.
+media_pend <- function(d) mean(vapply(split(d,d$Tree,drop=TRUE),
+  function(a) unname(coef(lm(logSize ~ t100,a))[2]), numeric(1)))
+sin_fecha <- sapply(unique(panel$days), function(j)
+  media_pend(panel[panel$days != j,]))
+sin_parcela <- sapply(unique(panel$plot), function(j)
+  media_pend(panel[panel$plot != j,]))
+rbind(omitir_fecha=range(sin_fecha), omitir_parcela=range(sin_parcela))
+```
+
+### De los componentes de varianza al presupuesto
+
+Si se desea estimar el nivel promedio de una fecha, con $s$ unidades independientes y $r$ mediciones técnicas independientes por unidad, una referencia es $v(t)/s+\sigma_e^2/(sr)$. Aumentar $r$ solo reduce el segundo término. Para una pendiente hay que considerar también $g_{11}$ y la dispersión de las fechas alrededor de su media. Con errores independientes y el mismo calendario para todos, la varianza de la media de pendientes separadas es aproximadamente
+
+$$
+\frac{1}{s}\left(g_{11}+
+\frac{\sigma_e^2}{\sum_j(t_j-\bar t)^2}\right).
+$$
+
+Una medición repetida en el centro temporal aporta poco para estimar una recta, aunque puede ser crucial para detectar curvatura. Si las unidades comparten parcela o existen errores correlacionados, esta fórmula es solo una referencia de planificación. Defienda dónde invertiría una jornada adicional para estimar nivel, cambio y desaceleración. Declare qué parte de la respuesta depende de observar más árboles, más parcelas o más fechas.
 
 ## Síntesis
 

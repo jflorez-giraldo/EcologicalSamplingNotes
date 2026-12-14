@@ -1,11 +1,11 @@
 ---
 references:
   - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
-  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
   - {"author":[{"family":"Henderson","given":"Peter A."},{"family":"Southwood","given":"T. R. E."}],"edition":"4","id":"henderson2016ecological","issued":{"date-parts":[[2016]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Ecological methods","type":"book"}
   - {"DOI":"10.1201/9780429298899","author":[{"family":"Lohr","given":"Sharon L."}],"edition":"3","id":"lohr2022sampling","issued":{"date-parts":[[2022]]},"publisher":"CRC Press","publisher-place":"Boca Raton, FL","title":"Sampling: Design and analysis","title-short":"Sampling","type":"book"}
   - {"edition":"3","editor":[{"family":"Gregg","given":"Michael B."}],"id":"gregg2008field","issued":{"date-parts":[[2008]]},"publisher":"Oxford University Press","publisher-place":"New York","title":"Field epidemiology","type":"book"}
   - {"DOI":"10.18637/jss.v089.i01","author":[{"family":"Miller","given":"David L."},{"family":"Rexstad","given":"Eric"},{"family":"Thomas","given":"Len"},{"family":"Marshall","given":"Laura"},{"family":"Laake","given":"Jeffrey L."}],"container-title":"Journal of Statistical Software","id":"miller2019distance","issue":"1","issued":{"date-parts":[[2019]]},"page":"1-28","title":"Distance sampling in r","type":"article-journal","volume":"89"}
+  - {"author":[{"family":"Manly","given":"Bryan"},{"family":"Alberto","given":"Jorge A. Navarro"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods1","issued":{"date-parts":[[2015]]},"page":"1-6","publisher":"Chapman and Hall/CRC","title":"Introduction","type":"chapter"}
 lang: es
 title: "Métodos de censo por organismos y hábitats"
 subtitle: "Unidades, esfuerzo y límites de la observación"
@@ -73,7 +73,7 @@ longitud y ancho. Si el área efectiva no es conocida, el resultado es un índic
 El muestreo por distancias añade distancias perpendiculares o radiales para modelar
 la disminución de detección, pero necesita medición correcta, ubicación inicial,
 independencia y detección cierta en la línea o punto según el diseño
-[@sutherland2006census; @manly2015ecological].
+[@sutherland2006census; @ecoMethods1].
 
 ### Capturas, señales y cámaras
 
@@ -332,6 +332,22 @@ data.frame(paquete = "Distance",
 - ajustar por distancia sin cumplir el diseño de muestreo por distancias;
 - eliminar estaciones influyentes solo porque cambian el resultado;
 - generalizar desde sitios accesibles como si fueran probabilísticos.
+
+## Cómo decidir qué protocolo merece un piloto
+
+Pida a la brigada que describa qué dos registros podría reconocer como procedentes de la misma unidad. La respuesta descarta métodos antes de que intervenga el software. En el caso de las cámaras, almacenar hora y estación permite medir actividad. Un rasgo individual persistente y verificable abriría la posibilidad de estudiar reencuentros. Una fotografía adicional del mismo animal sin esa identificación solo modifica la serie de eventos.
+
+| Evidencia disponible | Parámetro defendible y método candidato | Comprobación de campo decisiva |
+|---|---|---|
+| Tallos inmóviles y área conocida | Densidad en parcelas | Regla de inclusión y doble conteo en bordes |
+| Localización de individuos desde puntos elegidos | Densidad por búsquedas de distancia | Visibilidad de los vecinos y límites de la ventana |
+| Encuentros durante recorridos | Densidad mediante transectos | Posición inicial, ancho y detección en el origen |
+| Identidad persistente | Abundancia cerrada o supervivencia aparente | Pérdida de marcas, mezcla y duración |
+| Detecciones repetidas por sitio | Probabilidad de uso | Cierre dentro de temporada y falsas detecciones |
+| Retiro documentado de individuos | Abundancia inicial por remoción | Entradas, esfuerzo y agotamiento |
+| Presencias concentradas en manchas | Total por redes adaptativas | Expansión completa y costo de acceder al borde |
+
+**Decisión con las cámaras.** Vuelva a B2 y proponga dos explicaciones de su influencia, una vinculada a la posición del equipo y otra a los recorridos repetidos de un individuo. Para la primera haría falta auditar el ángulo, el sendero y la superficie visible. Para la segunda se necesitan rasgos que permitan vincular eventos. Mover una cámara tras encontrar actividad alta cambiaría simultáneamente la selección y el proceso de observación. Registrar ese cambio resulta esencial para distinguir una intervención de una simple comparación.
 
 ## Síntesis
 
