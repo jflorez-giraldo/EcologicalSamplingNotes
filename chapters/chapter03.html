@@ -476,14 +476,22 @@ window.Quarto = {
   <li><a href="#comparación-de-diseños-e-incertidumbre" id="toc-comparación-de-diseños-e-incertidumbre" class="nav-link" data-scroll-target="#comparación-de-diseños-e-incertidumbre"><span class="header-section-number">4.6.8</span> Comparación de diseños e incertidumbre</a></li>
   <li><a href="#sensibilidad-al-origen-de-la-cuadrícula" id="toc-sensibilidad-al-origen-de-la-cuadrícula" class="nav-link" data-scroll-target="#sensibilidad-al-origen-de-la-cuadrícula"><span class="header-section-number">4.6.9</span> Sensibilidad al origen de la cuadrícula</a></li>
   </ul></li>
-  <li><a href="#interpretación-y-reproducibilidad" id="toc-interpretación-y-reproducibilidad" class="nav-link" data-scroll-target="#interpretación-y-reproducibilidad"><span class="header-section-number">4.7</span> Interpretación y reproducibilidad</a></li>
-  <li><a href="#ejercicios-teóricos-y-numéricos" id="toc-ejercicios-teóricos-y-numéricos" class="nav-link" data-scroll-target="#ejercicios-teóricos-y-numéricos"><span class="header-section-number">4.8</span> Ejercicios teóricos y numéricos</a>
+  <li><a href="#podemos-estimar-densidad-sin-delimitar-parcelas" id="toc-podemos-estimar-densidad-sin-delimitar-parcelas" class="nav-link" data-scroll-target="#podemos-estimar-densidad-sin-delimitar-parcelas"><span class="header-section-number">4.7</span> ¿Podemos estimar densidad sin delimitar parcelas?</a>
   <ul class="collapse">
-  <li><a href="#ejercicios-teóricos" id="toc-ejercicios-teóricos" class="nav-link" data-scroll-target="#ejercicios-teóricos"><span class="header-section-number">4.8.1</span> Ejercicios teóricos</a></li>
-  <li><a href="#ejercicios-numéricos" id="toc-ejercicios-numéricos" class="nav-link" data-scroll-target="#ejercicios-numéricos"><span class="header-section-number">4.8.2</span> Ejercicios numéricos</a></li>
-  <li><a href="#ejercicios-guiados-en-r" id="toc-ejercicios-guiados-en-r" class="nav-link" data-scroll-target="#ejercicios-guiados-en-r"><span class="header-section-number">4.8.3</span> Ejercicios guiados en R</a></li>
+  <li><a href="#del-área-vacía-a-la-intensidad" id="toc-del-área-vacía-a-la-intensidad" class="nav-link" data-scroll-target="#del-área-vacía-a-la-intensidad"><span class="header-section-number">4.7.1</span> Del área vacía a la intensidad</a></li>
+  <li><a href="#la-geometría-de-t-square" id="toc-la-geometría-de-t-square" class="nav-link" data-scroll-target="#la-geometría-de-t-square"><span class="header-section-number">4.7.2</span> La geometría de T-square</a></li>
+  <li><a href="#un-censo-que-permite-comprobar-el-recorrido" id="toc-un-censo-que-permite-comprobar-el-recorrido" class="nav-link" data-scroll-target="#un-censo-que-permite-comprobar-el-recorrido"><span class="header-section-number">4.7.3</span> Un censo que permite comprobar el recorrido</a></li>
+  <li><a href="#incertidumbre-de-la-selección-sobre-el-mapa-fijo" id="toc-incertidumbre-de-la-selección-sobre-el-mapa-fijo" class="nav-link" data-scroll-target="#incertidumbre-de-la-selección-sobre-el-mapa-fijo"><span class="header-section-number">4.7.4</span> Incertidumbre de la selección sobre el mapa fijo</a></li>
+  <li><a href="#otra-trayectoria-cambia-el-conjunto-de-candidatos" id="toc-otra-trayectoria-cambia-el-conjunto-de-candidatos" class="nav-link" data-scroll-target="#otra-trayectoria-cambia-el-conjunto-de-candidatos"><span class="header-section-number">4.7.5</span> Otra trayectoria cambia el conjunto de candidatos</a></li>
   </ul></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">4.9</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#interpretación-y-reproducibilidad" id="toc-interpretación-y-reproducibilidad" class="nav-link" data-scroll-target="#interpretación-y-reproducibilidad"><span class="header-section-number">4.8</span> Interpretación y reproducibilidad</a></li>
+  <li><a href="#ejercicios-teóricos-y-numéricos" id="toc-ejercicios-teóricos-y-numéricos" class="nav-link" data-scroll-target="#ejercicios-teóricos-y-numéricos"><span class="header-section-number">4.9</span> Ejercicios teóricos y numéricos</a>
+  <ul class="collapse">
+  <li><a href="#ejercicios-teóricos" id="toc-ejercicios-teóricos" class="nav-link" data-scroll-target="#ejercicios-teóricos"><span class="header-section-number">4.9.1</span> Ejercicios teóricos</a></li>
+  <li><a href="#ejercicios-numéricos" id="toc-ejercicios-numéricos" class="nav-link" data-scroll-target="#ejercicios-numéricos"><span class="header-section-number">4.9.2</span> Ejercicios numéricos</a></li>
+  <li><a href="#ejercicios-guiados-en-r" id="toc-ejercicios-guiados-en-r" class="nav-link" data-scroll-target="#ejercicios-guiados-en-r"><span class="header-section-number">4.9.3</span> Ejercicios guiados en R</a></li>
+  </ul></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">4.10</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -571,7 +579,7 @@ window.Quarto = {
 \widehat V(\widehat D)=
 \left(1-\frac nN\right)\frac{s_y^2}{na^2}.
 \]</span></p>
-<p>¿Por qué aparece <span class="math inline">\(n\)</span>, y no <span class="math inline">\(N\)</span>, dividiendo? La variabilidad entre unidades se resume en <span class="math inline">\(s_y^2\)</span> (que divide entre <span class="math inline">\(n-1\)</span>); al promediar <span class="math inline">\(n\)</span> conteos, esa variabilidad se reduce en <span class="math inline">\(1/n\)</span>, y el factor <span class="math inline">\(1-n/N\)</span> (la corrección por población finita) la ajusta cuando la fracción muestreada es apreciable. Si se divide por <span class="math inline">\(N\)</span> se mezclaría una suma parcial de la muestra con el total de unidades del marco. Para un dominio de área <span class="math inline">\(A=Na\)</span>, el total estimado es <span class="math inline">\(\widehat Y=A\widehat D\)</span>: multiplique la densidad por el área, tal como en el capítulo anterior se extendía la media por <span class="math inline">\(N\)</span>. La expansión solo es válida si la selección representa el dominio y el área es conocida para todo el marco <span class="citation" data-cites="manly2015ecological">(<a href="../references.html#ref-manly2015ecological" role="doc-biblioref">Manly y Navarro Alberto 2015</a>)</span>.</p>
+<p>¿Por qué aparece <span class="math inline">\(n\)</span>, y no <span class="math inline">\(N\)</span>, dividiendo? La variabilidad entre unidades se resume en <span class="math inline">\(s_y^2\)</span> (que divide entre <span class="math inline">\(n-1\)</span>); al promediar <span class="math inline">\(n\)</span> conteos, esa variabilidad se reduce en <span class="math inline">\(1/n\)</span>, y el factor <span class="math inline">\(1-n/N\)</span> (la corrección por población finita) la ajusta cuando la fracción muestreada es apreciable. Si se divide por <span class="math inline">\(N\)</span> se mezclaría una suma parcial de la muestra con el total de unidades del marco. Para un dominio de área <span class="math inline">\(A=Na\)</span>, el total estimado es <span class="math inline">\(\widehat Y=A\widehat D\)</span>: multiplique la densidad por el área, tal como en el capítulo anterior se extendía la media por <span class="math inline">\(N\)</span>. La expansión solo es válida si la selección representa el dominio y el área es conocida para todo el marco <span class="citation" data-cites="ecoMethods2">(<a href="../references.html#ref-ecoMethods2" role="doc-biblioref">Manly 2015</a>)</span>.</p>
 <p>Cuando las parcelas no son iguales, ya no hay una única “densidad”. Suponga que <span class="math inline">\(y_i\)</span> es el conteo y <span class="math inline">\(a_i\)</span> el área de la parcela <span class="math inline">\(i\)</span>. Dos estimadores naturales responden a preguntas distintas:</p>
 <p><span class="math display">\[
 \widehat D_U=\frac1n\sum_{i\in s}\frac{y_i}{a_i},\qquad
@@ -1110,96 +1118,217 @@ Figura&nbsp;4.11: Desviación de la densidad estimada frente al censo para cada 
 <p>La figura 3.11 muestra que la decisión puramente administrativa del origen no es inocua: según dónde empiece la cuadrícula, la densidad estimada con bloques de 4 ha oscila entre 410.8 (−18.4 tallos/ha) y 431.5 (+2.4). Dos causas se combinan: el origen fija cuántas celdas completas se logran (ocho o diez), descartando bordes de extensión distinta, y el borde descartado tiene densidades que no compensan. Son opciones legítimas registrar las parcelas parciales con su área real, usar una teselación compatible con el borde o aleatorizar el origen y conservar esa regla en la inferencia. Lo que no es defendible es elegir el origen después de mirar los datos: el protocolo se fija antes de observar.</p>
 </section>
 </section>
-<section id="interpretación-y-reproducibilidad" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="interpretación-y-reproducibilidad"><span class="header-section-number">4.7</span> Interpretación y reproducibilidad</h2>
+<section id="podemos-estimar-densidad-sin-delimitar-parcelas" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="podemos-estimar-densidad-sin-delimitar-parcelas"><span class="header-section-number">4.7</span> ¿Podemos estimar densidad sin delimitar parcelas?</h2>
+<p>En BCI cada fila reúne los conteos de una hectárea. Si alguien nos pidiera medir la distancia del punto de entrada al roble más cercano, la tabla sería insuficiente. Dos hectáreas con idéntico conteo pueden concentrar todos sus árboles junto a la entrada o en el extremo opuesto. Cambiaremos de archivo para conservar exactamente la información que requiere la pregunta <span class="citation" data-cites="ecoMethods6">(<a href="../references.html#ref-ecoMethods6" role="doc-biblioref">Alberto 2015</a>)</span>.</p>
+<section id="del-área-vacía-a-la-intensidad" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="del-área-vacía-a-la-intensidad"><span class="header-section-number">4.7.1</span> Del área vacía a la intensidad</h3>
+<p>Considere un punto elegido independientemente de los árboles en el interior de un proceso de Poisson homogéneo de intensidad <span class="math inline">\(\lambda\)</span>. El evento <span class="math inline">\(R&gt;r\)</span> significa que un disco de área <span class="math inline">\(\pi r^2\)</span> no contiene ningún árbol. Como el conteo en ese disco es Poisson de media <span class="math inline">\(\lambda\pi r^2\)</span>,</p>
+<p><span class="math display">\[
+P(R&gt;r)=\exp(-\lambda\pi r^2),\qquad
+f_R(r)=2\pi r\lambda\exp(-\lambda\pi r^2).
+\]</span></p>
+<p>La transformación <span class="math inline">\(A=\pi R^2\)</span> tiene distribución exponencial de tasa <span class="math inline">\(\lambda\)</span>. Con <span class="math inline">\(n\)</span> búsquedas independientes bajo este modelo, maximizar <span class="math inline">\(n\log\lambda-\lambda\sum_i A_i\)</span> da <span class="math inline">\(n/\sum_i A_i\)</span>. Como el recíproco de una media es una función convexa, el estimador tiende a sobrestimar la intensidad. Si la suma es gamma con forma <span class="math inline">\(n&gt;1\)</span>, la corrección exacta bajo independencia es <span class="math inline">\((n-1)/\sum_i A_i\)</span>.</p>
+<p>La derivación no garantiza que dos búsquedas en el mismo mapa sean independientes. Pueden llegar al mismo árbol. Además, un bosque agregado deja claros extensos, que un punto uniforme encuentra con frecuencia. Una búsqueda iniciada en un árbol, en cambio, suele comenzar dentro de una mancha. La discrepancia entre ambas mediciones es una pista sobre la estructura espacial.</p>
+</section>
+<section id="la-geometría-de-t-square" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="la-geometría-de-t-square"><span class="header-section-number">4.7.2</span> La geometría de T-square</h3>
+<p>Desde el punto de muestreo <span class="math inline">\(P\)</span> se encuentra el árbol <span class="math inline">\(I\)</span> más próximo y se mide <span class="math inline">\(x\)</span>. Ahora se traza por <span class="math inline">\(I\)</span> la perpendicular al segmento que viene de <span class="math inline">\(P\)</span>. En el semiplano opuesto a <span class="math inline">\(P\)</span> se busca el vecino <span class="math inline">\(Q\)</span> más próximo a <span class="math inline">\(I\)</span> y se mide <span class="math inline">\(z\)</span>. La condición <span class="math inline">\((Q-I)^\top(P-I)&lt;0\)</span> evita regresar al disco que acabamos de inspeccionar. El área de esta segunda búsqueda es <span class="math inline">\(\pi z^2/2\)</span>.</p>
+<p>El estimador de Byth combina ambas distancias medias,</p>
+<p><span class="math display">\[
+\widehat D_T=(\sqrt{8}\,\bar x\,\bar z)^{-1}.
+\]</span></p>
+<p>Para entender el factor, integre la probabilidad de cola de la primera distancia. Se obtiene <span class="math inline">\(E(X)=1/(2\sqrt\lambda)\)</span>. Para el semidisco, <span class="math inline">\(E(Z)=1/\sqrt{2\lambda}\)</span>. El producto de ambas esperanzas multiplicado por <span class="math inline">\(\sqrt 8\)</span> da el área media por individuo bajo el modelo. El producto de medias muestrales retiene información de ambos recorridos. No hay garantía de compensación exacta en un patrón agregado o regular.</p>
+</section>
+<section id="un-censo-que-permite-comprobar-el-recorrido" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="un-censo-que-permite-comprobar-el-recorrido"><span class="header-section-number">4.7.3</span> Un censo que permite comprobar el recorrido</h3>
+<p>Usaremos <code>spatstat.data::lansing</code>, con 2251 árboles en un cuadrado reescalado a lado uno. Agrupamos robles negros, rojos y blancos siguiendo la definición del ejemplo 6.1 <span class="citation" data-cites="ecoMethods6">(<a href="../references.html#ref-ecoMethods6" role="doc-biblioref">Alberto 2015, 79-81</a>)</span>. Cada origen se sortea dentro de una de 25 celdas. Las posiciones de los árboles se mantienen fijas. Nuestra selección es reproducible y puede diferir de la figura publicada.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Las coordenadas están reescaladas al cuadrado unidad.</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(lansing, japanesepines, <span class="at">package =</span> <span class="st">"spatstat.data"</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(lansing<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">2251</span>, japanesepines<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">65</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>bosque <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">x =</span> lansing<span class="sc">$</span>x, <span class="at">y =</span> lansing<span class="sc">$</span>y)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>robles <span class="ot">&lt;-</span> bosque[<span class="fu">grepl</span>(<span class="st">"oak$"</span>, lansing<span class="sc">$</span>marks), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(robles), <span class="fu">all</span>(robles <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> robles <span class="sc">&lt;=</span> <span class="dv">1</span>))</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co"># El azar se aplica a las posiciones de muestreo, nunca a los árboles.</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">603</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>cuadros <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>))</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>origenes <span class="ot">&lt;-</span> (cuadros <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="dv">50</span>),<span class="dv">25</span>,<span class="dv">2</span>))<span class="sc">/</span><span class="dv">5</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>medir_T <span class="ot">&lt;-</span> <span class="cf">function</span>(P, arboles) {</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  desde <span class="ot">&lt;-</span> <span class="cf">function</span>(q) <span class="fu">sweep</span>(arboles, <span class="dv">2</span>, q, <span class="st">"-"</span>)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  norma <span class="ot">&lt;-</span> <span class="cf">function</span>(a) <span class="fu">sqrt</span>(<span class="fu">rowSums</span>(a<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">norma</span>(<span class="fu">desde</span>(P))</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  I <span class="ot">&lt;-</span> arboles[<span class="fu">which.min</span>(d), ]</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>  elegible <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">desde</span>(I) <span class="sc">%*%</span> (P<span class="sc">-</span>I)) <span class="sc">&lt;</span> <span class="dv">0</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">any</span>(elegible)) <span class="fu">min</span>(<span class="fu">norma</span>(<span class="fu">desde</span>(I))[elegible]) <span class="cf">else</span> <span class="cn">NA_real_</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># El círculo completo contenido es una garantía conservadora.</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">x =</span> <span class="fu">min</span>(d), <span class="at">z =</span> z, <span class="at">seguro =</span> <span class="fu">min</span>(d) <span class="sc">&lt;=</span> <span class="fu">min</span>(P,<span class="dv">1</span><span class="sc">-</span>P) <span class="sc">&amp;&amp;</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.finite</span>(z) <span class="sc">&amp;&amp;</span> z <span class="sc">&lt;=</span> <span class="fu">min</span>(I,<span class="dv">1</span><span class="sc">-</span>I))</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>T_obs <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(origenes,<span class="dv">1</span>,medir_T,<span class="at">arboles=</span>robles))</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(T_obs)</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        x                  z               seguro    </span></span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Min.   :0.005793   Min.   :0.00800   Min.   :0.00  </span></span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:0.010310   1st Qu.:0.01432   1st Qu.:1.00  </span></span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Median :0.016360   Median :0.02247   Median :1.00  </span></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Mean   :0.017654   Mean   :0.02441   Mean   :0.92  </span></span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:0.022464   3rd Qu.:0.03158   3rd Qu.:1.00  </span></span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Max.   :0.037994   Max.   :0.05944   Max.   :1.00</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>El control del borde tiene una interpretación geométrica. Si el radio hasta el primer árbol supera la distancia al límite, alguien fuera del mapa podría estar más cerca. Para la segunda distancia comprobamos conservadoramente el disco completo, aunque solo buscamos en un semidisco. Un registro marcado para revisión puede ser válido. Lo que falta es garantía geométrica.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>por_area <span class="ot">&lt;-</span> <span class="cf">function</span>(a) {</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> a[,<span class="st">"x"</span>]; z <span class="ot">&lt;-</span> a[,<span class="st">"z"</span>]</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">disco =</span> <span class="dv">1</span><span class="sc">/</span>(pi<span class="sc">*</span><span class="fu">mean</span>(x<span class="sc">^</span><span class="dv">2</span>)), <span class="at">semidisco =</span> <span class="dv">2</span><span class="sc">/</span>(pi<span class="sc">*</span><span class="fu">mean</span>(z<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Byth =</span> <span class="dv">1</span><span class="sc">/</span>(<span class="fu">sqrt</span>(<span class="dv">8</span>)<span class="sc">*</span><span class="fu">mean</span>(x)<span class="sc">*</span><span class="fu">mean</span>(z)))</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>completas <span class="ot">&lt;-</span> T_obs[<span class="fu">complete.cases</span>(T_obs),,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>seguras <span class="ot">&lt;-</span> completas[completas[,<span class="st">"seguro"</span>]<span class="sc">==</span><span class="dv">1</span>,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">completas =</span> <span class="fu">por_area</span>(completas), <span class="at">interiores =</span> <span class="fu">por_area</span>(seguras))</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               disco semidisco     Byth</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; completas  829.4904  854.3856 820.5707</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; interiores 816.9333  865.3303 825.6121</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">censo =</span> <span class="fu">nrow</span>(robles), <span class="at">medidas =</span> <span class="fu">nrow</span>(completas), <span class="at">interiores =</span> <span class="fu">nrow</span>(seguras))</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      censo    medidas interiores </span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        929         25         23</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>El censo de 929 robles por cuadrado unidad permite juzgar esta selección. Los estimadores de disco, semidisco y Byth dan aproximadamente 829, 854 y 821. El último sube a 826 al conservar las 23 mediciones interiores. Excluir casos en función de la distancia observada también selecciona recorridos cortos. Esta sensibilidad no constituye una corrección universal del borde. Si el objetivo exige unidades físicas, recupere el área original y divida el número estimado por esa superficie antes de etiquetar el eje en hectáreas.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mostrar qué parte de la ventana resulta sensible a los bordes.</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(robles, <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span>.<span class="dv">4</span>, <span class="at">col=</span><span class="st">"grey65"</span>, <span class="at">asp=</span><span class="dv">1</span>, <span class="at">xlab=</span><span class="st">"Este"</span>, <span class="at">ylab=</span><span class="st">"Norte"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rect</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">1</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(origenes, <span class="at">pch=</span><span class="dv">21</span>, <span class="at">bg=</span><span class="fu">ifelse</span>(T_obs[,<span class="st">"seguro"</span>]<span class="sc">==</span><span class="dv">1</span>,<span class="st">"#238b77"</span>,<span class="st">"#d97937"</span>))</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">c</span>(<span class="st">"Interior garantizado"</span>,<span class="st">"Revisar borde"</span>), <span class="at">pch=</span><span class="dv">21</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">pt.bg=</span><span class="fu">c</span>(<span class="st">"#238b77"</span>,<span class="st">"#d97937"</span>), <span class="at">cex=</span>.<span class="dv">75</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="chapter03_files/figure-html/ed-puntos-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="incertidumbre-de-la-selección-sobre-el-mapa-fijo" class="level3" data-number="4.7.4">
+<h3 data-number="4.7.4" class="anchored" data-anchor-id="incertidumbre-de-la-selección-sobre-el-mapa-fijo"><span class="header-section-number">4.7.4</span> Incertidumbre de la selección sobre el mapa fijo</h3>
+<p>La aproximación delta para <span class="math inline">\(A_T=1/\widehat D_T\)</span> contiene el término de covarianza entre <span class="math inline">\(x\)</span> y <span class="math inline">\(z\)</span>. Bajo pares independientes e idénticamente distribuidos,</p>
+<p><span class="math display">\[
+\widehat V(A_T)\simeq\frac{8}{n}
+\left(\bar z^2s_x^2+\bar x^2s_z^2+2\bar x\bar z s_{xz}\right).
+\]</span></p>
+<p>Si ambos límites de un intervalo para el área son positivos, al invertirlos se invierte también su orden. Aquí solo hay un origen por celda. No podemos estimar la variación dentro de cada celda con su única distancia. Aprovecharemos el mapa completo para repetir el diseño y estudiar cuánto depende la conclusión de los orígenes.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mantener fijos los 929 robles y volver a seleccionar solo las posiciones.</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">604</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>rep_T <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">300</span>, {</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  P <span class="ot">&lt;-</span> (cuadros <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="dv">50</span>),<span class="dv">25</span>,<span class="dv">2</span>))<span class="sc">/</span><span class="dv">5</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(P, <span class="dv">1</span>, medir_T, <span class="at">arboles=</span>robles))</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">complete.cases</span>(a))) <span class="fu">por_area</span>(a)[<span class="st">"Byth"</span>] <span class="cf">else</span> <span class="cn">NA_real_</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>err_T <span class="ot">&lt;-</span> rep_T[<span class="fu">is.finite</span>(rep_T)] <span class="sc">-</span> <span class="fu">nrow</span>(robles)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">incompletas=</span><span class="fu">sum</span>(<span class="fu">is.na</span>(rep_T)), <span class="at">sesgo_condicional=</span><span class="fu">mean</span>(err_T),</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">EE_MC=</span><span class="fu">sd</span>(err_T)<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">length</span>(err_T)), <span class="at">RMSE=</span><span class="fu">sqrt</span>(<span class="fu">mean</span>(err_T<span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       incompletas sesgo_condicional             EE_MC              RMSE </span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          4.000000       -101.292832          7.504377        163.930966</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>En 4 de los 300 recorridos quedó alguna búsqueda sin vecino admisible. En los 296 completos, el estimador quedó en promedio 101,3 robles por debajo del censo, con un error estándar Monte Carlo de 7,5. La magnitud del sesgo condicional supera ampliamente el ruido de la simulación. Para evaluar el protocolo completo haría falta decidir de antemano cómo proceder ante una búsqueda fallida. Distinga el error respecto al censo de esta parcela de la incertidumbre que surgiría al elegir otros bosques. El primer error se puede medir aquí. El segundo requeriría replicación a otra escala.</p>
+</section>
+<section id="otra-trayectoria-cambia-el-conjunto-de-candidatos" class="level3" data-number="4.7.5">
+<h3 data-number="4.7.5" class="anchored" data-anchor-id="otra-trayectoria-cambia-el-conjunto-de-candidatos"><span class="header-section-number">4.7.5</span> Otra trayectoria cambia el conjunto de candidatos</h3>
+<p>En el cuadrante errante se fija una dirección y se avanza desde cada individuo hacia el siguiente dentro del sector permitido. Una decisión temprana condiciona las distancias posteriores. En el ejemplo 6.2, los 65 pinos japoneses dan lugar a una trayectoria publicada con 27 distancias y densidad estimada de 63,55 por unidad de área. El archivo <code>japanesepines</code> permite comprobar el patrón, pero la trayectoria requiere además orígenes, orientación y regla de parada.</p>
+<p><strong>Para P3.</strong> Dibuje el mapa de los pinos a igual escala en ambos ejes. Antes de recorrerlo marque dónde una búsqueda podría salir de la ventana. Explique por qué obtener un valor cercano a 65 con una sola trayectoria no valida la independencia de las distancias. Para estudiar agrupación a varias escalas se justificaría una función K o L con corrección de borde y una hipótesis de referencia explícita. La pregunta de densidad de este apartado se resuelve sin esa prueba adicional.</p>
+</section>
+</section>
+<section id="interpretación-y-reproducibilidad" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="interpretación-y-reproducibilidad"><span class="header-section-number">4.8</span> Interpretación y reproducibilidad</h2>
 <p>El MAS estima densidad, total y frecuencia dentro de estas 50 hectáreas; el modelo y el semivariograma describen estructura (heterogeneidad por hábitat y agregación espacial), pero no amplían el dominio a otros bosques. La sensibilidad al soporte y al origen muestra que las decisiones geométricas son sustantivas y deben registrarse: conservar ceros, área, coordenadas, versión de los datos y semillas.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">archivos =</span> <span class="fu">c</span>(<span class="st">"vegan::BCI"</span>, <span class="st">"vegan::BCI.env"</span>),</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_vegan =</span> <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"vegan"</span>)),</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_R =</span> R.version.string,</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> N, <span class="at">n =</span> n,</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_MAS =</span> <span class="fu">sort</span>(s<span class="sc">$</span>id),</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">especie_focal =</span> focal,</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">frecuencia_focal_1ha =</span> <span class="fu">unname</span>(frecuencia_especie[focal]),</span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">semillas =</span> <span class="fu">c</span>(<span class="at">MAS =</span> <span class="dv">3301</span>, <span class="at">repeticion =</span> <span class="dv">3302</span>, <span class="at">comparacion =</span> <span class="dv">3303</span>),</span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometrias_soporte =</span> <span class="fu">c</span>(<span class="st">"1x1"</span>, <span class="st">"1x2"</span>, <span class="st">"2x1"</span>, <span class="st">"1x4"</span>, <span class="st">"4x1"</span>),</span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">origen_teselacion =</span> <span class="st">"2x2 ha"</span>,</span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimando =</span> <span class="st">"densidad media de tallos con DAP &gt;= 10 cm por hectárea"</span></span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $archivos</span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "vegan::BCI"     "vegan::BCI.env"</span></span>
-<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_vegan</span></span>
-<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2.7.5"</span></span>
-<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_R</span></span>
-<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "R version 4.5.2 (2025-10-31)"</span></span>
-<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $N</span></span>
-<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 50</span></span>
-<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $n</span></span>
-<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 15</span></span>
-<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_MAS</span></span>
-<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  9 10 16 23 24 26 29 30 33 35 40 41 46 47 48</span></span>
-<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $especie_focal</span></span>
-<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Calophyllum.longifolium"</span></span>
-<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $frecuencia_focal_1ha</span></span>
-<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.62</span></span>
-<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $semillas</span></span>
-<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         MAS  repeticion comparacion </span></span>
-<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        3301        3302        3303 </span></span>
-<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $geometrias_soporte</span></span>
-<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "1x1" "1x2" "2x1" "1x4" "4x1"</span></span>
-<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-45"><a href="#cb21-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $origen_teselacion</span></span>
-<span id="cb21-46"><a href="#cb21-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2x2 ha"</span></span>
-<span id="cb21-47"><a href="#cb21-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-48"><a href="#cb21-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $estimando</span></span>
-<span id="cb21-49"><a href="#cb21-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "densidad media de tallos con DAP &gt;= 10 cm por hectárea"</span></span>
-<span id="cb21-50"><a href="#cb21-50" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb21-51"><a href="#cb21-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R version 4.5.2 (2025-10-31)</span></span>
-<span id="cb21-52"><a href="#cb21-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Platform: x86_64-pc-linux-gnu</span></span>
-<span id="cb21-53"><a href="#cb21-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Running under: Ubuntu 26.04.1 LTS</span></span>
-<span id="cb21-54"><a href="#cb21-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-55"><a href="#cb21-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Matrix products: default</span></span>
-<span id="cb21-56"><a href="#cb21-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 </span></span>
-<span id="cb21-57"><a href="#cb21-57" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0</span></span>
-<span id="cb21-58"><a href="#cb21-58" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-59"><a href="#cb21-59" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; locale:</span></span>
-<span id="cb21-60"><a href="#cb21-60" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       </span></span>
-<span id="cb21-61"><a href="#cb21-61" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   </span></span>
-<span id="cb21-62"><a href="#cb21-62" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          </span></span>
-<span id="cb21-63"><a href="#cb21-63" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   </span></span>
-<span id="cb21-64"><a href="#cb21-64" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-65"><a href="#cb21-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; time zone: UTC</span></span>
-<span id="cb21-66"><a href="#cb21-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; tzcode source: system (glibc)</span></span>
-<span id="cb21-67"><a href="#cb21-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-68"><a href="#cb21-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attached base packages:</span></span>
-<span id="cb21-69"><a href="#cb21-69" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices datasets  utils     methods   base     </span></span>
-<span id="cb21-70"><a href="#cb21-70" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb21-71"><a href="#cb21-71" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span id="cb21-72"><a href="#cb21-72" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] digest_0.6.39    permute_0.9-10   codetools_0.2-20 fastmap_1.2.0   </span></span>
-<span id="cb21-73"><a href="#cb21-73" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [5] Matrix_1.7-4     mgcv_1.9-3       xfun_0.56        lattice_0.22-7  </span></span>
-<span id="cb21-74"><a href="#cb21-74" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [9] splines_4.5.2    parallel_4.5.2   knitr_1.51       htmltools_0.5.9 </span></span>
-<span id="cb21-75"><a href="#cb21-75" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [13] rmarkdown_2.30   cli_3.6.5        grid_4.5.2       renv_1.2.4      </span></span>
-<span id="cb21-76"><a href="#cb21-76" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [17] vegan_2.7-5      compiler_4.5.2   tools_4.5.2      cluster_2.1.8.1 </span></span>
-<span id="cb21-77"><a href="#cb21-77" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [21] nlme_3.1-168     evaluate_1.0.5   yaml_2.3.12      rlang_1.1.7     </span></span>
-<span id="cb21-78"><a href="#cb21-78" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [25] jsonlite_2.0.0   MASS_7.3-65</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">archivos =</span> <span class="fu">c</span>(<span class="st">"vegan::BCI"</span>, <span class="st">"vegan::BCI.env"</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_vegan =</span> <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"vegan"</span>)),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_R =</span> R.version.string,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> N, <span class="at">n =</span> n,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_MAS =</span> <span class="fu">sort</span>(s<span class="sc">$</span>id),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">especie_focal =</span> focal,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">frecuencia_focal_1ha =</span> <span class="fu">unname</span>(frecuencia_especie[focal]),</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">semillas =</span> <span class="fu">c</span>(<span class="at">MAS =</span> <span class="dv">3301</span>, <span class="at">repeticion =</span> <span class="dv">3302</span>, <span class="at">comparacion =</span> <span class="dv">3303</span>),</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometrias_soporte =</span> <span class="fu">c</span>(<span class="st">"1x1"</span>, <span class="st">"1x2"</span>, <span class="st">"2x1"</span>, <span class="st">"1x4"</span>, <span class="st">"4x1"</span>),</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">origen_teselacion =</span> <span class="st">"2x2 ha"</span>,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimando =</span> <span class="st">"densidad media de tallos con DAP &gt;= 10 cm por hectárea"</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $archivos</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "vegan::BCI"     "vegan::BCI.env"</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_vegan</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2.7.5"</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_R</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "R version 4.5.2 (2025-10-31)"</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $N</span></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 50</span></span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $n</span></span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 15</span></span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_MAS</span></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  9 10 16 23 24 26 29 30 33 35 40 41 46 47 48</span></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $especie_focal</span></span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Calophyllum.longifolium"</span></span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $frecuencia_focal_1ha</span></span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.62</span></span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $semillas</span></span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         MAS  repeticion comparacion </span></span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        3301        3302        3303 </span></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $geometrias_soporte</span></span>
+<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "1x1" "1x2" "2x1" "1x4" "4x1"</span></span>
+<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-45"><a href="#cb25-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $origen_teselacion</span></span>
+<span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2x2 ha"</span></span>
+<span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $estimando</span></span>
+<span id="cb25-49"><a href="#cb25-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "densidad media de tallos con DAP &gt;= 10 cm por hectárea"</span></span>
+<span id="cb25-50"><a href="#cb25-50" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb25-51"><a href="#cb25-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R version 4.5.2 (2025-10-31)</span></span>
+<span id="cb25-52"><a href="#cb25-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Platform: x86_64-pc-linux-gnu</span></span>
+<span id="cb25-53"><a href="#cb25-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Running under: Ubuntu 26.04.1 LTS</span></span>
+<span id="cb25-54"><a href="#cb25-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-55"><a href="#cb25-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Matrix products: default</span></span>
+<span id="cb25-56"><a href="#cb25-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 </span></span>
+<span id="cb25-57"><a href="#cb25-57" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0</span></span>
+<span id="cb25-58"><a href="#cb25-58" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-59"><a href="#cb25-59" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; locale:</span></span>
+<span id="cb25-60"><a href="#cb25-60" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       </span></span>
+<span id="cb25-61"><a href="#cb25-61" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   </span></span>
+<span id="cb25-62"><a href="#cb25-62" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          </span></span>
+<span id="cb25-63"><a href="#cb25-63" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   </span></span>
+<span id="cb25-64"><a href="#cb25-64" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-65"><a href="#cb25-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; time zone: UTC</span></span>
+<span id="cb25-66"><a href="#cb25-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; tzcode source: system (glibc)</span></span>
+<span id="cb25-67"><a href="#cb25-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-68"><a href="#cb25-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attached base packages:</span></span>
+<span id="cb25-69"><a href="#cb25-69" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices datasets  utils     methods   base     </span></span>
+<span id="cb25-70"><a href="#cb25-70" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-71"><a href="#cb25-71" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
+<span id="cb25-72"><a href="#cb25-72" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] digest_0.6.39    permute_0.9-10   codetools_0.2-20 fastmap_1.2.0   </span></span>
+<span id="cb25-73"><a href="#cb25-73" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [5] Matrix_1.7-4     mgcv_1.9-3       xfun_0.56        lattice_0.22-7  </span></span>
+<span id="cb25-74"><a href="#cb25-74" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [9] splines_4.5.2    parallel_4.5.2   knitr_1.51       htmltools_0.5.9 </span></span>
+<span id="cb25-75"><a href="#cb25-75" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [13] rmarkdown_2.30   cli_3.6.5        grid_4.5.2       renv_1.2.4      </span></span>
+<span id="cb25-76"><a href="#cb25-76" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [17] vegan_2.7-5      compiler_4.5.2   tools_4.5.2      cluster_2.1.8.1 </span></span>
+<span id="cb25-77"><a href="#cb25-77" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [21] nlme_3.1-168     evaluate_1.0.5   yaml_2.3.12      rlang_1.1.7     </span></span>
+<span id="cb25-78"><a href="#cb25-78" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [25] jsonlite_2.0.0   MASS_7.3-65</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La lista fija lo esencial para reproducir cada cifra del capítulo: los identificadores de las 15 hectáreas sorteadas, la especie focal y su frecuencia en el censo, las semillas de cada evaluación, las geometrías de soporte y los parámetros de la teselación. Registrar el sorteo junto con la versión de R y de <code>vegan</code> que imprime <code>sessionInfo()</code> permite regenerar exactamente los mismos estimadores. Pero reproducir el cálculo no equivale a replicar la conclusión: el ordenamiento de precisión y las razones de densidad son válidos para estas 50 hectáreas observadas, no una ley de bosque tropical.</p>
 </section>
-<section id="ejercicios-teóricos-y-numéricos" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="ejercicios-teóricos-y-numéricos"><span class="header-section-number">4.8</span> Ejercicios teóricos y numéricos</h2>
+<section id="ejercicios-teóricos-y-numéricos" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="ejercicios-teóricos-y-numéricos"><span class="header-section-number">4.9</span> Ejercicios teóricos y numéricos</h2>
 <p>Estos ejercicios son cerrados y progresivos. En todos declare primero la población, la unidad de muestreo, el diseño y el estimando; distinga la DE de las unidades del EE del estimador, conserve la corrección por población finita cuando corresponda y exprese los resultados con sus unidades. Use valores no redondeados durante los cálculos y redondee solo al presentar.</p>
-<section id="ejercicios-teóricos" class="level3" data-number="4.8.1">
-<h3 data-number="4.8.1" class="anchored" data-anchor-id="ejercicios-teóricos"><span class="header-section-number">4.8.1</span> Ejercicios teóricos</h3>
+<section id="ejercicios-teóricos" class="level3" data-number="4.9.1">
+<h3 data-number="4.9.1" class="anchored" data-anchor-id="ejercicios-teóricos"><span class="header-section-number">4.9.1</span> Ejercicios teóricos</h3>
 <section id="ejercicio-t1.-población-soporte-unidades-y-estimando" class="level4">
 <h4 class="anchored" data-anchor-id="ejercicio-t1.-población-soporte-unidades-y-estimando">Ejercicio T1. Población, soporte, unidades y estimando</h4>
 <p>Para cada situación identifique población, soporte, unidad de muestreo, unidad de observación y un estimando coherente, y señale qué información falta para sustentar inferencia probabilística.</p>
@@ -1247,8 +1376,8 @@ Figura&nbsp;4.11: Desviación de la densidad estimada frente al censo para cada 
 </ol>
 </section>
 </section>
-<section id="ejercicios-numéricos" class="level3" data-number="4.8.2">
-<h3 data-number="4.8.2" class="anchored" data-anchor-id="ejercicios-numéricos"><span class="header-section-number">4.8.2</span> Ejercicios numéricos</h3>
+<section id="ejercicios-numéricos" class="level3" data-number="4.9.2">
+<h3 data-number="4.9.2" class="anchored" data-anchor-id="ejercicios-numéricos"><span class="header-section-number">4.9.2</span> Ejercicios numéricos</h3>
 <section id="ejercicio-n1.-densidad-con-corrección-por-población-finita" class="level4">
 <h4 class="anchored" data-anchor-id="ejercicio-n1.-densidad-con-corrección-por-población-finita">Ejercicio N1. Densidad con corrección por población finita</h4>
 <p>Una ciénaga se divide en <span class="math inline">\(N=120\)</span> cuadrantes de <span class="math inline">\(1~\text{m}^{2}\)</span>. Se toma un MAS sin reemplazo de <span class="math inline">\(n=12\)</span> cuadrantes y los conteos de plántulas son</p>
@@ -1378,8 +1507,8 @@ Figura&nbsp;4.11: Desviación de la densidad estimada frente al censo para cada 
 </ol>
 </section>
 </section>
-<section id="ejercicios-guiados-en-r" class="level3" data-number="4.8.3">
-<h3 data-number="4.8.3" class="anchored" data-anchor-id="ejercicios-guiados-en-r"><span class="header-section-number">4.8.3</span> Ejercicios guiados en R</h3>
+<section id="ejercicios-guiados-en-r" class="level3" data-number="4.9.3">
+<h3 data-number="4.9.3" class="anchored" data-anchor-id="ejercicios-guiados-en-r"><span class="header-section-number">4.9.3</span> Ejercicios guiados en R</h3>
 <section id="ejercicio-r1.-mas-de-hectáreas-estimación-y-validación-con-repetición" class="level4">
 <h4 class="anchored" data-anchor-id="ejercicio-r1.-mas-de-hectáreas-estimación-y-validación-con-repetición">Ejercicio R1. MAS de hectáreas: estimación y validación con repetición</h4>
 <p>Con los objetos <code>marco</code>, <code>Y</code>, <code>N</code> y la <code>frecuencia_especie</code> del capítulo tome un MAS de 15 hectáreas (semilla 3311) y estime densidad, total y frecuencia de <code>Calophyllum.longifolium</code> con sus EE e intervalos. Después repita el diseño 2000 veces (semilla 3312) y calcule sesgo, DE empírica, SE medio, RMSE y cobertura de la densidad; grafique la distribución de la densidad estimada y discuta por qué el EE medio debe parecerse a la DE empírica.</p>
@@ -1435,14 +1564,17 @@ Figura&nbsp;4.11: Desviación de la densidad estimada frente al censo para cada 
 </section>
 </section>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">4.9</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">4.10</span> Actividad propuesta para el lector</h2>
 <p>En <code>vegan::varespec</code>, elija una especie y compruebe que los identificadores de las 24 parcelas coinciden con los de <code>vegan::varechem</code>. Revise ceros, faltantes y rangos antes de resumir la cobertura. Para la misma especie, estime mediante MAS la frecuencia de parcelas con registro positivo y la cobertura media incluyendo los ceros. ¿Qué cantidad estimaría si promediara solo valores positivos?</p>
 <p>Compruebe que la cobertura media equivale a la frecuencia multiplicada por la media condicional entre parcelas positivas, siempre que exista algún registro positivo. Esta identidad permite distinguir una especie extendida de una que alcanza valores altos en pocos lugares. Explique por qué ninguna de las dos medidas proporciona una densidad de individuos.</p>
 <p>Repita la selección para evaluar sesgo, RMSE y cobertura de los intervalos. Compare con una estratificación por suelo solo si la variable química está disponible para todo el marco antes del sorteo. Para estudiar orientación y tamaño de las parcelas, retome la cuadrícula de Barro Colorado de la práctica 3. El orden de las filas de <code>varespec</code> no documenta vecindad espacial.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods6" class="csl-entry" role="listitem">
+Alberto, Jorge A. Navarro. 2015. <span>«Plotless Sampling»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
 <div id="ref-condit2002beta" class="csl-entry" role="listitem">
 Condit, Richard, Nigel Pitman, Egbert G. Leigh, et&nbsp;al. 2002. <span>«Beta-Diversity in Tropical Forest Trees»</span>. <em>Science</em> 295 (5555): 666-69. <a href="https://doi.org/10.1126/science.1066854">https://doi.org/10.1126/science.1066854</a>.
 </div>
@@ -1452,8 +1584,8 @@ Harms, Kyle E., Richard Condit, Stephen P. Hubbell, y Robin B. Foster. 2001. <sp
 <div id="ref-henderson2016ecological" class="csl-entry" role="listitem">
 Henderson, Peter A., y T. R. E. Southwood. 2016. <em>Ecological Methods</em>. 4.ª ed. Wiley-Blackwell.
 </div>
-<div id="ref-manly2015ecological" class="csl-entry" role="listitem">
-Manly, Bryan F. J., y Jorge A. Navarro Alberto. 2015. <em>Introduction to Ecological Sampling</em>. Chapman; Hall/CRC.
+<div id="ref-ecoMethods2" class="csl-entry" role="listitem">
+Manly, Bryan. 2015. <span>«Standard Sampling Methods and Analyses»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-oksanen2024vegan" class="csl-entry" role="listitem">
 Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>vegan: Community Ecology Package</em>. <a href="https://CRAN.R-project.org/package=vegan">https://CRAN.R-project.org/package=vegan</a>.

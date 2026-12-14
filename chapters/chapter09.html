@@ -475,8 +475,16 @@ window.Quarto = {
   <li><a href="#sensibilidad-a-escala-y-periodo" id="toc-sensibilidad-a-escala-y-periodo" class="nav-link" data-scroll-target="#sensibilidad-a-escala-y-periodo"><span class="header-section-number">11.5.8</span> Sensibilidad a escala y periodo</a></li>
   <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación"><span class="header-section-number">11.5.9</span> Interpretación</a></li>
   </ul></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">11.6</span> Síntesis</a></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">11.7</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#ruta-formativa-b-cuando-observamos-las-mismas-unidades-a-lo-largo-del-tiempo" id="toc-ruta-formativa-b-cuando-observamos-las-mismas-unidades-a-lo-largo-del-tiempo" class="nav-link" data-scroll-target="#ruta-formativa-b-cuando-observamos-las-mismas-unidades-a-lo-largo-del-tiempo"><span class="header-section-number">11.6</span> Ruta formativa B · Cuando observamos las mismas unidades a lo largo del tiempo</a>
+  <ul class="collapse">
+  <li><a href="#primero-se-diseña-el-panel" id="toc-primero-se-diseña-el-panel" class="nav-link" data-scroll-target="#primero-se-diseña-el-panel"><span class="header-section-number">11.6.1</span> Primero se diseña el panel</a></li>
+  <li><a href="#dos-análisis-de-la-misma-pregunta" id="toc-dos-análisis-de-la-misma-pregunta" class="nav-link" data-scroll-target="#dos-análisis-de-la-misma-pregunta"><span class="header-section-number">11.6.2</span> Dos análisis de la misma pregunta</a></li>
+  <li><a href="#un-panel-reproducible-de-árboles" id="toc-un-panel-reproducible-de-árboles" class="nav-link" data-scroll-target="#un-panel-reproducible-de-árboles"><span class="header-section-number">11.6.3</span> Un panel reproducible de árboles</a></li>
+  <li><a href="#queda-estructura-en-los-residuos" id="toc-queda-estructura-en-los-residuos" class="nav-link" data-scroll-target="#queda-estructura-en-los-residuos"><span class="header-section-number">11.6.4</span> ¿Queda estructura en los residuos?</a></li>
+  <li><a href="#de-los-componentes-de-varianza-al-presupuesto" id="toc-de-los-componentes-de-varianza-al-presupuesto" class="nav-link" data-scroll-target="#de-los-componentes-de-varianza-al-presupuesto"><span class="header-section-number">11.6.5</span> De los componentes de varianza al presupuesto</a></li>
+  </ul></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">11.7</span> Síntesis</a></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">11.8</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -567,7 +575,7 @@ I_t \approx N_t q_t,
 <p><span class="math display">\[
 g(I_t)=\beta_0+\beta_1(t-t_0)+\varepsilon_t,
 \]</span></p>
-<p>donde <span class="math inline">\(g\)</span> puede ser identidad o logaritmo. En escala logarítmica, <span class="math inline">\(100(e^{\beta_1}-1)\)</span> es el cambio porcentual anual aproximado del índice. La pendiente resume un cambio medio monotónico; no describe ciclos, pulsos ni mecanismos. El año de referencia <span class="math inline">\(t_0\)</span> mejora interpretación y estabilidad numérica <span class="citation" data-cites="manly2015ecological">(<a href="../references.html#ref-manly2015ecological" role="doc-biblioref">Manly y Navarro Alberto 2015</a>)</span>.</p>
+<p>donde <span class="math inline">\(g\)</span> puede ser identidad o logaritmo. En escala logarítmica, <span class="math inline">\(100(e^{\beta_1}-1)\)</span> es el cambio porcentual anual aproximado del índice. La pendiente resume un cambio medio monotónico; no describe ciclos, pulsos ni mecanismos. El año de referencia <span class="math inline">\(t_0\)</span> mejora interpretación y estabilidad numérica <span class="citation" data-cites="ecoMethods11">(<a href="../references.html#ref-ecoMethods11" role="doc-biblioref">Robinson y Brown 2015</a>)</span>.</p>
 <p>Observaciones consecutivas suelen parecerse. Si <span class="math inline">\(\operatorname{Cor}(\varepsilon_t,\varepsilon_{t-1})=\rho\)</span>, tratar los años como independientes puede subestimar incertidumbre. Una regresión con errores de primer orden estima pendiente y dependencia conjuntamente. Es adecuada solo si residuos no conservan estructura importante; gráficos, autocorrelaciones y predicciones retrospectivas son parte del diagnóstico <span class="citation" data-cites="henderson2016ecological">(<a href="../references.html#ref-henderson2016ecological" role="doc-biblioref">Henderson y Southwood 2016</a>)</span>.</p>
 </section>
 <section id="incertidumbre-sensibilidad-y-comunicación" class="level2" data-number="11.4">
@@ -772,8 +780,195 @@ g(I_t)=\beta_0+\beta_1(t-t_0)+\varepsilon_t,
 <p>El resultado defendible describe dirección y magnitud media del índice histórico, su intervalo y la dependencia estimada. La gráfica muestra que esa pendiente no resume los pulsos dominantes. Sin esfuerzo, área efectiva, regulación y detección, no puede llamarse abundancia ni atribuirse a una causa ecológica. Para monitoreo actual se necesitarían sitios o rutas replicados, esfuerzo registrado y una fase de calibración cuando cambie el protocolo.</p>
 </section>
 </section>
-<section id="síntesis" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">11.6</span> Síntesis</h2>
+<section id="ruta-formativa-b-cuando-observamos-las-mismas-unidades-a-lo-largo-del-tiempo" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="ruta-formativa-b-cuando-observamos-las-mismas-unidades-a-lo-largo-del-tiempo"><span class="header-section-number">11.6</span> Ruta formativa B · Cuando observamos las mismas unidades a lo largo del tiempo</h2>
+<p>El registro de linces tiene un límite que ningún modelo temporal puede superar. Con un total por año ignoramos si todos los lugares cambiaron en el mismo sentido o si unas pocas zonas dominan la serie. Para responder esa pregunta necesitamos preservar la identidad de cada unidad y su calendario.</p>
+<section id="primero-se-diseña-el-panel" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="primero-se-diseña-el-panel"><span class="header-section-number">11.6.1</span> Primero se diseña el panel</h3>
+<p>Una estación fija permite comparar un lugar consigo mismo. Si los niveles persistentes entre estaciones difieren mucho, el cambio emparejado elimina parte de esa variabilidad. Para dos fechas con igual varianza <span class="math inline">\(\sigma^2\)</span> y correlación <span class="math inline">\(\rho\)</span>, la varianza de una diferencia individual es <span class="math inline">\(2\sigma^2(1-\rho)\)</span>. La ventaja aumenta con la correlación positiva. Pero una red fija que solo permanece en caminos accesibles puede dejar de representar la región.</p>
+<p>Un panel rotativo conserva una parte de las estaciones para estimar cambios y renueva otra para cubrir el marco actualizado. Especifique qué pares de fechas comparten sitios, con qué probabilidad y cómo se incorporan sitios nuevos. Si la ruta se interrumpe, atender primero las estaciones cercanas puede convertir una selección balanceada en una muestra de conveniencia <span class="citation" data-cites="ecoMethods10">(<a href="../references.html#ref-ecoMethods10" role="doc-biblioref">McDonald 2015, 151-64</a>)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Necesidad de gestión</th>
+<th>Propuesta de diseño</th>
+<th>Registro que hace posible auditarla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cambio en sitios de referencia</td>
+<td>Panel permanente con protocolo estable</td>
+<td>Identificador, fecha, esfuerzo y cambios de instrumento</td>
+</tr>
+<tr class="even">
+<td>Estado regional y cambio</td>
+<td>Paneles solapados y selección probabilística</td>
+<td>Probabilidades por ronda e inclusión conjunta entre rondas</td>
+</tr>
+<tr class="odd">
+<td>Cubrir un gradiente con presupuesto incierto</td>
+<td>Muestra espacialmente balanceada y reserva ordenada</td>
+<td>Orden de selección, motivo de sustitución y pesos finales</td>
+</tr>
+<tr class="even">
+<td>Distinguir estacionalidad de tendencia</td>
+<td>Repetición en ventanas comparables</td>
+<td>Calendario y covariables de las visitas omitidas</td>
+</tr>
+</tbody>
+</table>
+<p>En P2, GRTS redujo el radio medio de cobertura de 225,48 a 199,95 metros sin demostrar una reducción del RMSE del conteo. El balance espacial y la precisión sobre la variable de interés son criterios distintos. BAS ofrece otra forma de repartir sitios en el espacio. Compararlo con GRTS valdría la pena si la pregunta fuera cuál conserva mejor la cobertura al interrumpir una ruta, manteniendo fijos el marco y el presupuesto.</p>
+</section>
+<section id="dos-análisis-de-la-misma-pregunta" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="dos-análisis-de-la-misma-pregunta"><span class="header-section-number">11.6.2</span> Dos análisis de la misma pregunta</h3>
+<p>Robinson y Brown <span class="citation" data-cites="ecoMethods11">(<a href="../references.html#ref-ecoMethods11" role="doc-biblioref">Robinson y Brown 2015, 167-85</a>)</span> estudian mercurio en peces en diez estaciones durante doce años. Una pregunta de gestión se refiere a la tendencia media del lago. Otra se refiere a cuánto varían las trayectorias entre estaciones. Ajustar rectas separadas permite ver heterogeneidad y fechas influyentes. Promediar las mediciones de todas las estaciones en cada año puede ocultar esa heterogeneidad y cambiar la composición si faltan visitas.</p>
+<p>Un modelo conjunto para una respuesta continua es</p>
+<p><span class="math display">\[
+Y_{it}=\beta_0+\beta_1 t + b_{0i}+b_{1i}t+e_{it},
+\qquad
+G=\operatorname{Var}\begin{pmatrix}b_{0i}\\ b_{1i}\end{pmatrix}.
+\]</span></p>
+<p>Los efectos aleatorios tienen media cero. El intercepto individual describe cuánto se aparta la unidad del promedio en la fecha de referencia y la pendiente individual cuánto se aparta su cambio. Con <span class="math inline">\(G\)</span> de entradas <span class="math inline">\(g_{00},g_{01},g_{11}\)</span>, la varianza entre unidades en <span class="math inline">\(t\)</span> es</p>
+<p><span class="math display">\[
+v(t)=g_{00}+2t g_{01}+t^2g_{11}.
+\]</span></p>
+<p>La fracción <span class="math inline">\(v(t)/(v(t)+\sigma_e^2)\)</span> compara dos observaciones independientes en su error dentro de una misma unidad y fecha. Para fechas diferentes, la covarianza inducida por los efectos aleatorios es <span class="math inline">\(g_{00}+(t+s)g_{01}+tsg_{11}\)</span>. Añada la covarianza de los errores si persiste dependencia temporal. En el estudio de mercurio se atribuye a las estaciones alrededor del 14,87 % de la variación inicial. No dé por hecho que ese porcentaje se conserva doce años.</p>
+</section>
+<section id="un-panel-reproducible-de-árboles" class="level3" data-number="11.6.3">
+<h3 data-number="11.6.3" class="anchored" data-anchor-id="un-panel-reproducible-de-árboles"><span class="header-section-number">11.6.3</span> Un panel reproducible de árboles</h3>
+<p>Para trabajar directamente con registros repetidos usaremos <code>nlme::Spruce</code>. La respuesta es el logaritmo de una estimación del volumen del tronco. Hay 79 árboles en cuatro parcelas y 13 fechas. Entre los días 258 y 469 hay un intervalo largo sin observaciones. Delimitamos el segundo periodo, con ocho fechas comunes, para estudiar variación de crecimiento dentro de esa ventana. El archivo procede de un experimento de exposición a ozono. Nuestro análisis es descriptivo y controla diferencias de nivel entre parcelas. Los árboles no proporcionan 79 asignaciones independientes del ambiente.</p>
+<p>Centramos el tiempo en la fecha media observada y lo expresamos en centenas de días. Primero calcularemos una recta por árbol. Después preguntaremos qué ganamos permitiendo pendientes aleatorias además del intercepto. Comparamos estructuras aleatorias con la misma parte fija y los mismos registros mediante máxima verosimilitud restringida.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(nlme))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># El segundo periodo observado evita interpolar el intervalo sin mediciones.</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(Spruce, <span class="at">package=</span><span class="st">"nlme"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>panel <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">as.data.frame</span>(Spruce), days <span class="sc">&gt;=</span> <span class="dv">469</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>panel<span class="sc">$</span>t100 <span class="ot">&lt;-</span> (panel<span class="sc">$</span>days <span class="sc">-</span> <span class="fu">mean</span>(panel<span class="sc">$</span>days))<span class="sc">/</span><span class="dv">100</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(panel[<span class="fu">c</span>(<span class="st">"Tree"</span>,<span class="st">"days"</span>)]), <span class="sc">!</span><span class="fu">anyNA</span>(panel))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>pend_arbol <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">split</span>(panel,panel<span class="sc">$</span>Tree), <span class="cf">function</span>(a)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(logSize <span class="sc">~</span> t100, a))[<span class="dv">2</span>]), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pend_arbol)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. </span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -0.06035  0.32965  0.38402  0.36514  0.42611  0.61207</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Controlar niveles de parcela y comparar estructuras con iguales efectos fijos.</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>m_int <span class="ot">&lt;-</span> nlme<span class="sc">::</span><span class="fu">lme</span>(logSize <span class="sc">~</span> t100 <span class="sc">+</span> plot, <span class="at">random =</span> <span class="sc">~</span><span class="dv">1</span><span class="sc">|</span>Tree, <span class="at">data=</span>panel)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>m_pend <span class="ot">&lt;-</span> <span class="fu">update</span>(m_int, <span class="at">random =</span> <span class="sc">~</span>t100<span class="sc">|</span>Tree)</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m_int,m_pend)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        df       AIC</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; m_int   7 -323.3225</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; m_pend  9 -366.2986</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>nlme<span class="sc">::</span><span class="fu">VarCorr</span>(m_pend)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Tree = pdLogChol(t100) </span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             Variance    StdDev     Corr  </span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (Intercept) 0.412799538 0.64249478 (Intr)</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; t100        0.007195694 0.08482744 -0.2  </span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Residual    0.013962080 0.11816124</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_pend)<span class="sc">$</span>tTable[<span class="st">"t100"</span>,]</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         Value     Std.Error            DF       t-value       p-value </span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3.651392e-01  1.189033e-02  5.520000e+02  3.070891e+01 1.590734e-121</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Las pendientes separadas van de aproximadamente −0,060 a 0,612. La pendiente media conjunta es 0,365 por cien días, con EE cercano a 0,012 bajo el modelo lineal. En la escala original, <span class="math inline">\(\exp(0,365)-1\)</span> representa un incremento de aproximadamente 44 % en la trayectoria geométrica de referencia por cien días. Transformar el promedio del logaritmo no produce automáticamente la media aritmética de volúmenes.</p>
+<p>El AIC baja de −323,3 a −366,3 al permitir pendientes diferentes. La desviación estimada de las pendientes es 0,085 y su correlación con el intercepto ronda −0,20. Reubicar el origen temporal cambia el significado del intercepto y su correlación con la pendiente. Antes de interpretar esta última como compensación biológica, examine el ajuste de la trayectoria media.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Contrastar la dispersión de rectas separadas con el ajuste parcial conjunto.</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>b_conjunto <span class="ot">&lt;-</span> nlme<span class="sc">::</span><span class="fu">ranef</span>(m_pend)[,<span class="st">"t100"</span>] <span class="sc">+</span> nlme<span class="sc">::</span><span class="fu">fixef</span>(m_pend)[<span class="st">"t100"</span>]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(b_conjunto) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(nlme<span class="sc">::</span><span class="fu">ranef</span>(m_pend))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>par_ant <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(panel<span class="sc">$</span>days,panel<span class="sc">$</span>logSize,<span class="at">type=</span><span class="st">"n"</span>,<span class="at">xlab=</span><span class="st">"Día"</span>,<span class="at">ylab=</span><span class="st">"Logaritmo del volumen"</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (a <span class="cf">in</span> <span class="fu">split</span>(panel,panel<span class="sc">$</span>Tree)) <span class="fu">lines</span>(a<span class="sc">$</span>days,a<span class="sc">$</span>logSize,<span class="at">col=</span><span class="st">"#246d6645"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pend_arbol,b_conjunto[<span class="fu">names</span>(pend_arbol)],<span class="at">pch=</span><span class="dv">16</span>,<span class="at">col=</span><span class="st">"#346c79"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">"Pendiente separada"</span>,<span class="at">ylab=</span><span class="st">"Pendiente conjunta"</span>,<span class="at">asp=</span><span class="dv">1</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>,<span class="dv">1</span>,<span class="at">lty=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="chapter09_files/figure-html/panel-trayectorias-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(par_ant)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Las pendientes individuales del modelo mixto toman información de la distribución conjunta. Un valor extremo con mediciones imprecisas se acerca más al promedio que otro respaldado por una serie larga y estable. Este ajuste parcial no resuelve un problema común a todos los árboles, como una curva de crecimiento que cambia de velocidad.</p>
+</section>
+<section id="queda-estructura-en-los-residuos" class="level3" data-number="11.6.4">
+<h3 data-number="11.6.4" class="anchored" data-anchor-id="queda-estructura-en-los-residuos"><span class="header-section-number">11.6.4</span> ¿Queda estructura en los residuos?</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># La covarianza intercepto-pendiente modifica la heterogeneidad en el tiempo.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>G <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(nlme<span class="sc">::</span><span class="fu">getVarCov</span>(m_pend, <span class="at">type=</span><span class="st">"random.effects"</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>xt <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(panel<span class="sc">$</span>t100))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Zt <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>,xt)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>var_entre <span class="ot">&lt;-</span> <span class="fu">rowSums</span>((Zt <span class="sc">%*%</span> G)<span class="sc">*</span>Zt)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">dia=</span><span class="fu">sort</span>(<span class="fu">unique</span>(panel<span class="sc">$</span>days)), var_entre,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">fraccion=</span>var_entre<span class="sc">/</span>(var_entre<span class="sc">+</span>m_pend<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   dia var_entre  fraccion</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 469 0.4418637 0.9693697</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 496 0.4326129 0.9687352</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 528 0.4230074 0.9680479</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 556 0.4158115 0.9675129</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 579 0.4107446 0.9671254</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 613 0.4046489 0.9666467</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7 639 0.4011101 0.9663623</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8 674 0.3978826 0.9660987</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>res_panel <span class="ot">&lt;-</span> <span class="fu">residuals</span>(m_pend,<span class="at">type=</span><span class="st">"normalized"</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(res_panel,panel<span class="sc">$</span>days,mean),<span class="dv">3</span>)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    469    496    528    556    579    613    639    674 </span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -0.073 -0.803 -0.407  0.602  1.070  0.753 -0.041 -1.101</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>m_curva <span class="ot">&lt;-</span> <span class="fu">update</span>(m_pend, <span class="at">fixed=</span>logSize <span class="sc">~</span> t100 <span class="sc">+</span> <span class="fu">I</span>(t100<span class="sc">^</span><span class="dv">2</span>) <span class="sc">+</span> plot)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">summary</span>(m_curva)<span class="sc">$</span>tTable[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,])</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  Value  Std.Error  DF   t-value       p-value</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (Intercept)  5.9888328 0.12293184 551  48.71669 7.479657e-202</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; t100         0.3695273 0.01189344 551  31.06983 3.213998e-123</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; I(t100^2)   -0.1537023 0.00952964 551 -16.12887  3.219498e-48</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">tapply</span>(<span class="fu">residuals</span>(m_curva,<span class="at">type=</span><span class="st">"normalized"</span>),panel<span class="sc">$</span>days,mean))</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         469         496         528         556         579         613 </span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  0.87137732 -0.80734311 -0.92200809  0.07230322  0.63159544  0.51478131 </span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         639         674 </span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -0.00706010 -0.35364600</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparar cambios en la especificación, manteniendo el calendario.</span></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">head</span>(nlme<span class="sc">::</span><span class="fu">ACF</span>(m_curva,<span class="at">resType=</span><span class="st">"normalized"</span>),<span class="dv">4</span>))</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   lag        ACF</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   0  1.0000000</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   1  0.1184901</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   2 -0.5297617</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   3 -0.4669912</span></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">tapply</span>(pend_arbol,<span class="fu">as.character</span>(panel<span class="sc">$</span>plot[<span class="fu">match</span>(<span class="fu">names</span>(pend_arbol),panel<span class="sc">$</span>Tree)]),mean))</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         1         2         3         4 </span></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.3968859 0.3283123 0.4035973 0.3401908</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>La proporción de variación entre árboles ronda 0,97 condicionada en la parcela. Es una propiedad de estas mediciones, sin relación numérica necesaria con el 14,87 % de las estaciones del lago. Los residuos normalizados del modelo lineal son positivos alrededor del día 579 y negativos al final. El término cuadrático de aproximadamente −0,154 indica desaceleración. La pendiente instantánea en la escala transformada pasa a ser <span class="math inline">\(\beta_1+2\beta_2t\)</span>. La recta anterior debe leerse como resumen de ventana.</p>
+<p>La autocorrelación residual por orden de visita sigue mostrando estructura. En particular, la del segundo rezago ronda −0,53. Los días entre visitas no son iguales. Un rezago de dos observaciones no equivale a un número fijo de días. Antes de defender intervalos para una tendencia de largo plazo, revise el calendario y contraste una estructura de error que respete el tiempo transcurrido. Una varianza de pendiente casi nula, una correlación de efectos próxima a los límites o una falta de convergencia exigirían simplificar el modelo. Para contrastar partes fijas con AIC habría que reajustar por máxima verosimilitud ordinaria.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># La omisión de una fecha o parcela cuestiona el resumen lineal de ventana.</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>media_pend <span class="ot">&lt;-</span> <span class="cf">function</span>(d) <span class="fu">mean</span>(<span class="fu">vapply</span>(<span class="fu">split</span>(d,d<span class="sc">$</span>Tree,<span class="at">drop=</span><span class="cn">TRUE</span>),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(a) <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(logSize <span class="sc">~</span> t100,a))[<span class="dv">2</span>]), <span class="fu">numeric</span>(<span class="dv">1</span>)))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>sin_fecha <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">unique</span>(panel<span class="sc">$</span>days), <span class="cf">function</span>(j)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">media_pend</span>(panel[panel<span class="sc">$</span>days <span class="sc">!=</span> j,]))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>sin_parcela <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">unique</span>(panel<span class="sc">$</span>plot), <span class="cf">function</span>(j)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">media_pend</span>(panel[panel<span class="sc">$</span>plot <span class="sc">!=</span> j,]))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">omitir_fecha=</span><span class="fu">range</span>(sin_fecha), <span class="at">omitir_parcela=</span><span class="fu">range</span>(sin_parcela))</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                     [,1]      [,2]</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; omitir_fecha   0.3377580 0.4340782</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; omitir_parcela 0.3486554 0.3842609</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="de-los-componentes-de-varianza-al-presupuesto" class="level3" data-number="11.6.5">
+<h3 data-number="11.6.5" class="anchored" data-anchor-id="de-los-componentes-de-varianza-al-presupuesto"><span class="header-section-number">11.6.5</span> De los componentes de varianza al presupuesto</h3>
+<p>Si se desea estimar el nivel promedio de una fecha, con <span class="math inline">\(s\)</span> unidades independientes y <span class="math inline">\(r\)</span> mediciones técnicas independientes por unidad, una referencia es <span class="math inline">\(v(t)/s+\sigma_e^2/(sr)\)</span>. Aumentar <span class="math inline">\(r\)</span> solo reduce el segundo término. Para una pendiente hay que considerar también <span class="math inline">\(g_{11}\)</span> y la dispersión de las fechas alrededor de su media. Con errores independientes y el mismo calendario para todos, la varianza de la media de pendientes separadas es aproximadamente</p>
+<p><span class="math display">\[
+\frac{1}{s}\left(g_{11}+
+\frac{\sigma_e^2}{\sum_j(t_j-\bar t)^2}\right).
+\]</span></p>
+<p>Una medición repetida en el centro temporal aporta poco para estimar una recta, aunque puede ser crucial para detectar curvatura. Si las unidades comparten parcela o existen errores correlacionados, esta fórmula es solo una referencia de planificación. Defienda dónde invertiría una jornada adicional para estimar nivel, cambio y desaceleración. Declare qué parte de la respuesta depende de observar más árboles, más parcelas o más fechas.</p>
+</section>
+</section>
+<section id="síntesis" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">11.7</span> Síntesis</h2>
 <ul>
 <li>Un indicador solo representa el proceso bajo una relación de observación clara.</li>
 <li>Tendencia, ciclo y cambio abrupto son patrones distintos.</li>
@@ -783,8 +978,8 @@ g(I_t)=\beta_0+\beta_1(t-t_0)+\varepsilon_t,
 </ul>
 <p><strong>Hacia el siguiente paso.</strong> Una serie de índices puede describir dirección y magnitud, pero no separa abundancia de capturabilidad. Si el esfuerzo o la detectabilidad cambian, la tendencia del índice puede confundirse con un cambio poblacional. El siguiente capítulo introduce captura-recaptura y remoción para estimar la fracción no observada a partir de reencuentros. Con eso, el monitoreo gana una pieza que antes faltaba: un estimador de abundancia y no solo un índice.</p>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">11.7</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">11.8</span> Actividad propuesta para el lector</h2>
 <p>Analice <code>datasets::Nile</code>, una serie real de caudal anual del río Nilo. Registre la procedencia y las unidades desde <code>?Nile</code>; defina el indicador, la unidad anual y una tendencia o diferencia entre periodos como estimando; audite continuidad, faltantes y rango; explore escalas original y logarítmica; estime una tendencia con incertidumbre que reconozca dependencia; examine residuos y autocorrelación; evalúe sensibilidad a escala, extremos del periodo y una división temporal justificada por la documentación; e interprete el resultado como monitoreo de caudal observado, distinguiendo cambio estadístico, mecanismo y alcance.</p>
 
 
@@ -801,8 +996,11 @@ Henderson, Peter A., y T. R. E. Southwood. 2016. <em>Ecological Methods</em>. 4.
 <div id="ref-lohr2022sampling" class="csl-entry" role="listitem">
 Lohr, Sharon L. 2022. <em>Sampling: Design and Analysis</em>. 3.ª ed. CRC Press. <a href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a>.
 </div>
-<div id="ref-manly2015ecological" class="csl-entry" role="listitem">
-Manly, Bryan F. J., y Jorge A. Navarro Alberto. 2015. <em>Introduction to Ecological Sampling</em>. Chapman; Hall/CRC.
+<div id="ref-ecoMethods10" class="csl-entry" role="listitem">
+McDonald, Trent. 2015. <span>«Sampling Designs for Environmental Monitoring»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
+<div id="ref-ecoMethods11" class="csl-entry" role="listitem">
+Robinson, Timothy, y Jennifer Brown. 2015. <span>«Models for Trend Analysis»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-sutherland2006census" class="csl-entry" role="listitem">
 Sutherland, William J., ed. 2006. <em>Ecological Census Techniques: A Handbook</em>. 2.ª ed. Cambridge University Press.

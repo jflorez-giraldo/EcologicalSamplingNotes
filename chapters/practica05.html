@@ -446,7 +446,7 @@ window.Quarto = {
   <li><a href="#laboratorio-espacial.-qué-área-estuvo-disponible" id="toc-laboratorio-espacial.-qué-área-estuvo-disponible" class="nav-link" data-scroll-target="#laboratorio-espacial.-qué-área-estuvo-disponible"><span class="header-section-number">21.4</span> Laboratorio espacial. ¿Qué área estuvo disponible?</a></li>
   <li><a href="#bloque-2.-competencia-y-depredación" id="toc-bloque-2.-competencia-y-depredación" class="nav-link" data-scroll-target="#bloque-2.-competencia-y-depredación"><span class="header-section-number">21.5</span> Bloque 2. Competencia y depredación</a></li>
   <li><a href="#bloque-3.-matriz-trófica" id="toc-bloque-3.-matriz-trófica" class="nav-link" data-scroll-target="#bloque-3.-matriz-trófica"><span class="header-section-number">21.6</span> Bloque 3. Matriz trófica</a></li>
-  <li><a href="#entrega" id="toc-entrega" class="nav-link" data-scroll-target="#entrega"><span class="header-section-number">21.7</span> Entrega</a></li>
+  <li><a href="#entrega" id="toc-entrega" class="nav-link" data-scroll-target="#entrega"><span class="header-section-number">21.8</span> Entrega</a></li>
   </ul>
 </nav>
     </div>
@@ -510,7 +510,7 @@ window.Quarto = {
 </div>
 <section id="presentación" class="level2" data-number="21.1">
 <h2 data-number="21.1" class="anchored" data-anchor-id="presentación"><span class="header-section-number">21.1</span> Presentación</h2>
-<p>El núcleo de la práctica usa R base. La extensión espacial utiliza <code>terra</code>. Todos los conteos son <strong>didácticos</strong> y todas las trayectorias se identifican como <strong>simulaciones</strong>. No representan un estudio real ni deben citarse como evidencia biológica.</p>
+<p>El núcleo de la práctica usa R base y la extensión espacial utiliza <code>terra</code>. Los conteos de uso de recursos y la red trófica son didácticos. Las trayectorias son simulaciones. El contraste final usa registros reales de cámaras de <code>unmarked</code>.</p>
 <p><strong>Duración sugerida:</strong> 120 minutos. <strong>Producto grupal:</strong> un script completado, tres figuras y una ficha de interpretación de máximo una página.</p>
 <p><strong>Roles.</strong> Asignen responsable de código, auditoría, interpretación y relatoría; cambien roles después del bloque 2. La persona de auditoría debe detener el análisis si falla un <code>stopifnot()</code>.</p>
 <div class="callout callout-style-simple callout-important callout-titled">
@@ -769,21 +769,35 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Comprobación numérica
+<span class="screen-reader-only">Nota</span>Contraste empírico para la defensa
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>Recuperen <code>MesoCarnivores</code> de <code>unmarked</code>. La pregunta es si la diferencia de registro de zorro entre sitios con y sin registro de coyote cambia al separar cámaras con y sin sendero. Mantengan los sitios con tres ceros. La tabla de cámaras es independiente de la red didáctica y del paisaje hipotético del taller.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR. Cada sitio debe contribuir una vez al contraste.</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(MesoCarnivores,<span class="at">package=</span><span class="st">"unmarked"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>zorro <span class="ot">&lt;-</span> ____</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>coyote <span class="ot">&lt;-</span> ____</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>sendero <span class="ot">&lt;-</span> MesoCarnivores<span class="sc">$</span>sitecovs<span class="sc">$</span>Trail</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">table</span>(zorro,coyote,sendero)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(tabla)<span class="sc">==</span><span class="dv">1437</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Comparen la diferencia global de proporciones y las dos diferencias por sendero. Un integrante defenderá la hipótesis de hábitat compartido y otro la de detectabilidad diferencial. Identifiquen una medición que distinga ambas y una que permita evaluar evitación temporal. Expliquen por qué el solapamiento espacial admite competencia y por qué un vínculo de consumo requiere otra evidencia. Incorporen una sola conclusión consensuada al informe y documenten las contribuciones individuales.</p>
+<section id="comprobación-numérica" class="level2" data-number="21.7">
+<h2 data-number="21.7" class="anchored" data-anchor-id="comprobación-numérica"><span class="header-section-number">21.7</span> Comprobación numérica</h2>
 <p>Bloque 1: A usa aproximadamente <code>(0.579, 0.263, 0.125, 0.033)</code> y B <code>(0.163, 0.271, 0.446, 0.121)</code>. Las razones de A son aproximadamente <code>(1.448, 1.050, 0.500, 0.333)</code>. Amplitudes: A 0.46, B 0.73; solapamiento 0.62.</p>
 <p>Bloque 2: el equilibrio de coexistencia es <code>(62.86, 48.57)</code>. El resultado con pasos 0.02 y 0.2 debe ser muy parecido; diferencias grandes indicarían error numérico.</p>
 <p>Bloque 3: hay 7 vínculos, conectancia <code>7 / 30 = 0.233</code>; niveles: pasto 1, insecto y conejo 2, rana 3, zorro y halcón 3.5.</p>
+</section>
 </div>
 </div>
 </div>
 </section>
-<section id="entrega" class="level2" data-number="21.7">
-<h2 data-number="21.7" class="anchored" data-anchor-id="entrega"><span class="header-section-number">21.7</span> Entrega</h2>
+<section id="entrega" class="level2" data-number="21.8">
+<h2 data-number="21.8" class="anchored" data-anchor-id="entrega"><span class="header-section-number">21.8</span> Entrega</h2>
 <p>Incluyan: estimandos y unidades; auditoría; figura uso-disponibilidad con intervalos; dos escenarios de competencia rotulados como simulaciones; ajuste y residuos de respuesta funcional; tabla de red original y sensible; y seis frases que separen descripción, predicción e inferencia causal.</p>
 
 

@@ -1,0 +1,25 @@
+dataset:
+  title: "Robles de Lansing Woods"
+  version: "3.1-9"
+  source_url: "https://cran.r-project.org/package=spatstat.data"
+  accessed: "2026-12-14"
+  license: "Consultar la licencia del paquete y la atribución del conjunto en su ayuda."
+  citation: "spatstat.data::lansing"
+  raw_files: ["package:spatstat.data/lansing"]
+study:
+  purpose: "Seleccionar los tres tipos de roble y evaluar bordes."
+  target_population: "Robles negros, rojos y blancos en la ventana censada de Lansing Woods"
+  sampling_frame: "2251 árboles en una ventana normalizada de Michigan"
+  sampling_unit: "Árbol cartografiado"
+  observation_unit: "Árbol cartografiado"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Árbol cartografiado"
+processing:
+  script: "chapters/chapter03.qmd"
+  output_files: []
+  transformations: ["Seleccionar los tres tipos de roble y evaluar bordes."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "x", "label": "Abscisa reescalada"}
+  - {"name": "y", "label": "Ordenada reescalada"}
+  - {"name": "marks", "label": "Grupo taxonómico registrado"}

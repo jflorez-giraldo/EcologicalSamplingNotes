@@ -1,0 +1,23 @@
+dataset:
+  title: "Remoción de arañas cangrejo"
+  version: "2015"
+  source_url: "https://books.google.com/books?vid=ISBN9781466555150"
+  accessed: "2026-12-14"
+  license: "Taylor & Francis, 2015. Se citan cifras del estudio, sin redistribuir el libro."
+  citation: "ISBN 978-1-4665-5515-0, capítulo 5, Tabla 5.2, p. 68"
+  raw_files: []
+study:
+  purpose: "Conservar conteos y orden. Perfilar N entero."
+  target_population: "Arañas cangrejo presentes al comenzar las remociones de Soms"
+  sampling_frame: "Seis retiradas sucesivas del estudio de Soms"
+  sampling_unit: "Ocasión de remoción"
+  observation_unit: "Ocasión de remoción"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Ocasión de remoción"
+processing:
+  script: "chapters/chapter06.qmd"
+  output_files: []
+  transformations: ["Conservar conteos y orden. Perfilar N entero."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "retiros", "label": "Número de arañas retiradas por ocasión"}

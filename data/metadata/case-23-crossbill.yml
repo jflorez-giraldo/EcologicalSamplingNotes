@@ -1,0 +1,24 @@
+dataset:
+  title: "Piquituertos en Suiza"
+  version: "1.5.1"
+  source_url: "https://cran.r-project.org/package=unmarked"
+  accessed: "2026-12-14"
+  license: "Consultar la licencia del paquete y la atribución del conjunto en su ayuda."
+  citation: "unmarked::crossbill"
+  raw_files: ["package:unmarked/crossbill"]
+study:
+  purpose: "Ordenar tres visitas anuales y conservar los 536 NA como visitas sin información."
+  target_population: "Ocupación por piquituertos en las cuadrículas suizas monitoreadas"
+  sampling_frame: "267 cuadrículas de 1 km² de 1999 a 2007"
+  sampling_unit: "Cuadrícula y visita"
+  observation_unit: "Cuadrícula y visita"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Cuadrícula y visita"
+processing:
+  script: "chapters/chapter07.qmd"
+  output_files: []
+  transformations: ["Ordenar tres visitas anuales y conservar los 536 NA como visitas sin información."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "id", "label": "Identificador de cuadrícula"}
+  - {"name": "det991–det073", "label": "Detección por año y visita. NA indica falta de observación"}

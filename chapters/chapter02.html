@@ -515,14 +515,22 @@ window.Quarto = {
   <li><a href="#gráfica-4-sesgo-y-rmse" id="toc-gráfica-4-sesgo-y-rmse" class="nav-link" data-scroll-target="#gráfica-4-sesgo-y-rmse"><span class="header-section-number">2.8.4</span> Gráfica 4: sesgo y RMSE</a></li>
   </ul></li>
   <li><a href="#comparación-y-decisión" id="toc-comparación-y-decisión" class="nav-link" data-scroll-target="#comparación-y-decisión"><span class="header-section-number">2.9</span> Comparación y decisión</a></li>
-  <li><a href="#reproducibilidad-y-alcance" id="toc-reproducibilidad-y-alcance" class="nav-link" data-scroll-target="#reproducibilidad-y-alcance"><span class="header-section-number">2.10</span> Reproducibilidad y alcance</a></li>
-  <li><a href="#ejercicios-teóricos-y-numéricos" id="toc-ejercicios-teóricos-y-numéricos" class="nav-link" data-scroll-target="#ejercicios-teóricos-y-numéricos"><span class="header-section-number">2.11</span> Ejercicios teóricos y numéricos</a>
+  <li><a href="#cuando-el-hallazgo-modifica-la-muestra" id="toc-cuando-el-hallazgo-modifica-la-muestra" class="nav-link" data-scroll-target="#cuando-el-hallazgo-modifica-la-muestra"><span class="header-section-number">2.10</span> Cuando el hallazgo modifica la muestra</a>
   <ul class="collapse">
-  <li><a href="#ejercicios-teóricos" id="toc-ejercicios-teóricos" class="nav-link" data-scroll-target="#ejercicios-teóricos"><span class="header-section-number">2.11.1</span> Ejercicios teóricos</a></li>
-  <li><a href="#ejercicios-numéricos" id="toc-ejercicios-numéricos" class="nav-link" data-scroll-target="#ejercicios-numéricos"><span class="header-section-number">2.11.2</span> Ejercicios numéricos</a></li>
-  <li><a href="#ejercicios-guiados-en-r" id="toc-ejercicios-guiados-en-r" class="nav-link" data-scroll-target="#ejercicios-guiados-en-r"><span class="header-section-number">2.11.3</span> Ejercicios guiados en R</a></li>
+  <li><a href="#un-protocolo-que-se-escribe-antes-del-primer-recorrido" id="toc-un-protocolo-que-se-escribe-antes-del-primer-recorrido" class="nav-link" data-scroll-target="#un-protocolo-que-se-escribe-antes-del-primer-recorrido"><span class="header-section-number">2.10.1</span> Un protocolo que se escribe antes del primer recorrido</a></li>
+  <li><a href="#de-las-probabilidades-de-selección-a-los-pesos" id="toc-de-las-probabilidades-de-selección-a-los-pesos" class="nav-link" data-scroll-target="#de-las-probabilidades-de-selección-a-los-pesos"><span class="header-section-number">2.10.2</span> De las probabilidades de selección a los pesos</a></li>
+  <li><a href="#una-auditoría-que-solo-podemos-hacer-con-el-censo" id="toc-una-auditoría-que-solo-podemos-hacer-con-el-censo" class="nav-link" data-scroll-target="#una-auditoría-que-solo-podemos-hacer-con-el-censo"><span class="header-section-number">2.10.3</span> Una auditoría que solo podemos hacer con el censo</a></li>
+  <li><a href="#comparar-a-costo-esperado-equivalente" id="toc-comparar-a-costo-esperado-equivalente" class="nav-link" data-scroll-target="#comparar-a-costo-esperado-equivalente"><span class="header-section-number">2.10.4</span> Comparar a costo esperado equivalente</a></li>
+  <li><a href="#estratificación-posterior-y-adaptación" id="toc-estratificación-posterior-y-adaptación" class="nav-link" data-scroll-target="#estratificación-posterior-y-adaptación"><span class="header-section-number">2.10.5</span> Estratificación posterior y adaptación</a></li>
   </ul></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">2.12</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#reproducibilidad-y-alcance" id="toc-reproducibilidad-y-alcance" class="nav-link" data-scroll-target="#reproducibilidad-y-alcance"><span class="header-section-number">2.11</span> Reproducibilidad y alcance</a></li>
+  <li><a href="#ejercicios-teóricos-y-numéricos" id="toc-ejercicios-teóricos-y-numéricos" class="nav-link" data-scroll-target="#ejercicios-teóricos-y-numéricos"><span class="header-section-number">2.12</span> Ejercicios teóricos y numéricos</a>
+  <ul class="collapse">
+  <li><a href="#ejercicios-teóricos" id="toc-ejercicios-teóricos" class="nav-link" data-scroll-target="#ejercicios-teóricos"><span class="header-section-number">2.12.1</span> Ejercicios teóricos</a></li>
+  <li><a href="#ejercicios-numéricos" id="toc-ejercicios-numéricos" class="nav-link" data-scroll-target="#ejercicios-numéricos"><span class="header-section-number">2.12.2</span> Ejercicios numéricos</a></li>
+  <li><a href="#ejercicios-guiados-en-r" id="toc-ejercicios-guiados-en-r" class="nav-link" data-scroll-target="#ejercicios-guiados-en-r"><span class="header-section-number">2.12.3</span> Ejercicios guiados en R</a></li>
+  </ul></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">2.13</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -588,7 +596,7 @@ window.Quarto = {
 <section id="aleatorización-e-inferencia" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="aleatorización-e-inferencia"><span class="header-section-number">2.1</span> Aleatorización e inferencia</h2>
 <p>Un diseño probabilístico permite aprovechar de manera rigurosa los recursos disponibles para estudiar una población biológica. Su característica fundamental es que cada unidad —por ejemplo, un individuo, una parcela, un árbol o un punto de observación— tiene una probabilidad conocida de ser seleccionada. Esto permite utilizar la información obtenida en la muestra para hacer estimaciones sobre toda la población y, además, cuantificar la incertidumbre asociada a esas estimaciones.</p>
-<p>No existe un diseño de muestreo que sea el mejor en todas las situaciones. La elección depende de cómo se distribuye la población, de qué tan diferentes son sus unidades, de la información previa disponible, de las condiciones del territorio y de los costos del trabajo de campo <span class="citation" data-cites="manly2015ecological lohr2022sampling">(<a href="../references.html#ref-manly2015ecological" role="doc-biblioref">Manly y Navarro Alberto 2015</a>; <a href="../references.html#ref-lohr2022sampling" role="doc-biblioref">Lohr 2022</a>)</span>. Por esta razón, no basta con seleccionar una muestra que visualmente parezca bien distribuida o representativa: es necesario establecer una regla de selección clara, probabilística y reproducible, que permita conocer cómo y con qué probabilidad fue elegida cada unidad.</p>
+<p>No existe un diseño de muestreo que sea el mejor en todas las situaciones. La elección depende de cómo se distribuye la población, de qué tan diferentes son sus unidades, de la información previa disponible, de las condiciones del territorio y de los costos del trabajo de campo <span class="citation" data-cites="ecoMethods2 lohr2022sampling">(<a href="../references.html#ref-ecoMethods2" role="doc-biblioref">Manly 2015</a>; <a href="../references.html#ref-lohr2022sampling" role="doc-biblioref">Lohr 2022</a>)</span>. Por esta razón, no basta con seleccionar una muestra que visualmente parezca bien distribuida o representativa: es necesario establecer una regla de selección clara, probabilística y reproducible, que permita conocer cómo y con qué probabilidad fue elegida cada unidad.</p>
 <p>Consideremos una población finita formada por <span class="math inline">\(N\)</span> unidades, que representamos como <span class="math inline">\(U={1,\ldots,N}\)</span>. Para cada unidad <span class="math inline">\(i\)</span>, el indicador <span class="math inline">\(I_i\)</span> toma el valor <span class="math inline">\(1\)</span> si la unidad es seleccionada y <span class="math inline">\(0\)</span> si no lo es. Su probabilidad de inclusión se denota por <span class="math inline">\(\pi_i=P(I_i=1)\)</span>, y el peso muestral correspondiente es <span class="math inline">\(w_i=1/\pi_i\)</span>. Este peso indica cuántas unidades de la población representa aproximadamente cada unidad observada: cuanto menor sea su probabilidad de selección, mayor será su peso. El estimador de Horvitz–Thompson utiliza estos pesos para estimar el total de una variable <span class="math inline">\(y\)</span> en la población:</p>
 <p><span class="math display">\[
 \widehat Y_{HT}=\sum_{i\in s}\frac{y_i}{\pi_i}.
@@ -1867,92 +1875,218 @@ Figura&nbsp;2.20: Sesgo absoluto y RMSE de los estimadores evaluados por repetic
 <li><strong>Razón o regresión</strong> aprovechan un marco auxiliar; no reparan una selección no probabilística ni una relación inestable.</li>
 </ul>
 </section>
-<section id="reproducibilidad-y-alcance" class="level2" data-number="2.10">
-<h2 data-number="2.10" class="anchored" data-anchor-id="reproducibilidad-y-alcance"><span class="header-section-number">2.10</span> Reproducibilidad y alcance</h2>
+<section id="cuando-el-hallazgo-modifica-la-muestra" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="cuando-el-hallazgo-modifica-la-muestra"><span class="header-section-number">2.10</span> Cuando el hallazgo modifica la muestra</h2>
+<p>Al preparar una búsqueda de una especie agregada, la brigada propone explorar todas las celdas contiguas a cada hallazgo. La propuesta tiene una justificación biológica plausible. Para juzgarla estadísticamente debemos precisar qué oportunidades tuvo cada celda de entrar y cuánto terminará costando la búsqueda. Brown <span class="citation" data-cites="ecoMethods3">(<a href="../references.html#ref-ecoMethods3" role="doc-biblioref">Brown 2015, 33-44</a>)</span> desarrolla esta idea con cercetas y con una planta rara de Castle Hill. La distinción crucial es entre escasez y agregación. Si cada hallazgo queda aislado, la expansión puede agotar el presupuesto en celdas vacías.</p>
+<section id="un-protocolo-que-se-escribe-antes-del-primer-recorrido" class="level3" data-number="2.10.1">
+<h3 data-number="2.10.1" class="anchored" data-anchor-id="un-protocolo-que-se-escribe-antes-del-primer-recorrido"><span class="header-section-number">2.10.1</span> Un protocolo que se escribe antes del primer recorrido</h3>
+<p>Volvemos al marco de 50 hectáreas de Barro Colorado. Queremos la fracción con al menos un registro de <em>Miconia argentea</em>. Seleccionamos 15 hectáreas por MAS sin reemplazo. Una presencia activa las vecinas que comparten lado. Se aplica la misma regla a cada nueva presencia hasta que no queden celdas por examinar. Una ausencia detiene esa rama. Cada celda se mide una sola vez, incluso si varias ramas llegan a ella.</p>
+<p>Una <strong>red</strong> reúne las celdas positivas conectadas. Una ausencia inspeccionada por estar junto a la red pertenece al <strong>borde</strong>. No contarla como positiva parece obvio. Más sutil es que entrar por una celda de borde negativa no permite descubrir la red. Dibuje dos manchas separadas por una ausencia y compruebe que esa ausencia podría visitarse desde cualquiera de ellas.</p>
+</section>
+<section id="de-las-probabilidades-de-selección-a-los-pesos" class="level3" data-number="2.10.2">
+<h3 data-number="2.10.2" class="anchored" data-anchor-id="de-las-probabilidades-de-selección-a-los-pesos"><span class="header-section-number">2.10.2</span> De las probabilidades de selección a los pesos</h3>
+<p>Denotemos por <span class="math inline">\(m_k\)</span> el tamaño de la red <span class="math inline">\(k\)</span> y por <span class="math inline">\(t_k\)</span> la suma de la respuesta en ella. Para frecuencia, <span class="math inline">\(t_k=m_k\)</span>. Si <span class="math inline">\(n_0\)</span> es el tamaño inicial y <span class="math inline">\(M\)</span> el del marco, la probabilidad de que ninguna unidad de un conjunto de tamaño <span class="math inline">\(a\)</span> aparezca inicialmente es</p>
+<p><span class="math display">\[
+q(a)=\frac{\binom{M-a}{n_0}}{\binom M{n_0}}.
+\]</span></p>
+<p>Todas las selecciones capaces de descubrir una red incluyen al menos una de sus celdas. Por complemento, <span class="math inline">\(\alpha_k=1-q(m_k)\)</span>. Dos redes distintas son disjuntas y, por inclusión y exclusión, <span class="math inline">\(\alpha_{kl}=1-q(m_k)-q(m_l)+q(m_k+m_l)\)</span>. En la diagonal usamos <span class="math inline">\(\alpha_{kk}=\alpha_k\)</span>. El estimador de Horvitz–Thompson modificado suma una sola vez cada red descubierta en <span class="math inline">\(\mathcal R\)</span>.</p>
+<p><span class="math display">\[
+\widehat F_{HT}=\frac{1}{M}\sum_{k\in\mathcal R}\frac{t_k}{\alpha_k},
+\qquad
+\widehat V=\frac{1}{M^2}\sum_{k,l\in\mathcal R}
+\left(1-\frac{\alpha_k\alpha_l}{\alpha_{kl}}\right)
+\frac{t_k t_l}{\alpha_k\alpha_l}.
+\]</span></p>
+<p>Para comprobar el insesgamiento, sustituya la suma sobre redes observadas por una suma sobre todas las redes multiplicada por sus indicadores. En la primera expresión la esperanza del indicador es <span class="math inline">\(\alpha_k\)</span>. En la segunda, la esperanza del producto es <span class="math inline">\(\alpha_{kl}\)</span>. La estimación de varianza requiere inclusiones conjuntas positivas para las parejas pertinentes. Una salida de varianza cero cuando no se descubre ninguna red no certifica ausencia.</p>
+<p>El estimador modificado de Hansen–Hurwitz conserva las entradas iniciales. A cada unidad inicial le asigna <span class="math inline">\(w_i=t_{k(i)}/m_{k(i)}\)</span> si pertenece a una red positiva y cero en otro caso. La media de los <span class="math inline">\(w_i\)</span> estima la frecuencia porque al sumar sobre todas las celdas se reconstruye cada total de red. Bajo el MAS inicial su varianza estimada es <span class="math inline">\((1-n_0/M)s_w^2/n_0\)</span>. Aquí cada <span class="math inline">\(w_i\)</span> positivo vale uno. Por eso esta segunda estrategia coincide exactamente con la frecuencia inicial. Para abundancia dentro de las redes, los promedios ya podrían ser distintos.</p>
+</section>
+<section id="una-auditoría-que-solo-podemos-hacer-con-el-censo" class="level3" data-number="2.10.3">
+<h3 data-number="2.10.3" class="anchored" data-anchor-id="una-auditoría-que-solo-podemos-hacer-con-el-censo"><span class="header-section-number">2.10.3</span> Una auditoría que solo podemos hacer con el censo</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Una unidad se activa al detectar la especie. El borde no activa nuevas búsquedas.</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(BCI, BCI.env, <span class="at">package =</span> <span class="st">"vegan"</span>)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>pres <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(BCI[, <span class="st">"Miconia.argentea"</span>] <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">length</span>(pres)</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>xy_bci <span class="ot">&lt;-</span> BCI.env[<span class="fu">c</span>(<span class="st">"UTM.EW"</span>, <span class="st">"UTM.NS"</span>)]</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>lado <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(xy_bci)) <span class="sc">==</span> <span class="dv">100</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(lado) <span class="sc">==</span> <span class="dv">170</span>, <span class="fu">identical</span>(<span class="fu">rownames</span>(BCI), <span class="fu">rownames</span>(BCI.env)))</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>expandir <span class="ot">&lt;-</span> <span class="cf">function</span>(inicio) {</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  vistas <span class="ot">&lt;-</span> inicio</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">repeat</span> {</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>    activas <span class="ot">&lt;-</span> vistas[pres[vistas] <span class="sc">==</span> <span class="dv">1</span>]</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    nuevas <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">rowSums</span>(lado[, activas, <span class="at">drop =</span> <span class="cn">FALSE</span>]) <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>    mas <span class="ot">&lt;-</span> <span class="fu">union</span>(vistas, nuevas)</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(mas) <span class="sc">==</span> <span class="fu">length</span>(vistas)) <span class="fu">return</span>(<span class="fu">sort</span>(vistas))</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>    vistas <span class="ot">&lt;-</span> mas</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="co"># El censo permite anticipar todas las redes para evaluar el diseño.</span></span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a>alcance <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(M), expandir)</span>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a>redes <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">lapply</span>(alcance[pres <span class="sc">==</span> <span class="dv">1</span>], <span class="cf">function</span>(j) j[pres[j] <span class="sc">==</span> <span class="dv">1</span>]))</span>
+<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a>m_red <span class="ot">&lt;-</span> <span class="fu">lengths</span>(redes)</span>
+<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a>n_ini <span class="ot">&lt;-</span> <span class="dv">15</span>L</span>
+<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a>omitir <span class="ot">&lt;-</span> <span class="cf">function</span>(k) <span class="fu">choose</span>(M <span class="sc">-</span> k, n_ini) <span class="sc">/</span> <span class="fu">choose</span>(M, n_ini)</span>
+<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a>alfa <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">omitir</span>(m_red)</span>
+<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a>conj <span class="ot">&lt;-</span> <span class="fu">outer</span>(m_red, m_red, <span class="cf">function</span>(a,b)</span>
+<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fu">omitir</span>(a) <span class="sc">-</span> <span class="fu">omitir</span>(b) <span class="sc">+</span> <span class="fu">omitir</span>(a<span class="sc">+</span>b))</span>
+<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(conj) <span class="ot">&lt;-</span> alfa</span>
+<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Cada columna enumera los arranques individuales que alcanzan la parcela.</span></span>
+<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a>llega <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">vapply</span>(alcance, <span class="cf">function</span>(a) <span class="fu">seq_len</span>(M) <span class="sc">%in%</span> a, <span class="fu">logical</span>(M)))</span>
+<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a>costo_medio <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">omitir</span>(<span class="fu">colSums</span>(llega)))</span>
+<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">unidades =</span> m_red, <span class="at">inclusion =</span> alfa)</span>
+<span id="cb40-32"><a href="#cb40-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   unidades inclusion</span></span>
+<span id="cb40-33"><a href="#cb40-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1        1 0.3000000</span></span>
+<span id="cb40-34"><a href="#cb40-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2        7 0.9326770</span></span>
+<span id="cb40-35"><a href="#cb40-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3        1 0.3000000</span></span>
+<span id="cb40-36"><a href="#cb40-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4        1 0.3000000</span></span>
+<span id="cb40-37"><a href="#cb40-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5       10 0.9821287</span></span>
+<span id="cb40-38"><a href="#cb40-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6        3 0.6660714</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Las seis redes contienen 1, 7, 1, 1, 10 y 3 celdas. Una presencia aislada tiene probabilidad 0,30 de entrar. La red de diez se descubre con probabilidad cercana a 0,982. Si tratáramos todas las parcelas finales como equiprobables, perderíamos esta distinción.</p>
+<p>En campo solo se trazan redes alcanzadas. Aquí enumeramos además el alcance de cada posible punto de partida para estudiar el costo. Una columna de <code>llega</code> identifica las unidades iniciales desde las cuales terminaríamos visitando una celda, incluidos los bordes compartidos. Sumando las probabilidades de visita obtenemos el número esperado de hectáreas inspeccionadas.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Solo las redes alcanzadas aportan al estimador y a su varianza.</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>estimar_red <span class="ot">&lt;-</span> <span class="cf">function</span>(inicio) {</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  final <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">colSums</span>(llega[inicio, , <span class="at">drop =</span> <span class="cn">FALSE</span>]) <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">vapply</span>(redes, <span class="cf">function</span>(j) <span class="fu">any</span>(j <span class="sc">%in%</span> inicio), <span class="fu">logical</span>(<span class="dv">1</span>)))</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> m_red[h] <span class="sc">/</span> alfa[h]</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  ij <span class="ot">&lt;-</span> conj[h,h,drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">sum</span>((<span class="dv">1</span> <span class="sc">-</span> <span class="fu">outer</span>(alfa[h], alfa[h]) <span class="sc">/</span> ij) <span class="sc">*</span> <span class="fu">outer</span>(z,z))</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">inicial =</span> <span class="fu">mean</span>(pres[inicio]), <span class="at">ingenua =</span> <span class="fu">mean</span>(pres[final]),</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">HT =</span> <span class="fu">sum</span>(z)<span class="sc">/</span>M, <span class="at">var_HT =</span> v<span class="sc">/</span>M<span class="sc">^</span><span class="dv">2</span>, <span class="at">esfuerzo =</span> <span class="fu">length</span>(final))</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3401</span>)</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>inicio_bci <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(M, n_ini)</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>res_red <span class="ot">&lt;-</span> <span class="fu">estimar_red</span>(inicio_bci)</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(res_red, <span class="at">verdad =</span> <span class="fu">mean</span>(pres), <span class="at">esfuerzo_esperado =</span> costo_medio)</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           inicial           ingenua                HT            var_HT </span></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       0.266666667       0.435897436       0.353744868       0.002208421 </span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          esfuerzo            verdad esfuerzo_esperado </span></span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      39.000000000       0.460000000      41.700283765</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>En la muestra inicial hay cuatro positivas. La búsqueda termina con 17 positivas entre 39 visitadas. La fracción final de 0,436 queda más cerca del censo de 0,46 que la estimación ponderada de 0,354. Sería tentador elegir el método por esta coincidencia. Repitamos el procedimiento antes de hacerlo.</p>
+</section>
+<section id="comparar-a-costo-esperado-equivalente" class="level3" data-number="2.10.4">
+<h3 data-number="2.10.4" class="anchored" data-anchor-id="comparar-a-costo-esperado-equivalente"><span class="header-section-number">2.10.4</span> Comparar a costo esperado equivalente</h3>
+<p>La expansión demanda en promedio 41,70 visitas. Para construir una comparación con igual costo unitario mezclamos muestras simples de 41 y 42 parcelas, dando a la segunda la probabilidad indicada por la parte decimal. Así igualamos el esfuerzo esperado sin inventar tallos ni alterar el bosque.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># El MAS alterna dos enteros para igualar el número esperado de visitas.</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3402</span>)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>ensayos <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(<span class="dv">3000</span>, {</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">estimar_red</span>(<span class="fu">sample.int</span>(M, n_ini))</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">floor</span>(costo_medio) <span class="sc">+</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">1</span>, costo_medio <span class="sc">%%</span> <span class="dv">1</span>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(a, <span class="at">MAS_costo =</span> <span class="fu">mean</span>(pres[<span class="fu">sample.int</span>(M, k)]))</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>errores <span class="ot">&lt;-</span> ensayos[,<span class="fu">c</span>(<span class="st">"inicial"</span>,<span class="st">"ingenua"</span>,<span class="st">"HT"</span>,<span class="st">"MAS_costo"</span>)] <span class="sc">-</span> <span class="fu">mean</span>(pres)</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">sesgo =</span> <span class="fu">colMeans</span>(errores), <span class="at">RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">colMeans</span>(errores<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">EE_MC_sesgo =</span> <span class="fu">apply</span>(errores,<span class="dv">2</span>,sd)<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">nrow</span>(errores))), <span class="dv">4</span>)</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             inicial ingenua      HT MAS_costo</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; sesgo       -0.0009 -0.0004 -0.0001   -0.0003</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; RMSE         0.1110  0.0304  0.0766    0.0323</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; EE_MC_sesgo  0.0020  0.0006  0.0014    0.0006</span></span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">var_teorica =</span> <span class="fu">sum</span>((conj <span class="sc">-</span> <span class="fu">outer</span>(alfa,alfa)) <span class="sc">*</span></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">outer</span>(m_red<span class="sc">/</span>alfa,m_red<span class="sc">/</span>alfa))<span class="sc">/</span>M<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_var_est =</span> <span class="fu">mean</span>(ensayos[,<span class="st">"var_HT"</span>]),</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">DE_costo =</span> <span class="fu">sd</span>(ensayos[,<span class="st">"esfuerzo"</span>]),</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">prob_mas_40 =</span> <span class="fu">mean</span>(ensayos[,<span class="st">"esfuerzo"</span>] <span class="sc">&gt;</span> <span class="dv">40</span>))</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   var_teorica media_var_est      DE_costo   prob_mas_40 </span></span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   0.005859830   0.005861866   3.747309716   0.742333333</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>En 3000 repeticiones, el RMSE baja de aproximadamente 0,111 para el MAS inicial a 0,077 para HT adaptativo. Pero el MAS de costo comparable alcanza cerca de 0,032. La media ingenua también parece competitiva en este marco. Su sesgo empírico es pequeño en relación con el error Monte Carlo y eso no establece una propiedad general del estimador. El valor de comprobar la varianza HT contra la expresión exacta es poder auditar los pesos sin depender de esa coincidencia.</p>
+<p>La brigada que solo dispone de 40 visitas excedería su presupuesto en cerca del 74 % de los recorridos. Detener la expansión a mitad de red modificaría las probabilidades utilizadas arriba. Si el límite es rígido, hay que rediseñar la búsqueda antes de salir. Si el desplazamiento domina el costo, sustituya el conteo de visitas por una función que incluya recorridos. La comparación económica podría cambiar.</p>
+<p><strong>Transferencia a P2 y P3.</strong> El marco contiene 21 especies registradas en una sola parcela, 19 en dos y 10 en tres. Declare cómo seleccionaría una especie antes de evaluar la precisión. Para una especie con una sola presencia, deduzca cuánto cambia la probabilidad de descubrirla al expandir desde celdas positivas. Explique qué información aportan entonces las visitas adicionales.</p>
+</section>
+<section id="estratificación-posterior-y-adaptación" class="level3" data-number="2.10.5">
+<h3 data-number="2.10.5" class="anchored" data-anchor-id="estratificación-posterior-y-adaptación"><span class="header-section-number">2.10.5</span> Estratificación posterior y adaptación</h3>
+<p>Si se conocen los tamaños poblacionales de clases de hábitat después de extraer la muestra inicial, puede estimarse la media como <span class="math inline">\(\sum_h (M_h/M)\bar y_{s,h}\)</span>. La postestratificación requiere resolver qué hacer con clases sin observaciones y reconocer que los tamaños muestrales por clase son aleatorios <span class="citation" data-cites="ecoMethods2">(<a href="../references.html#ref-ecoMethods2" role="doc-biblioref">Manly 2015, 23</a>)</span>. Aquí la composición final depende además de la respuesta. Ajustar por hábitat sin reconstruir las probabilidades de visita dejaría sin resolver la selección inducida por los hallazgos.</p>
+</section>
+</section>
+<section id="reproducibilidad-y-alcance" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="reproducibilidad-y-alcance"><span class="header-section-number">2.11</span> Reproducibilidad y alcance</h2>
 <p>Las comparaciones repiten mecanismos de selección sobre dos censos observados. No demuestran que la clasificación de precisión se mantenga en otro bosque. En un estudio nuevo deben conservarse marco, versiones de auxiliares, cortes de estrato, identificadores de conglomerado, probabilidades, arranques, unidades, costos y respuesta ante no observación.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">archivos =</span> <span class="fu">c</span>(<span class="st">"datasets::trees"</span>, <span class="st">"vegan::BCI"</span>, <span class="st">"vegan::BCI.env"</span>),</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_vegan =</span> <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"vegan"</span>)),</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_R =</span> R.version.string,</span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimandos_arboles =</span> <span class="fu">names</span>(verdad_arboles),</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">umbral_volumen =</span> <span class="dv">30</span>,</span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">umbral_riqueza =</span> <span class="dv">95</span>,</span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_MAS =</span> <span class="fu">sort</span>(ids_mas),</span>
-<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_estratificados =</span> <span class="fu">sort</span>(ids_st),</span>
-<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">arranque_sistematico =</span> arranque,</span>
-<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">conglomerados_BCI =</span> clusters_s,</span>
-<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_segunda_etapa =</span> <span class="fu">sort</span>(ids_2e)</span>
-<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $archivos</span></span>
-<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "datasets::trees" "vegan::BCI"      "vegan::BCI.env" </span></span>
-<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_vegan</span></span>
-<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2.7.5"</span></span>
-<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_R</span></span>
-<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "R version 4.5.2 (2025-10-31)"</span></span>
-<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $estimandos_arboles</span></span>
-<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "media"      "total"      "proporcion" "DE"        </span></span>
-<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $umbral_volumen</span></span>
-<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 30</span></span>
-<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $umbral_riqueza</span></span>
-<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 95</span></span>
-<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-32"><a href="#cb40-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_MAS</span></span>
-<span id="cb40-33"><a href="#cb40-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  5  8  9 12 15 17 19 24 26 31</span></span>
-<span id="cb40-34"><a href="#cb40-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-35"><a href="#cb40-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_estratificados</span></span>
-<span id="cb40-36"><a href="#cb40-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  4  5  6 11 12 13 15 22 24 28</span></span>
-<span id="cb40-37"><a href="#cb40-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-38"><a href="#cb40-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $arranque_sistematico</span></span>
-<span id="cb40-39"><a href="#cb40-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 31</span></span>
-<span id="cb40-40"><a href="#cb40-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-41"><a href="#cb40-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $conglomerados_BCI</span></span>
-<span id="cb40-42"><a href="#cb40-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  3  8  9 10</span></span>
-<span id="cb40-43"><a href="#cb40-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-44"><a href="#cb40-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_segunda_etapa</span></span>
-<span id="cb40-45"><a href="#cb40-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] 11 12 15 37 38 40 41 43 44 47 48 50</span></span>
-<span id="cb40-46"><a href="#cb40-46" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb40-47"><a href="#cb40-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R version 4.5.2 (2025-10-31)</span></span>
-<span id="cb40-48"><a href="#cb40-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Platform: x86_64-pc-linux-gnu</span></span>
-<span id="cb40-49"><a href="#cb40-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Running under: Ubuntu 26.04.1 LTS</span></span>
-<span id="cb40-50"><a href="#cb40-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-51"><a href="#cb40-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Matrix products: default</span></span>
-<span id="cb40-52"><a href="#cb40-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 </span></span>
-<span id="cb40-53"><a href="#cb40-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0</span></span>
-<span id="cb40-54"><a href="#cb40-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-55"><a href="#cb40-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; locale:</span></span>
-<span id="cb40-56"><a href="#cb40-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       </span></span>
-<span id="cb40-57"><a href="#cb40-57" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   </span></span>
-<span id="cb40-58"><a href="#cb40-58" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          </span></span>
-<span id="cb40-59"><a href="#cb40-59" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   </span></span>
-<span id="cb40-60"><a href="#cb40-60" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-61"><a href="#cb40-61" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; time zone: UTC</span></span>
-<span id="cb40-62"><a href="#cb40-62" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; tzcode source: system (glibc)</span></span>
-<span id="cb40-63"><a href="#cb40-63" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-64"><a href="#cb40-64" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attached base packages:</span></span>
-<span id="cb40-65"><a href="#cb40-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices datasets  utils     methods   base     </span></span>
-<span id="cb40-66"><a href="#cb40-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb40-67"><a href="#cb40-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span id="cb40-68"><a href="#cb40-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] digest_0.6.39    permute_0.9-10   codetools_0.2-20 fastmap_1.2.0   </span></span>
-<span id="cb40-69"><a href="#cb40-69" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [5] Matrix_1.7-4     mgcv_1.9-3       xfun_0.56        lattice_0.22-7  </span></span>
-<span id="cb40-70"><a href="#cb40-70" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [9] splines_4.5.2    parallel_4.5.2   knitr_1.51       htmltools_0.5.9 </span></span>
-<span id="cb40-71"><a href="#cb40-71" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [13] rmarkdown_2.30   cli_3.6.5        grid_4.5.2       renv_1.2.4      </span></span>
-<span id="cb40-72"><a href="#cb40-72" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [17] vegan_2.7-5      compiler_4.5.2   tools_4.5.2      cluster_2.1.8.1 </span></span>
-<span id="cb40-73"><a href="#cb40-73" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [21] nlme_3.1-168     evaluate_1.0.5   yaml_2.3.12      rlang_1.1.7     </span></span>
-<span id="cb40-74"><a href="#cb40-74" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [25] jsonlite_2.0.0   MASS_7.3-65</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">archivos =</span> <span class="fu">c</span>(<span class="st">"datasets::trees"</span>, <span class="st">"vegan::BCI"</span>, <span class="st">"vegan::BCI.env"</span>),</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_vegan =</span> <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"vegan"</span>)),</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">version_R =</span> R.version.string,</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimandos_arboles =</span> <span class="fu">names</span>(verdad_arboles),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">umbral_volumen =</span> <span class="dv">30</span>,</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">umbral_riqueza =</span> <span class="dv">95</span>,</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_MAS =</span> <span class="fu">sort</span>(ids_mas),</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_estratificados =</span> <span class="fu">sort</span>(ids_st),</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">arranque_sistematico =</span> arranque,</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">conglomerados_BCI =</span> clusters_s,</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">ids_segunda_etapa =</span> <span class="fu">sort</span>(ids_2e)</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $archivos</span></span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "datasets::trees" "vegan::BCI"      "vegan::BCI.env" </span></span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_vegan</span></span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2.7.5"</span></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version_R</span></span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "R version 4.5.2 (2025-10-31)"</span></span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $estimandos_arboles</span></span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "media"      "total"      "proporcion" "DE"        </span></span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $umbral_volumen</span></span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 30</span></span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $umbral_riqueza</span></span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 95</span></span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_MAS</span></span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  5  8  9 12 15 17 19 24 26 31</span></span>
+<span id="cb43-34"><a href="#cb43-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-35"><a href="#cb43-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_estratificados</span></span>
+<span id="cb43-36"><a href="#cb43-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  4  5  6 11 12 13 15 22 24 28</span></span>
+<span id="cb43-37"><a href="#cb43-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-38"><a href="#cb43-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $arranque_sistematico</span></span>
+<span id="cb43-39"><a href="#cb43-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 31</span></span>
+<span id="cb43-40"><a href="#cb43-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-41"><a href="#cb43-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $conglomerados_BCI</span></span>
+<span id="cb43-42"><a href="#cb43-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  3  8  9 10</span></span>
+<span id="cb43-43"><a href="#cb43-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-44"><a href="#cb43-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $ids_segunda_etapa</span></span>
+<span id="cb43-45"><a href="#cb43-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] 11 12 15 37 38 40 41 43 44 47 48 50</span></span>
+<span id="cb43-46"><a href="#cb43-46" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb43-47"><a href="#cb43-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R version 4.5.2 (2025-10-31)</span></span>
+<span id="cb43-48"><a href="#cb43-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Platform: x86_64-pc-linux-gnu</span></span>
+<span id="cb43-49"><a href="#cb43-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Running under: Ubuntu 26.04.1 LTS</span></span>
+<span id="cb43-50"><a href="#cb43-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-51"><a href="#cb43-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Matrix products: default</span></span>
+<span id="cb43-52"><a href="#cb43-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 </span></span>
+<span id="cb43-53"><a href="#cb43-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0</span></span>
+<span id="cb43-54"><a href="#cb43-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-55"><a href="#cb43-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; locale:</span></span>
+<span id="cb43-56"><a href="#cb43-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       </span></span>
+<span id="cb43-57"><a href="#cb43-57" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   </span></span>
+<span id="cb43-58"><a href="#cb43-58" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          </span></span>
+<span id="cb43-59"><a href="#cb43-59" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   </span></span>
+<span id="cb43-60"><a href="#cb43-60" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-61"><a href="#cb43-61" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; time zone: UTC</span></span>
+<span id="cb43-62"><a href="#cb43-62" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; tzcode source: system (glibc)</span></span>
+<span id="cb43-63"><a href="#cb43-63" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-64"><a href="#cb43-64" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attached base packages:</span></span>
+<span id="cb43-65"><a href="#cb43-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices datasets  utils     methods   base     </span></span>
+<span id="cb43-66"><a href="#cb43-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb43-67"><a href="#cb43-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
+<span id="cb43-68"><a href="#cb43-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] digest_0.6.39    permute_0.9-10   codetools_0.2-20 fastmap_1.2.0   </span></span>
+<span id="cb43-69"><a href="#cb43-69" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [5] Matrix_1.7-4     mgcv_1.9-3       xfun_0.56        lattice_0.22-7  </span></span>
+<span id="cb43-70"><a href="#cb43-70" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [9] splines_4.5.2    parallel_4.5.2   knitr_1.51       htmltools_0.5.9 </span></span>
+<span id="cb43-71"><a href="#cb43-71" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [13] rmarkdown_2.30   cli_3.6.5        grid_4.5.2       renv_1.2.4      </span></span>
+<span id="cb43-72"><a href="#cb43-72" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [17] vegan_2.7-5      compiler_4.5.2   tools_4.5.2      cluster_2.1.8.1 </span></span>
+<span id="cb43-73"><a href="#cb43-73" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [21] nlme_3.1-168     evaluate_1.0.5   yaml_2.3.12      rlang_1.1.7     </span></span>
+<span id="cb43-74"><a href="#cb43-74" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [25] jsonlite_2.0.0   MASS_7.3-65</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La lista fija lo esencial para reproducir cualquier número del capítulo, y en ella conviven dos tipos de decisión. Por un lado, parámetros que el analista fija: los estimandos (media, total, proporción y DE), los umbrales de volumen (30) y de riqueza (95), los cortes de estrato y la definición de los conglomerados. Por otro, realizaciones aleatorias que solo quedan identificadas si se registra el sorteo: los diez identificadores del MAS y los diez de la estratificación, el arranque sistemático (31), los cuatro conglomerados (3, 8, 9 y 10) y las doce hectáreas de segunda etapa. Registrar esos sorteos junto con semilla, fuentes de datos y las versiones de R y de vegan que imprime el <code>sessionInfo()</code> del bloque anterior es lo que permite regenerar exactamente las mismas muestras y estimadores; el <code>sessionInfo()</code> cierra esa cadena computacional. Pero reproducir el cálculo no equivale a replicar la conclusión: como indica el párrafo anterior, la comparación de precisión se realizó sobre dos censos observados y su ordenamiento no debe asumirse válido en otro bosque. En un estudio nuevo hay que fijar y documentar marco, auxiliares, cortes, probabilidades y costos propios, no copiar los umbrales ni los identificadores de aquí.</p>
 </section>
-<section id="ejercicios-teóricos-y-numéricos" class="level2" data-number="2.11">
-<h2 data-number="2.11" class="anchored" data-anchor-id="ejercicios-teóricos-y-numéricos"><span class="header-section-number">2.11</span> Ejercicios teóricos y numéricos</h2>
+<section id="ejercicios-teóricos-y-numéricos" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="ejercicios-teóricos-y-numéricos"><span class="header-section-number">2.12</span> Ejercicios teóricos y numéricos</h2>
 <p>Estos ejercicios son cerrados y progresivos. En todos los casos declare primero la población, la unidad de muestreo, el diseño y el estimando. Distinga la DE de las unidades del EE del estimador, conserve la corrección por población finita cuando corresponda y exprese cada resultado con sus unidades. Use resultados no redondeados durante los cálculos y redondee solo al presentar.</p>
-<section id="ejercicios-teóricos" class="level3" data-number="2.11.1">
-<h3 data-number="2.11.1" class="anchored" data-anchor-id="ejercicios-teóricos"><span class="header-section-number">2.11.1</span> Ejercicios teóricos</h3>
+<section id="ejercicios-teóricos" class="level3" data-number="2.12.1">
+<h3 data-number="2.12.1" class="anchored" data-anchor-id="ejercicios-teóricos"><span class="header-section-number">2.12.1</span> Ejercicios teóricos</h3>
 <section id="ejercicio-t1.-población-unidad-y-estimando" class="level4">
 <h4 class="anchored" data-anchor-id="ejercicio-t1.-población-unidad-y-estimando">Ejercicio T1. Población, unidad y estimando</h4>
 <p>Para cada situación, identifique población finita, unidad de muestreo, unidad de observación, marco y un estimando coherente. Indique además qué información falta para sustentar inferencia probabilística.</p>
@@ -2009,8 +2143,8 @@ Figura&nbsp;2.20: Sesgo absoluto y RMSE de los estimadores evaluados por repetic
 <p>Indique en qué casos la razón es defendible, cuándo preferiría regresión y por qué ninguno de los dos estimadores corrige un marco que excluye unidades difíciles de alcanzar.</p>
 </section>
 </section>
-<section id="ejercicios-numéricos" class="level3" data-number="2.11.2">
-<h3 data-number="2.11.2" class="anchored" data-anchor-id="ejercicios-numéricos"><span class="header-section-number">2.11.2</span> Ejercicios numéricos</h3>
+<section id="ejercicios-numéricos" class="level3" data-number="2.12.2">
+<h3 data-number="2.12.2" class="anchored" data-anchor-id="ejercicios-numéricos"><span class="header-section-number">2.12.2</span> Ejercicios numéricos</h3>
 <section id="ejercicio-n1.-media-y-total-bajo-mas" class="level4">
 <h4 class="anchored" data-anchor-id="ejercicio-n1.-media-y-total-bajo-mas">Ejercicio N1. Media y total bajo MAS</h4>
 <p>De una población de <span class="math inline">\(N=80\)</span> parcelas se selecciona un MAS sin reemplazo de <span class="math inline">\(n=10\)</span>. Las biomasas observadas, en kg por parcela, son</p>
@@ -2168,8 +2302,8 @@ M^2\left(1-\frac mM\right)\frac{s_t^2}{m}.
 </ol>
 </section>
 </section>
-<section id="ejercicios-guiados-en-r" class="level3" data-number="2.11.3">
-<h3 data-number="2.11.3" class="anchored" data-anchor-id="ejercicios-guiados-en-r"><span class="header-section-number">2.11.3</span> Ejercicios guiados en R</h3>
+<section id="ejercicios-guiados-en-r" class="level3" data-number="2.12.3">
+<h3 data-number="2.12.3" class="anchored" data-anchor-id="ejercicios-guiados-en-r"><span class="header-section-number">2.12.3</span> Ejercicios guiados en R</h3>
 <section id="ejercicio-r1.-precisión-y-tamaño-de-muestra-con-trees" class="level4">
 <h4 class="anchored" data-anchor-id="ejercicio-r1.-precisión-y-tamaño-de-muestra-con-trees">Ejercicio R1. Precisión y tamaño de muestra con <code>trees</code></h4>
 <p>Use los objetos <code>U</code>, <code>N</code> y <code>x_aux</code> creados en el capítulo. Con semilla 2210 y 1000 repeticiones, compare MAS y razón para <span class="math inline">\(n=6,10,15\)</span>.</p>
@@ -2256,12 +2390,15 @@ M^2\left(1-\frac mM\right)\frac{s_t^2}{m}.
 </section>
 </section>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="2.12">
-<h2 data-number="2.12" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">2.12</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">2.13</span> Actividad propuesta para el lector</h2>
 <p>Use el conjunto real <code>datasets::attitude</code> como población finita de 30 unidades y estime la media, el total, la proporción que supera un umbral previamente fijado y la DE de <code>rating</code>. Audite estructura, faltantes, duplicados, rangos y límites de procedencia; defina unidad, marco y estimandos; y compare un MAS, una estratificación previa por clases de <code>complaints</code>, y un sistemático sobre al menos dos órdenes. Use un auxiliar justificado para un estimador de razón o regresión. Documente las probabilidades y los pesos. Distinga la estimación de una varianza de la estimación de su raíz. Presente EE e intervalo cuando el diseño lo permita. Para una secuencia aislada, identifique qué información falta y evalúe la aproximación MAS frente a la enumeración de arranques. Repita selecciones sobre el marco observado para examinar sesgo, DE empírica, RMSE y cobertura; incluya al menos tres gráficas que expliquen selección, heterogeneidad e incertidumbre; y evalúe sensibilidad al tamaño de muestra, puntos de corte y orden. Finalmente, proponga cómo formar conglomerados y dos etapas si las 30 unidades pertenecieran a grupos naturales, indicando qué información adicional sería indispensable para ejecutar y analizar ese diseño.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods3" class="csl-entry" role="listitem">
+Brown, Jennifer. 2015. <span>«Adaptive Sampling Methods»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
 <div id="ref-condit2002beta" class="csl-entry" role="listitem">
 Condit, Richard, Nigel Pitman, Egbert G. Leigh, et&nbsp;al. 2002. <span>«Beta-Diversity in Tropical Forest Trees»</span>. <em>Science</em> 295 (5555): 666-69. <a href="https://doi.org/10.1126/science.1066854">https://doi.org/10.1126/science.1066854</a>.
 </div>
@@ -2271,8 +2408,8 @@ Harms, Kyle E., Richard Condit, Stephen P. Hubbell, y Robin B. Foster. 2001. <sp
 <div id="ref-lohr2022sampling" class="csl-entry" role="listitem">
 Lohr, Sharon L. 2022. <em>Sampling: Design and Analysis</em>. 3.ª ed. CRC Press. <a href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a>.
 </div>
-<div id="ref-manly2015ecological" class="csl-entry" role="listitem">
-Manly, Bryan F. J., y Jorge A. Navarro Alberto. 2015. <em>Introduction to Ecological Sampling</em>. Chapman; Hall/CRC.
+<div id="ref-ecoMethods2" class="csl-entry" role="listitem">
+Manly, Bryan. 2015. <span>«Standard Sampling Methods and Analyses»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-oksanen2024vegan" class="csl-entry" role="listitem">
 Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>vegan: Community Ecology Package</em>. <a href="https://CRAN.R-project.org/package=vegan">https://CRAN.R-project.org/package=vegan</a>.

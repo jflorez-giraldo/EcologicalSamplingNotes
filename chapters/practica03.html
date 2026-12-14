@@ -62,7 +62,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -448,7 +467,8 @@ window.Quarto = {
   <li><a href="#laboratorio-espacial.-dependencia-entre-parcelas-contiguas" id="toc-laboratorio-espacial.-dependencia-entre-parcelas-contiguas" class="nav-link" data-scroll-target="#laboratorio-espacial.-dependencia-entre-parcelas-contiguas"><span class="header-section-number">19.6</span> Laboratorio espacial. Dependencia entre parcelas contiguas</a></li>
   <li><a href="#bloque-4.-cobertura-por-intercepción-transectos-y-puntos" id="toc-bloque-4.-cobertura-por-intercepción-transectos-y-puntos" class="nav-link" data-scroll-target="#bloque-4.-cobertura-por-intercepción-transectos-y-puntos"><span class="header-section-number">19.7</span> Bloque 4. Cobertura por intercepción: transectos y puntos</a></li>
   <li><a href="#bloque-5.-diseños-y-origen-de-la-cuadrícula" id="toc-bloque-5.-diseños-y-origen-de-la-cuadrícula" class="nav-link" data-scroll-target="#bloque-5.-diseños-y-origen-de-la-cuadrícula"><span class="header-section-number">19.8</span> Bloque 5. Diseños y origen de la cuadrícula</a></li>
-  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">19.9</span> Síntesis y comprobación</a></li>
+  <li><a href="#del-mapa-de-redes-a-la-búsqueda-de-vecinos" id="toc-del-mapa-de-redes-a-la-búsqueda-de-vecinos" class="nav-link" data-scroll-target="#del-mapa-de-redes-a-la-búsqueda-de-vecinos"><span class="header-section-number">19.9</span> Del mapa de redes a la búsqueda de vecinos</a></li>
+  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">19.10</span> Síntesis y comprobación</a></li>
   </ul>
 </nav>
     </div>
@@ -513,7 +533,7 @@ window.Quarto = {
 <section id="presentación" class="level2" data-number="19.1">
 <h2 data-number="19.1" class="anchored" data-anchor-id="presentación"><span class="header-section-number">19.1</span> Presentación</h2>
 <p>Esta práctica trabaja con el censo de árboles de Barro Colorado (<code>vegan::BCI</code> y <code>vegan::BCI.env</code>), las mismas 50 hectáreas del capítulo de parcelas, y con una pequeña red simulada de transectos para ejercitar la cobertura por intercepción (el censo no contiene longitudes de línea). El documento es autocontenido: construye todos los objetos que necesita, por lo que se resuelve en una sesión nueva de R sin depender del resto del capítulo.</p>
-<p><strong>Materiales.</strong> El núcleo requiere <code>vegan</code>. La extensión espacial utiliza <code>sf</code>, <code>spdep</code>.</p>
+<p><strong>Materiales.</strong> El núcleo requiere <code>vegan</code>. La extensión espacial utiliza <code>sf</code> y <code>spdep</code>. Para el ejercicio de distancias se necesita <code>spatstat.data</code>.</p>
 <p><strong>Cómo trabajar.</strong> La práctica es de construcción guiada: el código de cada bloque está incompleto. Los huecos están marcados con <code># COMPLETAR</code> y, en el texto, con <code>____</code> dentro del código. Debe reemplazarlos por la expresión correcta, ejecutar el bloque y comprobar contra el cuadro de comprobación (colapsado, al final). Después trace las gráficas pedidas (escríbalas usted mismo), responda las preguntas de análisis y resuelva la tarea de exploración de cada bloque, que exige modificar y volver a ejecutar. En la entrega incluya el código completado, las gráficas y las respuestas.</p>
 <p><strong>Convención del texto.</strong> Se usa <code>#&gt;</code> para la salida de R. Las semillas están fijadas para que sus resultados coincidan con la comprobación. Recuerde, de la teoría, tres advertencias que volverán aquí: el soporte forma parte del estimando, la frecuencia depende de la unidad de muestreo y la réplica es la unidad con probabilidad de inclusión (la parcela o el transecto), no cada individuo ni cada metro.</p>
 </section>
@@ -893,22 +913,39 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: Swamp (semilla 3408) y OldHigh (semilla 3411) como en el bloque.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="síntesis-y-comprobación" class="level2" data-number="19.9">
-<h2 data-number="19.9" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">19.9</span> Síntesis y comprobación</h2>
+<section id="del-mapa-de-redes-a-la-búsqueda-de-vecinos" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="del-mapa-de-redes-a-la-búsqueda-de-vecinos"><span class="header-section-number">19.9</span> Del mapa de redes a la búsqueda de vecinos</h2>
+<p>Para comprobar el protocolo de P2, reproduzca con la semilla 3401 el sorteo de 15 hectáreas. Marque por separado las redes positivas contactadas y las hectáreas negativas del borde. Señale una situación en la que detener el recorrido al llegar al límite de visitas dejaría incompleta una red. Justifique qué cambiaría en las probabilidades de inclusión.</p>
+<p><strong>Extensión optativa con posiciones individuales.</strong> Use <code>spatstat.data::lansing</code> para los tres tipos de roble. La escala es el cuadrado unidad. Sorteando un origen dentro de cada celda de una malla de cinco por cinco con semilla 603, obtenga el árbol más próximo y luego el vecino admisible en el semiplano opuesto <span class="citation" data-cites="ecoMethods6">(<a href="../references.html#ref-ecoMethods6" role="doc-biblioref">Alberto 2015</a>)</span>. Conserve todos los puntos de búsqueda aunque deba marcar algunos como incompletos.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR. No sustituya las coordenadas de árboles por centros de hectárea.</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(lansing,<span class="at">package=</span><span class="st">"spatstat.data"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>arboles <span class="ot">&lt;-</span> <span class="fu">cbind</span>(lansing<span class="sc">$</span>x,lansing<span class="sc">$</span>y)[<span class="fu">grepl</span>(<span class="st">"oak$"</span>,lansing<span class="sc">$</span>marks),]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">603</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> (<span class="fu">as.matrix</span>(<span class="fu">expand.grid</span>(<span class="at">x=</span><span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>,<span class="at">y=</span><span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>))<span class="sc">+</span><span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="dv">50</span>),<span class="dv">25</span>,<span class="dv">2</span>))<span class="sc">/</span><span class="dv">5</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>medir <span class="ot">&lt;-</span> <span class="cf">function</span>(origen,arboles) {</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  ____</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>distancias <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(P,<span class="dv">1</span>,medir,<span class="at">arboles=</span>arboles))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Entregue una figura que permita verificar el ángulo y el borde de al menos una búsqueda. Compare la estimación con el censo de robles. En una frase por método, indique qué observación entra al numerador y qué superficie o esfuerzo entra al denominador de intercepción puntual, transecto de puntos y T-square. Concluya cuál permitiría estimar cobertura de vegetación baja.</p>
+</section>
+<section id="síntesis-y-comprobación" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">19.10</span> Síntesis y comprobación</h2>
 <p>Reúna el RMSE de los tres diseños con 12 hectáreas desde los objetos del bloque 5, sin escribir números, y compare la variación entre unidades según el soporte del bloque 3.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: tabla de RMSE desde metricas_disenos y tabla de soporte desde escala.</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>tabla_disenos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">diseno =</span> <span class="fu">c</span>(<span class="st">"MAS (12 ha)"</span>, <span class="st">"Estrat. OldLow"</span>, <span class="st">"Estrat. Young"</span>),</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">RMSE =</span> metricas_disenos[, ____])   <span class="co"># "RMSE"</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>tabla_disenos</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>tabla_soporte <span class="ot">&lt;-</span> escala[<span class="fu">c</span>(____, ____, ____, ____)]   <span class="co"># geometria, unidades, var_densidad, frecuencia_focal</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>tabla_soporte</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">setNames</span>(____, ____),        <span class="co"># RMSE por diseño y sus nombres</span></span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#90a955"</span>, <span class="st">"#386641"</span>),</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"RMSE de la densidad (tallos/ha)"</span>, <span class="at">las =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: tabla de RMSE desde metricas_disenos y tabla de soporte desde escala.</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>tabla_disenos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">diseno =</span> <span class="fu">c</span>(<span class="st">"MAS (12 ha)"</span>, <span class="st">"Estrat. OldLow"</span>, <span class="st">"Estrat. Young"</span>),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">RMSE =</span> metricas_disenos[, ____])   <span class="co"># "RMSE"</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>tabla_disenos</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>tabla_soporte <span class="ot">&lt;-</span> escala[<span class="fu">c</span>(____, ____, ____, ____)]   <span class="co"># geometria, unidades, var_densidad, frecuencia_focal</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>tabla_soporte</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">setNames</span>(____, ____),        <span class="co"># RMSE por diseño y sus nombres</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#90a955"</span>, <span class="st">"#386641"</span>),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"RMSE de la densidad (tallos/ha)"</span>, <span class="at">las =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Conclusión.</strong> Escriba tres o cuatro frases que ordenen los diseños por precisión, expliquen qué estructura del marco aprovecha cada ganancia (o cuándo no la hay) y relacionen la escala del soporte con la varianza y la frecuencia. Recuerde los límites: dos estratificaciones y un origen entre muchos, sobre un censo de 50 hectáreas que no es una muestra probabilística de los bosques tropicales.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
@@ -934,6 +971,11 @@ window.Quarto = {
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods6" class="csl-entry" role="listitem">
+Alberto, Jorge A. Navarro. 2015. <span>«Plotless Sampling»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

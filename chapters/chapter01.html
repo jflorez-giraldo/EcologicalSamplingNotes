@@ -472,8 +472,12 @@ window.Quarto = {
   <li><a href="#evaluación-del-diseño-y-diagnóstico-del-intervalo" id="toc-evaluación-del-diseño-y-diagnóstico-del-intervalo" class="nav-link" data-scroll-target="#evaluación-del-diseño-y-diagnóstico-del-intervalo"><span class="header-section-number">1.5.5</span> Evaluación del diseño y diagnóstico del intervalo</a></li>
   <li><a href="#sensibilidad-a-selección-y-esfuerzo" id="toc-sensibilidad-a-selección-y-esfuerzo" class="nav-link" data-scroll-target="#sensibilidad-a-selección-y-esfuerzo"><span class="header-section-number">1.5.6</span> Sensibilidad a selección y esfuerzo</a></li>
   </ul></li>
-  <li><a href="#interpretación-y-reproducibilidad" id="toc-interpretación-y-reproducibilidad" class="nav-link" data-scroll-target="#interpretación-y-reproducibilidad"><span class="header-section-number">1.6</span> Interpretación y reproducibilidad</a></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">1.7</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#del-archivo-completo-a-un-bosque-que-solo-observamos-en-parte" id="toc-del-archivo-completo-a-un-bosque-que-solo-observamos-en-parte" class="nav-link" data-scroll-target="#del-archivo-completo-a-un-bosque-que-solo-observamos-en-parte"><span class="header-section-number">1.6</span> Del archivo completo a un bosque que solo observamos en parte</a>
+  <ul class="collapse">
+  <li><a href="#dos-probabilidades-que-conviene-mantener-separadas" id="toc-dos-probabilidades-que-conviene-mantener-separadas" class="nav-link" data-scroll-target="#dos-probabilidades-que-conviene-mantener-separadas"><span class="header-section-number">1.6.1</span> Dos probabilidades que conviene mantener separadas</a></li>
+  </ul></li>
+  <li><a href="#interpretación-y-reproducibilidad" id="toc-interpretación-y-reproducibilidad" class="nav-link" data-scroll-target="#interpretación-y-reproducibilidad"><span class="header-section-number">1.7</span> Interpretación y reproducibilidad</a></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">1.8</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -537,7 +541,7 @@ window.Quarto = {
 <p>Este capítulo abre el libro con la decisión que condiciona todas las demás: qué población, qué unidad y qué cantidad se quieren estimar. El orden es deliberado. Primero se separan población objetivo, marco y unidad; después se introduce la probabilidad de inclusión y el estimador de Horvitz–Thompson; finalmente se usa <code>iris</code> como población finita para mostrar qué puede y qué no puede aprenderse de un archivo histórico. El objetivo no es memorizar fórmulas, sino adquirir un hábito: antes de calcular, explicitar el estimando y el mecanismo que produjo los datos. Ese hábito se repetirá en cada capítulo, con unidades, escalas y modelos distintos.</p>
 <section id="diseñar-antes-de-observar" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="diseñar-antes-de-observar"><span class="header-section-number">1.1</span> Diseñar antes de observar</h2>
-<p>Una investigación ecológica comienza por decidir <strong>qué cantidad</strong>, <strong>en qué población</strong>, <strong>durante qué período</strong> y <strong>con qué unidad</strong> se quiere estimar. El diseño conecta pregunta, marco, selección, medición y análisis. Un intervalo estrecho no compensa una población mal delimitada ni una medición que responde a otra pregunta <span class="citation" data-cites="sutherland2006census manly2015ecological">(<a href="../references.html#ref-sutherland2006census" role="doc-biblioref">Sutherland 2006</a>; <a href="../references.html#ref-manly2015ecological" role="doc-biblioref">Manly y Navarro Alberto 2015</a>)</span>.</p>
+<p>Una investigación ecológica comienza por decidir <strong>qué cantidad</strong>, <strong>en qué población</strong>, <strong>durante qué período</strong> y <strong>con qué unidad</strong> se quiere estimar. El diseño conecta pregunta, marco, selección, medición y análisis. Un intervalo estrecho no compensa una población mal delimitada ni una medición que responde a otra pregunta <span class="citation" data-cites="sutherland2006census ecoMethods1">(<a href="../references.html#ref-sutherland2006census" role="doc-biblioref">Sutherland 2006</a>; <a href="../references.html#ref-ecoMethods1" role="doc-biblioref">Manly y Alberto 2015</a>)</span>.</p>
 <p>Una declaración operativa útil tiene esta forma:</p>
 <blockquote class="blockquote">
 <p>Estimar el parámetro de una variable en unidades elegibles, durante un período y dentro de una extensión definidos, mediante un procedimiento de selección y un protocolo de medición documentados.</p>
@@ -829,8 +833,24 @@ MSE(\widehat\theta)=V(\widehat\theta)+
 <p>El bloque contiguo es sensible al orden histórico por especie y no tiene la protección del MAS. Aumentar <span class="math inline">\(n\)</span> reduce incertidumbre, con ganancias marginales decrecientes. Ninguna de las dos sensibilidades resuelve la falta de sitio, fecha, sexo, etapa vital o marco de selección original.</p>
 </section>
 </section>
-<section id="interpretación-y-reproducibilidad" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="interpretación-y-reproducibilidad"><span class="header-section-number">1.6</span> Interpretación y reproducibilidad</h2>
+<section id="del-archivo-completo-a-un-bosque-que-solo-observamos-en-parte" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="del-archivo-completo-a-un-bosque-que-solo-observamos-en-parte"><span class="header-section-number">1.6</span> Del archivo completo a un bosque que solo observamos en parte</h2>
+<p>En <code>iris</code>, una vez elegida una fila conocemos su longitud. Traslademos esa regla a una hectárea de Barro Colorado. ¿En qué momento podemos afirmar que conocemos el número de árboles que hay en ella? Delimitar la hectárea resuelve qué superficie se inspecciona. Todavía necesitamos fijar el diámetro mínimo, decidir si dos tallos unidos cuentan por separado y garantizar que dos brigadas apliquen la misma regla en el borde. El protocolo determina la variable que acabaremos sumando <span class="citation" data-cites="ecoMethods1">(<a href="../references.html#ref-ecoMethods1" role="doc-biblioref">Manly y Alberto 2015</a>)</span>.</p>
+<p>El censo que estudiaremos registra tallos de al menos 10 cm de diámetro a la altura del pecho. Una parcela del marco, un tallo que satisface el umbral y un registro de especie son tres objetos distintos. Si preguntamos por todos los árboles jóvenes, ni siquiera inspeccionar las 50 hectáreas de ese archivo recuperará los tallos excluidos por definición.</p>
+<section id="dos-probabilidades-que-conviene-mantener-separadas" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="dos-probabilidades-que-conviene-mantener-separadas"><span class="header-section-number">1.6.1</span> Dos probabilidades que conviene mantener separadas</h3>
+<p>Sea <span class="math inline">\(I_i\)</span> el indicador de selección de la parcela y <span class="math inline">\(D_{ij}\)</span> el de registro del tallo elegible <span class="math inline">\(j\)</span> cuando se visita <span class="math inline">\(i\)</span>. Si hay <span class="math inline">\(Y_i\)</span> tallos elegibles y no hay falsos positivos, el conteo observado es <span class="math inline">\(C_i=\sum_{j=1}^{Y_i}D_{ij}\)</span>. Escribamos <span class="math inline">\(p_{ij}=P(D_{ij}=1\mid I_i=1)\)</span>. Por esperanza iterada,</p>
+<p><span class="math display">\[
+E\left(\sum_i\frac{I_i C_i}{\pi_i}\right)
+=\sum_i\sum_{j=1}^{Y_i}p_{ij}.
+\]</span></p>
+<p>La cancelación de <span class="math inline">\(\pi_i\)</span> deja intactas las probabilidades de detección. No necesitamos independencia entre tallos para esta igualdad. Sí la necesitaríamos, o tendríamos que modelar su dependencia, para ciertas fórmulas de varianza. Si todos los <span class="math inline">\(p_{ij}\)</span> fueran iguales a uno, recuperaríamos el total objetivo. Si fueran menores en vegetación densa, una comparación entre hábitats mezclaría diferencias biológicas y de visibilidad.</p>
+<p>Con animales móviles aparece una etapa adicional. Un ave puede usar el sitio durante la temporada y estar fuera del radio de escucha durante la visita. Si la detección exige disponibilidad, su probabilidad se factoriza en disponibilidad y registro condicionado a estar disponible. Una única visita rara vez permite separar ambos componentes.</p>
+<p><strong>Decisión de campo.</strong> Antes de aumentar el número de parcelas, diga qué error pretende reducir. Si faltan áreas del marco, revise la cobertura. Si dos brigadas discrepan sobre los mismos tallos, programe una verificación independiente. Si la dispersión entre parcelas domina y el protocolo es comparable, entonces resulta informativo aumentar la muestra o estratificar. Esta distinción acompañará las comparaciones de diseño del capítulo siguiente.</p>
+</section>
+</section>
+<section id="interpretación-y-reproducibilidad" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="interpretación-y-reproducibilidad"><span class="header-section-number">1.7</span> Interpretación y reproducibilidad</h2>
 <p>La estimación principal caracteriza exclusivamente los 150 registros. Las diferencias por especie y el modelo ayudan a entender heterogeneidad, pero no convierten el archivo en una muestra de poblaciones silvestres. Una conclusión reproducible debe conservar semilla, versión de R, definición de variables, identificadores seleccionados y reglas de exclusión.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
@@ -892,8 +912,8 @@ MSE(\widehat\theta)=V(\widehat\theta)+
 </div>
 <p><strong>Hacia el siguiente paso.</strong> Si este capítulo mostró cómo estimar una media y cómo evaluar su incertidumbre para un mecanismo de selección dado, el siguiente problema es comparar mecanismos: aleatorio simple, estratificado, sistemático, PPS o por conglomerados. La pregunta deja de ser solo «¿cuánto vale el parámetro?» y pasa a ser «¿qué diseño produce una estimación más precisa y defendible para esta población?». Esa comparación exige repetir la selección, que es el tema del capítulo de diseños probabilísticos.</p>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="1.7">
-<h2 data-number="1.7" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">1.7</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">1.8</span> Actividad propuesta para el lector</h2>
 <p><strong>Primera entrega.</strong> Considere los 60 registros de <code>datasets::ToothGrowth</code> como marco. Audite las combinaciones de suplemento y dosis, documente las unidades de la respuesta y estime la media de <code>len</code> mediante MAS con corrección finita. Compare el intervalo con la media conocida. ¿Por qué los diez registros por combinación del archivo no garantizan balance en la muestra?</p>
 <p><strong>Después de estudiar los diseños probabilísticos.</strong> Fije el mismo esfuerzo y estratifique por suplemento. Compare cobertura y RMSE al repetir las dos selecciones. Explique qué heterogeneidad quedaría dentro de cada estrato por efecto de la dosis. Distinga la incertidumbre del nuevo sorteo de la que correspondería a replicar el experimento original.</p>
 
@@ -902,8 +922,8 @@ MSE(\widehat\theta)=V(\widehat\theta)+
 <div id="ref-lohr2022sampling" class="csl-entry" role="listitem">
 Lohr, Sharon L. 2022. <em>Sampling: Design and Analysis</em>. 3.ª ed. CRC Press. <a href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a>.
 </div>
-<div id="ref-manly2015ecological" class="csl-entry" role="listitem">
-Manly, Bryan F. J., y Jorge A. Navarro Alberto. 2015. <em>Introduction to Ecological Sampling</em>. Chapman; Hall/CRC.
+<div id="ref-ecoMethods1" class="csl-entry" role="listitem">
+Manly, Bryan, y Jorge A. Navarro Alberto. 2015. <span>«Introduction»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-sutherland2006census" class="csl-entry" role="listitem">
 Sutherland, William J., ed. 2006. <em>Ecological Census Techniques: A Handbook</em>. 2.ª ed. Cambridge University Press.

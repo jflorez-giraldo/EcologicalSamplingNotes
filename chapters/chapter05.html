@@ -478,8 +478,9 @@ window.Quarto = {
   <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación"><span class="header-section-number">6.5.7</span> Interpretación</a></li>
   </ul></li>
   <li><a href="#errores-frecuentes" id="toc-errores-frecuentes" class="nav-link" data-scroll-target="#errores-frecuentes"><span class="header-section-number">6.6</span> Errores frecuentes</a></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">6.7</span> Síntesis</a></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">6.8</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#cómo-decidir-qué-protocolo-merece-un-piloto" id="toc-cómo-decidir-qué-protocolo-merece-un-piloto" class="nav-link" data-scroll-target="#cómo-decidir-qué-protocolo-merece-un-piloto"><span class="header-section-number">6.7</span> Cómo decidir qué protocolo merece un piloto</a></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">6.8</span> Síntesis</a></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">6.9</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -557,7 +558,7 @@ window.Quarto = {
 \widehat T=M\bar y,
 \]</span></p>
 <p>con incertidumbre basada en la variación entre unidades y corrección por población finita cuando la fracción muestreada no es despreciable <span class="citation" data-cites="lohr2022sampling">(<a href="../references.html#ref-lohr2022sampling" role="doc-biblioref">Lohr 2022</a>)</span>. En un diseño estratificado, cada hábitat se expande con su propio tamaño y probabilidad de inclusión. Elegir sitios por accesibilidad impide esa interpretación de diseño.</p>
-<p>Los conteos por puntos estandarizan radio y duración; los transectos estandarizan longitud y ancho. Si el área efectiva no es conocida, el resultado es un índice. El muestreo por distancias añade distancias perpendiculares o radiales para modelar la disminución de detección, pero necesita medición correcta, ubicación inicial, independencia y detección cierta en la línea o punto según el diseño <span class="citation" data-cites="sutherland2006census manly2015ecological">(<a href="../references.html#ref-sutherland2006census" role="doc-biblioref">Sutherland 2006</a>; <a href="../references.html#ref-manly2015ecological" role="doc-biblioref">Manly y Navarro Alberto 2015</a>)</span>.</p>
+<p>Los conteos por puntos estandarizan radio y duración; los transectos estandarizan longitud y ancho. Si el área efectiva no es conocida, el resultado es un índice. El muestreo por distancias añade distancias perpendiculares o radiales para modelar la disminución de detección, pero necesita medición correcta, ubicación inicial, independencia y detección cierta en la línea o punto según el diseño <span class="citation" data-cites="sutherland2006census ecoMethods1">(<a href="../references.html#ref-sutherland2006census" role="doc-biblioref">Sutherland 2006</a>; <a href="../references.html#ref-ecoMethods1" role="doc-biblioref">Manly y Alberto 2015</a>)</span>.</p>
 </section>
 <section id="capturas-señales-y-cámaras" class="level3" data-number="6.2.2">
 <h3 data-number="6.2.2" class="anchored" data-anchor-id="capturas-señales-y-cámaras"><span class="header-section-number">6.2.2</span> Capturas, señales y cámaras</h3>
@@ -783,13 +784,69 @@ R=100\frac{\sum_i C_i}{\sum_i E_i},
 <li>generalizar desde sitios accesibles como si fueran probabilísticos.</li>
 </ul>
 </section>
-<section id="síntesis" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">6.7</span> Síntesis</h2>
+<section id="cómo-decidir-qué-protocolo-merece-un-piloto" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="cómo-decidir-qué-protocolo-merece-un-piloto"><span class="header-section-number">6.7</span> Cómo decidir qué protocolo merece un piloto</h2>
+<p>Pida a la brigada que describa qué dos registros podría reconocer como procedentes de la misma unidad. La respuesta descarta métodos antes de que intervenga el software. En el caso de las cámaras, almacenar hora y estación permite medir actividad. Un rasgo individual persistente y verificable abriría la posibilidad de estudiar reencuentros. Una fotografía adicional del mismo animal sin esa identificación solo modifica la serie de eventos.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidencia disponible</th>
+<th>Parámetro defendible y método candidato</th>
+<th>Comprobación de campo decisiva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tallos inmóviles y área conocida</td>
+<td>Densidad en parcelas</td>
+<td>Regla de inclusión y doble conteo en bordes</td>
+</tr>
+<tr class="even">
+<td>Localización de individuos desde puntos elegidos</td>
+<td>Densidad por búsquedas de distancia</td>
+<td>Visibilidad de los vecinos y límites de la ventana</td>
+</tr>
+<tr class="odd">
+<td>Encuentros durante recorridos</td>
+<td>Densidad mediante transectos</td>
+<td>Posición inicial, ancho y detección en el origen</td>
+</tr>
+<tr class="even">
+<td>Identidad persistente</td>
+<td>Abundancia cerrada o supervivencia aparente</td>
+<td>Pérdida de marcas, mezcla y duración</td>
+</tr>
+<tr class="odd">
+<td>Detecciones repetidas por sitio</td>
+<td>Probabilidad de uso</td>
+<td>Cierre dentro de temporada y falsas detecciones</td>
+</tr>
+<tr class="even">
+<td>Retiro documentado de individuos</td>
+<td>Abundancia inicial por remoción</td>
+<td>Entradas, esfuerzo y agotamiento</td>
+</tr>
+<tr class="odd">
+<td>Presencias concentradas en manchas</td>
+<td>Total por redes adaptativas</td>
+<td>Expansión completa y costo de acceder al borde</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión con las cámaras.</strong> Vuelva a B2 y proponga dos explicaciones de su influencia, una vinculada a la posición del equipo y otra a los recorridos repetidos de un individuo. Para la primera haría falta auditar el ángulo, el sendero y la superficie visible. Para la segunda se necesitan rasgos que permitan vincular eventos. Mover una cámara tras encontrar actividad alta cambiaría simultáneamente la selección y el proceso de observación. Registrar ese cambio resulta esencial para distinguir una intervención de una simple comparación.</p>
+</section>
+<section id="síntesis" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">6.8</span> Síntesis</h2>
 <p>El método se elige después de definir organismo, hábitat, escala y estimando. Los conteos completos necesitan cobertura y reglas contra duplicación; parcelas, puntos y transectos necesitan un marco de selección; señales y dispositivos necesitan esfuerzo y un modelo explícito de lo que representa un evento. En organismos sésiles, densidad, frecuencia y cobertura responden preguntas distintas. La incertidumbre debe usar la unidad de muestreo real y toda conclusión debe separar el proceso ecológico del proceso de observación.</p>
 <p><strong>Hacia el siguiente paso.</strong> Este capítulo describió y comparó unidades sin asignar condiciones: el investigador observa lo que el sistema ofrece. El siguiente capítulo da el salto a la intervención y a la comparación causal. Allí la pregunta ya no es solo cuánto hay o a qué tasa ocurre, sino qué cambia cuando una condición se asigna deliberadamente. Esa transición exige distinguir selección de asignación, y es la puerta de entrada a los ensayos y a los sesgos que estudia la unidad siguiente.</p>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">6.8</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">6.9</span> Actividad propuesta para el lector</h2>
 <p>Use solo las estaciones cuyo identificador comienza por <code>A</code> en <code>Distance::DuikerCameraTraps</code>, un subconjunto diferente del análisis principal. Reconstruya eventos y cámara-días desde las filas originales; verifique ceros, duplicados y unidades; estime la tasa agregada por 100 cámara-días y un intervalo por bootstrap de estaciones. Compare la tasa con las estaciones <code>C</code>, examine la sensibilidad a la cámara de menor esfuerzo y explique por qué la diferencia no demuestra una diferencia de abundancia entre zonas. Proponga dos metadatos de hábitat y una regla de independencia temporal que mejorarían una campaña futura.</p>
 
 
@@ -803,8 +860,8 @@ Henderson, Peter A., y T. R. E. Southwood. 2016. <em>Ecological Methods</em>. 4.
 <div id="ref-lohr2022sampling" class="csl-entry" role="listitem">
 Lohr, Sharon L. 2022. <em>Sampling: Design and Analysis</em>. 3.ª ed. CRC Press. <a href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a>.
 </div>
-<div id="ref-manly2015ecological" class="csl-entry" role="listitem">
-Manly, Bryan F. J., y Jorge A. Navarro Alberto. 2015. <em>Introduction to Ecological Sampling</em>. Chapman; Hall/CRC.
+<div id="ref-ecoMethods1" class="csl-entry" role="listitem">
+Manly, Bryan, y Jorge A. Navarro Alberto. 2015. <span>«Introduction»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-miller2019distance" class="csl-entry" role="listitem">
 Miller, David L., Eric Rexstad, Len Thomas, Laura Marshall, y Jeffrey L. Laake. 2019. <span>«Distance Sampling in R»</span>. <em>Journal of Statistical Software</em> 89 (1): 1-28. <a href="https://doi.org/10.18637/jss.v089.i01">https://doi.org/10.18637/jss.v089.i01</a>.

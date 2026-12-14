@@ -62,7 +62,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -448,7 +467,8 @@ window.Quarto = {
   <li><a href="#bloque-4.-conglomerados-orientación-de-las-unidades-primarias" id="toc-bloque-4.-conglomerados-orientación-de-las-unidades-primarias" class="nav-link" data-scroll-target="#bloque-4.-conglomerados-orientación-de-las-unidades-primarias"><span class="header-section-number">18.6</span> Bloque 4. Conglomerados: orientación de las unidades primarias</a></li>
   <li><a href="#laboratorio-espacial.-cobertura-espacial-y-precisión-a-esfuerzo-fijo" id="toc-laboratorio-espacial.-cobertura-espacial-y-precisión-a-esfuerzo-fijo" class="nav-link" data-scroll-target="#laboratorio-espacial.-cobertura-espacial-y-precisión-a-esfuerzo-fijo"><span class="header-section-number">18.7</span> Laboratorio espacial. Cobertura espacial y precisión a esfuerzo fijo</a></li>
   <li><a href="#bloque-5.-auxiliar-razón-frente-a-regresión" id="toc-bloque-5.-auxiliar-razón-frente-a-regresión" class="nav-link" data-scroll-target="#bloque-5.-auxiliar-razón-frente-a-regresión"><span class="header-section-number">18.8</span> Bloque 5. Auxiliar: razón frente a regresión</a></li>
-  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">18.9</span> Síntesis y comprobación</a></li>
+  <li><a href="#trabajo-conjunto-con-p3-el-presupuesto-de-una-búsqueda-adaptativa" id="toc-trabajo-conjunto-con-p3-el-presupuesto-de-una-búsqueda-adaptativa" class="nav-link" data-scroll-target="#trabajo-conjunto-con-p3-el-presupuesto-de-una-búsqueda-adaptativa"><span class="header-section-number">18.9</span> Trabajo conjunto con P3 · El presupuesto de una búsqueda adaptativa</a></li>
+  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">18.10</span> Síntesis y comprobación</a></li>
   </ul>
 </nav>
     </div>
@@ -948,28 +968,46 @@ window.Quarto = {
 </ol>
 <p><strong>Tarea de exploración.</strong> Repita el bloque usando como auxiliar solo el diámetro (<code>x_G = Girth</code>) y compare el RMSE con el del auxiliar completo <code>x_aux</code>. ¿Qué le dice la diferencia sobre la calidad del auxiliar?</p>
 </section>
-<section id="síntesis-y-comprobación" class="level2" data-number="18.9">
-<h2 data-number="18.9" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">18.9</span> Síntesis y comprobación</h2>
+<section id="trabajo-conjunto-con-p3-el-presupuesto-de-una-búsqueda-adaptativa" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="trabajo-conjunto-con-p3-el-presupuesto-de-una-búsqueda-adaptativa"><span class="header-section-number">18.9</span> Trabajo conjunto con P3 · El presupuesto de una búsqueda adaptativa</h2>
+<p>En las 50 hectáreas de Barro Colorado busque <em>Miconia argentea</em>. Antes de ejecutar, escriba la regla de expansión con vecindad por lado, presencia como umbral y visita única por hectárea. Fije el estimando como fracción de hectáreas positivas. Compare el costo esperado de la búsqueda con un límite operativo de 40 visitas. El marco completo se utiliza para evaluar el procedimiento después de fijar las reglas <span class="citation" data-cites="ecoMethods3">(<a href="../references.html#ref-ecoMethods3" role="doc-biblioref">Brown 2015</a>)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR. El censo se carga aquí para que el ejercicio sea autónomo.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(BCI, BCI.env, <span class="at">package=</span><span class="st">"vegan"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>positivo <span class="ot">&lt;-</span> BCI[,<span class="st">"Miconia.argentea"</span>] <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>vecinos <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(BCI.env[<span class="fu">c</span>(<span class="st">"UTM.EW"</span>,<span class="st">"UTM.NS"</span>)])) <span class="sc">==</span> <span class="dv">100</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3401</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>inicial <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="dv">50</span>,<span class="dv">15</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>expandir_red <span class="ot">&lt;-</span> <span class="cf">function</span>(inicio, positivo, vecinos) {</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  ____</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>visitadas <span class="ot">&lt;-</span> <span class="fu">expandir_red</span>(inicial,positivo,vecinos)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(visitadas),<span class="fu">all</span>(inicial <span class="sc">%in%</span> visitadas))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Registre el número de nuevas visitas en cada ola. Compruebe que, si repite la expansión desde el conjunto final, no se incorporan más unidades. Presente por separado la fracción inicial, la fracción de las unidades visitadas y el estimador que pondera las redes. Compare con un MAS de costo esperado equivalente y reporte error Monte Carlo y probabilidad de exceder el límite. Si los costos de desplazamiento son desconocidos, precise el alcance de la comparación. Lleve a P3 el protocolo y el mapa de unidades activas y de borde.</p>
+</section>
+<section id="síntesis-y-comprobación" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">18.10</span> Síntesis y comprobación</h2>
 <p>Reúna los RMSE de los métodos evaluados sobre <code>trees</code> (el mismo estimando: el total de volumen), calculándolos desde los objetos de los bloques anteriores, sin escribir números.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: ensamble la tabla desde metricas_estrat, sensibilidad y rep_r5.</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>rmse_r5 <span class="ot">&lt;-</span> <span class="fu">apply</span>(rep_r5, <span class="dv">2</span>, <span class="cf">function</span>(x) <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> verdad_arboles[<span class="st">"total"</span>])<span class="sc">^</span><span class="dv">2</span>)))</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>tabla_sintesis <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">metodo =</span> <span class="fu">c</span>(<span class="st">"MAS"</span>, <span class="st">"Proporcional"</span>, <span class="st">"Neyman"</span>,</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Sistemático (diámetro)"</span>, <span class="st">"Sistemático (volumen)"</span>,</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Sistemático (aleatorio)"</span>, <span class="st">"Razón"</span>, <span class="st">"Regresión"</span>),</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">RMSE =</span> <span class="fu">c</span>(metricas_estrat[<span class="st">"MAS"</span>, <span class="st">"RMSE"</span>],</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>           metricas_estrat[____, <span class="st">"RMSE"</span>],</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>           metricas_estrat[____, <span class="st">"RMSE"</span>],</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>           sensibilidad[____, <span class="st">"RMSE"</span>],</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>           sensibilidad[____, <span class="st">"RMSE"</span>],</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>           sensibilidad[____, <span class="st">"RMSE"</span>],</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>           rmse_r5[____], rmse_r5[____]))</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>tabla_sintesis</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">setNames</span>(tabla_sintesis<span class="sc">$</span>RMSE, tabla_sintesis<span class="sc">$</span>metodo),</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.names =</span> <span class="fl">0.8</span>, <span class="at">col =</span> <span class="st">"#386641"</span>,</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"RMSE del total de volumen"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR: ensamble la tabla desde metricas_estrat, sensibilidad y rep_r5.</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>rmse_r5 <span class="ot">&lt;-</span> <span class="fu">apply</span>(rep_r5, <span class="dv">2</span>, <span class="cf">function</span>(x) <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> verdad_arboles[<span class="st">"total"</span>])<span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>tabla_sintesis <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">metodo =</span> <span class="fu">c</span>(<span class="st">"MAS"</span>, <span class="st">"Proporcional"</span>, <span class="st">"Neyman"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Sistemático (diámetro)"</span>, <span class="st">"Sistemático (volumen)"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Sistemático (aleatorio)"</span>, <span class="st">"Razón"</span>, <span class="st">"Regresión"</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">RMSE =</span> <span class="fu">c</span>(metricas_estrat[<span class="st">"MAS"</span>, <span class="st">"RMSE"</span>],</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>           metricas_estrat[____, <span class="st">"RMSE"</span>],</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>           metricas_estrat[____, <span class="st">"RMSE"</span>],</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>           sensibilidad[____, <span class="st">"RMSE"</span>],</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>           sensibilidad[____, <span class="st">"RMSE"</span>],</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>           sensibilidad[____, <span class="st">"RMSE"</span>],</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>           rmse_r5[____], rmse_r5[____]))</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>tabla_sintesis</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">setNames</span>(tabla_sintesis<span class="sc">$</span>RMSE, tabla_sintesis<span class="sc">$</span>metodo),</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.names =</span> <span class="fl">0.8</span>, <span class="at">col =</span> <span class="st">"#386641"</span>,</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"RMSE del total de volumen"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Conclusión.</strong> Escriba tres o cuatro frases que ordenen los diseños por precisión, expliquen qué estructura del marco aprovecha cada ganancia y señalen los límites de la comparación (dos censos observados, no generalizable a otro bosque). Mencione además que la cobertura de los intervalos declarados se mantuvo en torno al nivel nominal —ligeramente por debajo en el MAS y por encima en los estratificados— y qué dice eso de la fiabilidad de los intervalos. Recuerde que las DE exactas del bloque de conglomerados corresponden a la media de tallos por hectárea y no usan el mismo estimando.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
@@ -995,6 +1033,11 @@ window.Quarto = {
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods3" class="csl-entry" role="listitem">
+Brown, Jennifer. 2015. <span>«Adaptive Sampling Methods»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

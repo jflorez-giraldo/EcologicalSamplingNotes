@@ -62,7 +62,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -447,7 +466,8 @@ window.Quarto = {
   <li><a href="#bloque-3.-razón-regresión-y-calibración" id="toc-bloque-3.-razón-regresión-y-calibración" class="nav-link" data-scroll-target="#bloque-3.-razón-regresión-y-calibración"><span class="header-section-number">17.5</span> Bloque 3. Razón, regresión y calibración</a></li>
   <li><a href="#bloque-4.-repetición-y-precisión-asistida" id="toc-bloque-4.-repetición-y-precisión-asistida" class="nav-link" data-scroll-target="#bloque-4.-repetición-y-precisión-asistida"><span class="header-section-number">17.6</span> Bloque 4. Repetición y precisión asistida</a></li>
   <li><a href="#bloque-5.-muestreo-indirecto-y-multiplicidad" id="toc-bloque-5.-muestreo-indirecto-y-multiplicidad" class="nav-link" data-scroll-target="#bloque-5.-muestreo-indirecto-y-multiplicidad"><span class="header-section-number">17.7</span> Bloque 5. Muestreo indirecto y multiplicidad</a></li>
-  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">17.8</span> Síntesis y comprobación</a></li>
+  <li><a href="#decisión-adicional-cuántas-veces-volver-al-sitio" id="toc-decisión-adicional-cuántas-veces-volver-al-sitio" class="nav-link" data-scroll-target="#decisión-adicional-cuántas-veces-volver-al-sitio"><span class="header-section-number">17.8</span> Decisión adicional · ¿Cuántas veces volver al sitio?</a></li>
+  <li><a href="#síntesis-y-comprobación" id="toc-síntesis-y-comprobación" class="nav-link" data-scroll-target="#síntesis-y-comprobación"><span class="header-section-number">17.9</span> Síntesis y comprobación</a></li>
   </ul>
 </nav>
     </div>
@@ -698,8 +718,21 @@ window.Quarto = {
 </div>
 <p><strong>Preguntas.</strong> ¿Por qué dividir por <code>m</code> evita que el animal D cuente tres veces? ¿Por qué 4.583 no es un error de implementación aunque la verdad sea 5? ¿Qué ocurriría si <code>m</code> solo contara los sitios seleccionados?</p>
 </section>
-<section id="síntesis-y-comprobación" class="level2" data-number="17.8">
-<h2 data-number="17.8" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">17.8</span> Síntesis y comprobación</h2>
+<section id="decisión-adicional-cuántas-veces-volver-al-sitio" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="decisión-adicional-cuántas-veces-volver-al-sitio"><span class="header-section-number">17.8</span> Decisión adicional · ¿Cuántas veces volver al sitio?</h2>
+<p>Para el estudio de salamandras con cinco visitas, la referencia <span class="citation" data-cites="ecoMethods9">(<a href="../references.html#ref-ecoMethods9" role="doc-biblioref">MacKenzie 2015, 126</a>)</span> comunica ocupación de 0,59 y detección de 0,26 por visita. El presupuesto de trabajo equivale a 300 visitas y abrir un sitio cuesta el equivalente de tres visitas adicionales. Estas unidades de costo expresan un escenario de decisión. No proceden de las cuentas del estudio.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># COMPLETAR. Comparar una meta de detección con otra de precisión.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>K <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">14</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>sitios <span class="ot">&lt;-</span> ____</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> ____</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>EE_si_q_conocida <span class="ot">&lt;-</span> ____</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(K, sitios, q, EE_si_q_conocida)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Encuentre la primera fila que alcance 90 % de detección acumulada y la que minimice el EE de referencia. Justifique cuál elegiría para localizar una población y cuál para estimar ocupación. Indique qué costo faltaría si los sitios requieren transporte en cada visita. Para un piloto con individuos marcados, derive además la probabilidad de cero reencuentros condicionada en el total disponible y el tamaño de la segunda muestra. Retome la decisión al estudiar el zorro rojo.</p>
+</section>
+<section id="síntesis-y-comprobación" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="síntesis-y-comprobación"><span class="header-section-number">17.9</span> Síntesis y comprobación</h2>
 <p>Escriba un informe de 150–200 palabras que incluya:</p>
 <ul>
 <li>tamaños para media y proporción, costo y factibilidad;</li>
@@ -731,6 +764,11 @@ window.Quarto = {
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods9" class="csl-entry" role="listitem">
+MacKenzie, Darryl. 2015. <span>«Occupancy Models»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

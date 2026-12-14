@@ -473,10 +473,14 @@ window.Quarto = {
   <li><a href="#ordenación-por-coordenadas-principales" id="toc-ordenación-por-coordenadas-principales" class="nav-link" data-scroll-target="#ordenación-por-coordenadas-principales"><span class="header-section-number">14.5.6</span> Ordenación por coordenadas principales</a></li>
   <li><a href="#sensibilidad-a-la-escala-y-a-la-presencia" id="toc-sensibilidad-a-la-escala-y-a-la-presencia" class="nav-link" data-scroll-target="#sensibilidad-a-la-escala-y-a-la-presencia"><span class="header-section-number">14.5.7</span> Sensibilidad a la escala y a la presencia</a></li>
   </ul></li>
-  <li><a href="#supuestos-y-alcance" id="toc-supuestos-y-alcance" class="nav-link" data-scroll-target="#supuestos-y-alcance"><span class="header-section-number">14.6</span> Supuestos y alcance</a></li>
-  <li><a href="#errores-comunes" id="toc-errores-comunes" class="nav-link" data-scroll-target="#errores-comunes"><span class="header-section-number">14.7</span> Errores comunes</a></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">14.8</span> Síntesis</a></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">14.9</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#cuántas-especies-puede-revelar-el-protocolo" id="toc-cuántas-especies-puede-revelar-el-protocolo" class="nav-link" data-scroll-target="#cuántas-especies-puede-revelar-el-protocolo"><span class="header-section-number">14.6</span> ¿Cuántas especies puede revelar el protocolo?</a>
+  <ul class="collapse">
+  <li><a href="#una-comprobación-de-esfuerzo-con-tres-especies-observadas" id="toc-una-comprobación-de-esfuerzo-con-tres-especies-observadas" class="nav-link" data-scroll-target="#una-comprobación-de-esfuerzo-con-tres-especies-observadas"><span class="header-section-number">14.6.1</span> Una comprobación de esfuerzo con tres especies observadas</a></li>
+  </ul></li>
+  <li><a href="#supuestos-y-alcance" id="toc-supuestos-y-alcance" class="nav-link" data-scroll-target="#supuestos-y-alcance"><span class="header-section-number">14.7</span> Supuestos y alcance</a></li>
+  <li><a href="#errores-comunes" id="toc-errores-comunes" class="nav-link" data-scroll-target="#errores-comunes"><span class="header-section-number">14.8</span> Errores comunes</a></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">14.9</span> Síntesis</a></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">14.10</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -846,7 +850,7 @@ d_{BC}(i,k)=
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>ordination_diagnostics</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        positive_eigenvalues        negative_eigenvalues </span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  18.0000000                   0.0000000 </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  19.0000000                   0.0000000 </span></span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; first_two_positive_fraction </span></span>
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   0.4895187</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -879,8 +883,43 @@ d_{BC}(i,k)=
 <p>La primera medida compara decisiones de agrupación por pares; la segunda compara la geometría representada después de reducir la influencia de los códigos altos. Ninguna selecciona una versión vencedora. Si la lectura ecológica cambia, debe explicarse si la pregunta depende de identidad, magnitud codificada o dominancia.</p>
 </section>
 </section>
-<section id="supuestos-y-alcance" class="level2" data-number="14.6">
-<h2 data-number="14.6" class="anchored" data-anchor-id="supuestos-y-alcance"><span class="header-section-number">14.6</span> Supuestos y alcance</h2>
+<section id="cuántas-especies-puede-revelar-el-protocolo" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="cuántas-especies-puede-revelar-el-protocolo"><span class="header-section-number">14.6</span> ¿Cuántas especies puede revelar el protocolo?</h2>
+<p>Un cero en la matriz de comunidad puede resultar de ausencia local, indisponibilidad temporal o una búsqueda fallida. Al pasar de una especie a muchas, la riqueza suma las consecuencias de esos errores. Sea <span class="math inline">\(Z_s\)</span> el estado de la especie <span class="math inline">\(s\)</span> en un sitio y <span class="math inline">\(I_s\)</span> el indicador de al menos un registro. Si no hay falsos positivos y se realizan <span class="math inline">\(K\)</span> visitas condicionalmente independientes, con detectabilidad constante por especie dentro del periodo,</p>
+<p><span class="math display">\[
+E(S_{\mathrm{obs}})=E\left(\sum_s I_s\right)
+=\sum_s\psi_s[1-(1-p_s)^K].
+\]</span></p>
+<p>La linealidad de la esperanza permite sumar incluso si las especies están asociadas. Para obtener la varianza habría que añadir dos veces la suma de covarianzas entre indicadores. Una condición meteorológica común a varias especies puede afectar simultáneamente sus detecciones y alterar esa varianza. Además, reemplazar todas las <span class="math inline">\(p_s\)</span> por su promedio es problemático. Para <span class="math inline">\(K&gt;1\)</span> la detección acumulada es cóncava en <span class="math inline">\(p\)</span>. Con igual ocupación, usar el promedio sobrestima la detección acumulada media si hay heterogeneidad.</p>
+<section id="una-comprobación-de-esfuerzo-con-tres-especies-observadas" class="level3" data-number="14.6.1">
+<h3 data-number="14.6.1" class="anchored" data-anchor-id="una-comprobación-de-esfuerzo-con-tres-especies-observadas"><span class="header-section-number">14.6.1</span> Una comprobación de esfuerzo con tres especies observadas</h3>
+<p>Recuperemos las cámaras de <code>MesoCarnivores</code>. La unidad sigue siendo el sitio. Para tres carnívoros con historias en las mismas visitas calcularemos el número medio de especies registradas al usar una, dos o las tres visitas. En vez de elegir el orden más favorable enumeraremos todas las combinaciones de cada tamaño.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Una presencia cuenta una sola vez por especie y sitio en cada subconjunto.</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(MesoCarnivores,<span class="at">package=</span><span class="st">"unmarked"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>camaras <span class="ot">&lt;-</span> MesoCarnivores[<span class="fu">c</span>(<span class="st">"bobcat"</span>,<span class="st">"coyote"</span>,<span class="st">"redfox"</span>)]</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">vapply</span>(camaras,<span class="cf">function</span>(a)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identical</span>(<span class="fu">dim</span>(a),<span class="fu">dim</span>(camaras[[<span class="dv">1</span>]])) <span class="sc">&amp;&amp;</span> <span class="fu">all</span>(a <span class="sc">%in%</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>),<span class="fu">logical</span>(<span class="dv">1</span>))))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>riqueza_vis <span class="ot">&lt;-</span> <span class="cf">function</span>(j) {</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  registros <span class="ot">&lt;-</span> <span class="fu">sapply</span>(camaras,<span class="cf">function</span>(a) <span class="fu">rowSums</span>(a[,j,<span class="at">drop=</span><span class="cn">FALSE</span>])<span class="sc">&gt;</span><span class="dv">0</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">rowSums</span>(registros))</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>esfuerzo_com <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,<span class="cf">function</span>(k) {</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,k,<span class="at">FUN=</span>riqueza_vis)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">visitas=</span>k, <span class="at">media=</span><span class="fu">mean</span>(z), <span class="at">minimo=</span><span class="fu">min</span>(z), <span class="at">maximo=</span><span class="fu">max</span>(z))</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>esfuerzo_com</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      visitas     media    minimo    maximo</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,]       1 0.2637439 0.2588727 0.2686152</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,]       2 0.4180005 0.4154489 0.4196242</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,]       3 0.5274878 0.5274878 0.5274878</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>El incremento de la primera a la tercera fila mide cuánto cambió la lista observada al permitir más oportunidades de registro. El rango entre combinaciones depende del calendario y comparte sitios. No es un intervalo de confianza. El máximo teórico de este ejercicio es tres porque elegimos tres especies. Sería incorrecto anunciar que estimamos la riqueza completa de mamíferos del paisaje.</p>
+<p>En <code>dune</code>, veinte filas son veinte lugares. Reordenarlas no crea visitas repetidas dentro del mismo sitio. Su riqueza observada y su composición se pueden comparar en la escala documentada. Para estimar ocupación multiespecie haría falta una matriz de sitio por visita por especie, registrar esfuerzo y verificar el cierre. Para extrapolar riqueza mediante cobertura de muestra o números de Hill, distinga datos de incidencia replicada de conteos de individuos. Las clases ordinales de cobertura vegetal no son tamaños de muestra de individuos.</p>
+</section>
+</section>
+<section id="supuestos-y-alcance" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="supuestos-y-alcance"><span class="header-section-number">14.7</span> Supuestos y alcance</h2>
 <ul>
 <li>Las filas representan unidades comparables y no submuestras tratadas como réplicas independientes.</li>
 <li>Área, duración, método, periodo y resolución taxonómica son comparables.</li>
@@ -891,8 +930,8 @@ d_{BC}(i,k)=
 <li>Clasificación y ordenación describen los sitios observados; no identifican por sí solas mecanismos, causalidad ni poblaciones discretas.</li>
 </ul>
 </section>
-<section id="errores-comunes" class="level2" data-number="14.7">
-<h2 data-number="14.7" class="anchored" data-anchor-id="errores-comunes"><span class="header-section-number">14.7</span> Errores comunes</h2>
+<section id="errores-comunes" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="errores-comunes"><span class="header-section-number">14.8</span> Errores comunes</h2>
 <ul>
 <li>Comparar riqueza entre unidades con esfuerzo o área diferentes.</li>
 <li>Llamar riqueza a Shannon o informar Simpson sin indicar su variante.</li>
@@ -906,8 +945,8 @@ d_{BC}(i,k)=
 <li>Generalizar los 20 sitios a un paisaje cuyo marco de muestreo no se conoce.</li>
 </ul>
 </section>
-<section id="síntesis" class="level2" data-number="14.8">
-<h2 data-number="14.8" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">14.8</span> Síntesis</h2>
+<section id="síntesis" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">14.9</span> Síntesis</h2>
 <ul>
 <li>Riqueza cuenta especies observadas; Shannon combina riqueza y los códigos de cobertura; Simpson enfatiza los códigos altos; la equidad compara Shannon con su máximo para la riqueza registrada.</li>
 <li>Jaccard representa identidad en presencia-ausencia y Bray-Curtis representa diferencias en los códigos sin usar dobles ceros.</li>
@@ -917,8 +956,8 @@ d_{BC}(i,k)=
 </ul>
 <p><strong>Hacia el siguiente paso.</strong> Los índices y ordenaciones describen patrones de composición, pero no identifican los procesos que los producen. Dos comunidades pueden parecerse porque comparten hábitat, porque compiten, porque una depreda a la otra o porque comparten historia. El siguiente capítulo aborda esas interacciones de frente: uso y disponibilidad de recursos, competencia, depredación y redes tróficas. La pregunta cambia de “¿qué tan similares son estas comunidades?” a “¿qué mecanismo podría explicar el patrón, y qué observación permitiría distinguirlo?”.</p>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="14.9">
-<h2 data-number="14.9" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">14.9</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="14.10">
+<h2 data-number="14.10" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">14.10</span> Actividad propuesta para el lector</h2>
 <ol type="1">
 <li>Calcule a mano riqueza, Shannon, <span class="math inline">\(1-D\)</span> y equidad para <code>(10, 10, 10, 10)</code> y <code>(37, 1, 1, 1)</code>; explique qué aspecto distingue cada índice.</li>
 <li>Para tres listas de especies, construya la tabla de <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> y <span class="math inline">\(c\)</span>, calcule Jaccard y compruebe el resultado con <code>vegan::vegdist()</code>.</li>

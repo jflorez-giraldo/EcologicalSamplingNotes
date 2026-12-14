@@ -1,0 +1,27 @@
+dataset:
+  title: "Cachalotes del golfo de California"
+  version: "2015"
+  source_url: "https://books.google.com/books?vid=ISBN9781466555150"
+  accessed: "2026-12-14"
+  license: "Taylor & Francis, 2015. Se citan cifras del estudio, sin redistribuir el libro."
+  citation: "ISBN 978-1-4665-5515-0, capítulo 4, Tabla 4.2, p. 59"
+  raw_files: []
+study:
+  purpose: "Convertir CV a proporción. Conservar la incertidumbre no informada del norte como NA."
+  target_population: "Cachalotes presentes en los estratos estudiados del golfo de California durante la campaña"
+  sampling_frame: "Tres estratos en primavera de 2005"
+  sampling_unit: "Estrato"
+  observation_unit: "Estrato"
+  selection_mechanism: "Según fuente citada. Sin extrapolación fuera del marco documentado."
+  observation_process: "Estrato"
+processing:
+  script: "chapters/chapter04.qmd"
+  output_files: []
+  transformations: ["Convertir CV a proporción. Conservar la incertidumbre no informada del norte como NA."]
+  missing_data: "Conservar ausencias de información diferenciadas de ceros."
+variables:
+  - {"name": "km", "label": "Kilómetros recorridos en el estrato"}
+  - {"name": "N", "label": "Abundancia estimada del estrato"}
+  - {"name": "CV_pct", "label": "Coeficiente de variación en porcentaje"}
+  - {"name": "LI", "label": "Límite inferior publicado"}
+  - {"name": "LS", "label": "Límite superior publicado"}

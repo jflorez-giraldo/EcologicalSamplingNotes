@@ -481,8 +481,9 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#detección-y-sensibilidad-de-la-red" id="toc-detección-y-sensibilidad-de-la-red" class="nav-link" data-scroll-target="#detección-y-sensibilidad-de-la-red"><span class="header-section-number">15.5.1</span> Detección y sensibilidad de la red</a></li>
   </ul></li>
-  <li><a href="#interpretación-integrada" id="toc-interpretación-integrada" class="nav-link" data-scroll-target="#interpretación-integrada"><span class="header-section-number">15.6</span> Interpretación integrada</a></li>
-  <li><a href="#actividad-propuesta" id="toc-actividad-propuesta" class="nav-link" data-scroll-target="#actividad-propuesta"><span class="header-section-number">15.7</span> Actividad propuesta</a></li>
+  <li><a href="#una-asociación-positiva-refuta-la-competencia" id="toc-una-asociación-positiva-refuta-la-competencia" class="nav-link" data-scroll-target="#una-asociación-positiva-refuta-la-competencia"><span class="header-section-number">15.6</span> ¿Una asociación positiva refuta la competencia?</a></li>
+  <li><a href="#interpretación-integrada" id="toc-interpretación-integrada" class="nav-link" data-scroll-target="#interpretación-integrada"><span class="header-section-number">15.7</span> Interpretación integrada</a></li>
+  <li><a href="#actividad-propuesta" id="toc-actividad-propuesta" class="nav-link" data-scroll-target="#actividad-propuesta"><span class="header-section-number">15.8</span> Actividad propuesta</a></li>
   </ul>
 </nav>
     </div>
@@ -875,8 +876,8 @@ f(N)=\frac{aNT}{1+ahN},
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lower =</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="fl">1e-6</span>, <span class="at">h =</span> <span class="fl">1e-6</span>))</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_type2)<span class="sc">$</span>coefficients</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     Estimate Std. Error  t value   Pr(&gt;|t|)</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; a 0.08238516 0.03774624 2.182606 0.03761149</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; h 0.17037624 0.10013001 1.701550 0.09992039</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; a 0.08238516 0.03774624 2.182606 0.03761148</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; h 0.17037624 0.10013001 1.701550 0.09992037</span></span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>feeding<span class="sc">$</span>fitted <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_type2)</span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(eaten <span class="sc">~</span> prey, feeding, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">"#386641"</span>, .<span class="dv">45</span>),</span>
@@ -1057,8 +1058,51 @@ f(N)=\frac{aNT}{1+ahN},
 <p>Elevar el umbral elimina vínculos raros y reduce conectancia. No demuestra que esos vínculos sean falsos: muestra dependencia del esfuerzo y la regla de clasificación. Comparar redes exige estandarizar visitas, métodos, taxonomía y periodo, o modelar explícitamente detección.</p>
 </section>
 </section>
-<section id="interpretación-integrada" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="interpretación-integrada"><span class="header-section-number">15.6</span> Interpretación integrada</h2>
+<section id="una-asociación-positiva-refuta-la-competencia" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="una-asociación-positiva-refuta-la-competencia"><span class="header-section-number">15.6</span> ¿Una asociación positiva refuta la competencia?</h2>
+<p>En las cámaras del capítulo anterior se registraron coyotes y zorros rojos en los mismos sitios. Ambas especies podrían utilizar senderos, responder a ambientes parecidos o cambiar su conducta al encontrarse. Antes de interpretar una tabla de coocurrencia necesitamos precisar si sus celdas representan uso real o detección acumulada durante tres visitas.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conservar sitios sin detecciones y la condición de sendero.</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(MesoCarnivores, <span class="at">package=</span><span class="st">"unmarked"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>pares_cam <span class="ot">&lt;-</span> <span class="fu">with</span>(MesoCarnivores, <span class="fu">data.frame</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">zorro=</span><span class="fu">rowSums</span>(redfox)<span class="sc">&gt;</span><span class="dv">0</span>, <span class="at">coyote=</span><span class="fu">rowSums</span>(coyote)<span class="sc">&gt;</span><span class="dv">0</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sendero=</span>sitecovs<span class="sc">$</span>Trail))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(pares_cam), <span class="fu">nrow</span>(pares_cam)<span class="sc">==</span><span class="dv">1437</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>tab_cam <span class="ot">&lt;-</span> <span class="fu">with</span>(pares_cam, <span class="fu">table</span>(zorro,coyote,sendero))</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>tab_cam</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; , , sendero = 0</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        coyote</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; zorro   FALSE TRUE</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   FALSE   755  145</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   TRUE     55   18</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; , , sendero = 1</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        coyote</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; zorro   FALSE TRUE</span></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   FALSE   194  182</span></span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   TRUE     32   56</span></span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Contrastar probabilidades de registro con y sin estratificación.</span></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>prop_cam <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">mean</span>(d<span class="sc">$</span>zorro[d<span class="sc">$</span>coyote]); b <span class="ot">&lt;-</span> <span class="fu">mean</span>(d<span class="sc">$</span>zorro[<span class="sc">!</span>d<span class="sc">$</span>coyote])</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">con_coyote=</span>a,<span class="at">sin_coyote=</span>b,<span class="at">diferencia=</span>a<span class="sc">-</span>b)</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>contr_cam <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">global=</span><span class="fu">prop_cam</span>(pares_cam),</span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">sin_sendero=</span><span class="fu">prop_cam</span>(<span class="fu">subset</span>(pares_cam,sendero<span class="sc">==</span><span class="dv">0</span>)),</span>
+<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">con_sendero=</span><span class="fu">prop_cam</span>(<span class="fu">subset</span>(pares_cam,sendero<span class="sc">==</span><span class="dv">1</span>)))</span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(contr_cam,<span class="dv">3</span>)</span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             con_coyote sin_coyote diferencia</span></span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; global           0.185      0.084      0.101</span></span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; sin_sendero      0.110      0.068      0.043</span></span>
+<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; con_sendero      0.235      0.142      0.094</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Fuera de senderos, el zorro aparece en 18 de 163 sitios con registro de coyote y en 55 de 810 sin él. En senderos las proporciones son 56 de 238 y 32 de 226. Las diferencias mantienen el signo dentro de ambos grupos y se reducen frente al contraste global. Parte de la asociación agregada coincide con una composición distinta de sitios. No sabemos todavía cuánto corresponde a hábitat compartido, visibilidad o respuesta conductual.</p>
+<p>Una especie podría evitar al competidor durante unas horas y aun así utilizar el mismo sitio durante la temporada. La agregación temporal ocultaría esa evitación. Para discriminar mecanismos, conservaría las horas de encuentro y de funcionamiento de las cámaras, repetiría mediciones fuera de senderos y mediría la disponibilidad de presas. Antes de ajustar un modelo de ocupación conjunta definiría qué dependencia se permite entre detecciones condicionadas al uso de ambas especies. Tres visitas con pocos encuentros conjuntos limitan la complejidad identificable.</p>
+<p><strong>Para la defensa de P5.</strong> Dibuje por separado el vínculo trófico hipotético y la asociación observada en cámaras. Indique qué evidencia exigiría para pasar de coexistencia espacial a consumo directo o a un efecto sobre el crecimiento del competidor. El registro empírico permite examinar una asociación. Las trayectorias didácticas anteriores permiten estudiar las consecuencias de un mecanismo especificado. Mantenga esa distinción al comunicar resultados.</p>
+</section>
+<section id="interpretación-integrada" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="interpretación-integrada"><span class="header-section-number">15.7</span> Interpretación integrada</h2>
 <ul>
 <li>Selección compara uso con una disponibilidad definida; no basta informar uso.</li>
 <li>Amplitud y solapamiento son índices descriptivos sensibles a categorías, disponibilidad y escala. Solapamiento alto no demuestra competencia.</li>
@@ -1069,8 +1113,8 @@ f(N)=\frac{aNT}{1+ahN},
 </ul>
 <p><strong>Hacia el siguiente paso.</strong> A lo largo del libro, cada capítulo aisló un tipo de decisión: definir población y estimando, elegir un diseño, controlar detección, modelar dependencia, comparar comunidades o proponer mecanismos. El capítulo final ya no introduce un método nuevo. Pide integrar esas decisiones en un solo proyecto con datos reales, desde la pregunta hasta una conclusión defendible. Allí se verá si el hilo narrativo del curso se convirtió en una práctica de investigación.</p>
 </section>
-<section id="actividad-propuesta" class="level2" data-number="15.7">
-<h2 data-number="15.7" class="anchored" data-anchor-id="actividad-propuesta"><span class="header-section-number">15.7</span> Actividad propuesta</h2>
+<section id="actividad-propuesta" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="actividad-propuesta"><span class="header-section-number">15.8</span> Actividad propuesta</h2>
 <ol type="1">
 <li><p>Cambie la disponibilidad del bosque entre 0.30 y 0.50, redistribuyendo la diferencia entre matorral y pastizal. Grafique cómo cambia <span class="math inline">\(w_{bosque}\)</span>.</p></li>
 <li><p>Con <code>competition_sensitivity</code>, separe el cambio debido al paso de integración del cambio debido a los coeficientes de competencia. Contraste el resultado final con el equilibrio analítico. ¿Cuál discrepancia tiene lectura biológica?</p></li>

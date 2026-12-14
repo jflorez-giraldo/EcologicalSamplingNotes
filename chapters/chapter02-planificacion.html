@@ -488,16 +488,21 @@ window.Quarto = {
   <li><a href="#ejemplo-enlazado-transparente" id="toc-ejemplo-enlazado-transparente" class="nav-link" data-scroll-target="#ejemplo-enlazado-transparente"><span class="header-section-number">3.6.1</span> Ejemplo enlazado transparente</a></li>
   <li><a href="#comprobación-exacta-e-incertidumbre" id="toc-comprobación-exacta-e-incertidumbre" class="nav-link" data-scroll-target="#comprobación-exacta-e-incertidumbre"><span class="header-section-number">3.6.2</span> Comprobación exacta e incertidumbre</a></li>
   </ul></li>
-  <li><a href="#incertidumbre-auditoría-y-decisiones" id="toc-incertidumbre-auditoría-y-decisiones" class="nav-link" data-scroll-target="#incertidumbre-auditoría-y-decisiones"><span class="header-section-number">3.7</span> Incertidumbre, auditoría y decisiones</a></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">3.8</span> Ejercicios</a>
+  <li><a href="#cuánto-vale-otra-visita" id="toc-cuánto-vale-otra-visita" class="nav-link" data-scroll-target="#cuánto-vale-otra-visita"><span class="header-section-number">3.7</span> ¿Cuánto vale otra visita?</a>
   <ul class="collapse">
-  <li><a href="#teóricos" id="toc-teóricos" class="nav-link" data-scroll-target="#teóricos"><span class="header-section-number">3.8.1</span> Teóricos</a></li>
-  <li><a href="#numéricos" id="toc-numéricos" class="nav-link" data-scroll-target="#numéricos"><span class="header-section-number">3.8.2</span> Numéricos</a></li>
-  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">3.8.3</span> En R</a></li>
+  <li><a href="#dos-metas-que-pueden-competir" id="toc-dos-metas-que-pueden-competir" class="nav-link" data-scroll-target="#dos-metas-que-pueden-competir"><span class="header-section-number">3.7.1</span> Dos metas que pueden competir</a></li>
+  <li><a href="#y-si-lo-escaso-son-los-reencuentros" id="toc-y-si-lo-escaso-son-los-reencuentros" class="nav-link" data-scroll-target="#y-si-lo-escaso-son-los-reencuentros"><span class="header-section-number">3.7.2</span> ¿Y si lo escaso son los reencuentros?</a></li>
   </ul></li>
-  <li><a href="#comprobación-reproducible" id="toc-comprobación-reproducible" class="nav-link" data-scroll-target="#comprobación-reproducible"><span class="header-section-number">3.9</span> Comprobación reproducible</a></li>
-  <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación"><span class="header-section-number">3.10</span> Interpretación</a></li>
-  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">3.11</span> Actividad propuesta para el lector</a></li>
+  <li><a href="#incertidumbre-auditoría-y-decisiones" id="toc-incertidumbre-auditoría-y-decisiones" class="nav-link" data-scroll-target="#incertidumbre-auditoría-y-decisiones"><span class="header-section-number">3.8</span> Incertidumbre, auditoría y decisiones</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">3.9</span> Ejercicios</a>
+  <ul class="collapse">
+  <li><a href="#teóricos" id="toc-teóricos" class="nav-link" data-scroll-target="#teóricos"><span class="header-section-number">3.9.1</span> Teóricos</a></li>
+  <li><a href="#numéricos" id="toc-numéricos" class="nav-link" data-scroll-target="#numéricos"><span class="header-section-number">3.9.2</span> Numéricos</a></li>
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">3.9.3</span> En R</a></li>
+  </ul></li>
+  <li><a href="#comprobación-reproducible" id="toc-comprobación-reproducible" class="nav-link" data-scroll-target="#comprobación-reproducible"><span class="header-section-number">3.10</span> Comprobación reproducible</a></li>
+  <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación"><span class="header-section-number">3.11</span> Interpretación</a></li>
+  <li><a href="#actividad-propuesta-para-el-lector" id="toc-actividad-propuesta-para-el-lector" class="nav-link" data-scroll-target="#actividad-propuesta-para-el-lector"><span class="header-section-number">3.12</span> Actividad propuesta para el lector</a></li>
   </ul>
 </nav>
     </div>
@@ -1026,8 +1031,56 @@ w_i=d_i(1+a_i^T\lambda),\qquad
 <p>La media de las diez muestras posibles es exactamente 5: el estimador es insesgado bajo el MAS de sitios y enlaces completos. Su DE de diseño es 1.77 si se usa el divisor poblacional sobre las diez muestras (la <code>sd()</code> muestral sería 1.86), con rango 2.08–8.33. La magnitud recuerda que solo se seleccionan dos sitios. En campo, enlaces omitidos, identificaciones duplicadas o <span class="math inline">\(m_i\)</span> medido solo dentro de la muestra introducen sesgo que esta enumeración no representa.</p>
 </section>
 </section>
-<section id="incertidumbre-auditoría-y-decisiones" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="incertidumbre-auditoría-y-decisiones"><span class="header-section-number">3.7</span> Incertidumbre, auditoría y decisiones</h2>
+<section id="cuánto-vale-otra-visita" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="cuánto-vale-otra-visita"><span class="header-section-number">3.7</span> ¿Cuánto vale otra visita?</h2>
+<p>Hasta aquí cada unidad contactada podía aportar una medición. Cuando la respuesta es presencia de una especie, una visita completada puede terminar sin registro aunque el sitio esté ocupado. En el presupuesto conviene separar el costo de abrir un sitio, <span class="math inline">\(c_s\)</span>, del costo marginal de volver a observarlo, <span class="math inline">\(c_v\)</span>. Con presupuesto <span class="math inline">\(B\)</span> y <span class="math inline">\(K\)</span> visitas por sitio podemos atender</p>
+<p><span class="math display">\[
+s(K)=\left\lfloor\frac{B}{c_s+Kc_v}\right\rfloor
+\]</span></p>
+<p>sitios, si no hay costos compartidos entre rutas. Esta expresión obliga a declarar qué incluye la apertura. Un desplazamiento largo que se paga en cada visita pertenece a <span class="math inline">\(c_v\)</span>. La instalación inicial de una cámara pertenece a <span class="math inline">\(c_s\)</span>.</p>
+<section id="dos-metas-que-pueden-competir" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="dos-metas-que-pueden-competir"><span class="header-section-number">3.7.1</span> Dos metas que pueden competir</h3>
+<p>Suponga que una especie presente se detecta con probabilidad <span class="math inline">\(p\)</span> en cada visita y que las observaciones son independientes dado el estado, que permanece fijo. Fallar en todas tiene probabilidad <span class="math inline">\((1-p)^K\)</span>. Para alcanzar una probabilidad acumulada <span class="math inline">\(q\)</span> de al menos un encuentro se necesitan</p>
+<p><span class="math display">\[
+K_{\min}=\left\lceil\frac{\log(1-q)}{\log(1-p)}\right\rceil .
+\]</span></p>
+<p>La desigualdad cambia de sentido al dividir por un logaritmo negativo. La ganancia de la siguiente visita es <span class="math inline">\(p(1-p)^K\)</span>. Una vez alta la detección acumulada, otra visita apenas cambia la clasificación del sitio. Sin embargo, el investigador necesita también estimar <span class="math inline">\(p\)</span> y explicar su variación <span class="citation" data-cites="ecoMethods9">(<a href="../references.html#ref-ecoMethods9" role="doc-biblioref">MacKenzie 2015, 140-42</a>)</span>.</p>
+<p>Tomemos como antecedente las salamandras de 39 transectos del ejemplo 9.1 de MacKenzie. El ajuste publicado da <span class="math inline">\(p=0,26\)</span> y ocupación estimada de 0,59. Usaremos esas cifras redondeadas como valores de planificación. No tenemos los costos de aquella campaña. Para separar biología de presupuesto, expresaremos el costo de apertura en equivalentes de visita y el presupuesto en unidades de ese mismo costo.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Escenario presupuestario explícito, con parámetros del estudio publicado.</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>presupuesto_visitas <span class="ot">&lt;-</span> <span class="cf">function</span>(p, psi, B, apertura, <span class="at">K =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">14</span>) {</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(p <span class="sc">&gt;</span> <span class="dv">0</span>, p <span class="sc">&lt;</span> <span class="dv">1</span>, psi <span class="sc">&gt;</span> <span class="dv">0</span>, psi <span class="sc">&lt;</span> <span class="dv">1</span>, <span class="fu">all</span>(K <span class="sc">&gt;=</span> <span class="dv">2</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>            B <span class="sc">&gt;</span> <span class="dv">0</span>, apertura <span class="sc">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">floor</span>(B<span class="sc">/</span>(apertura <span class="sc">+</span> K))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">all</span>(s <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  q <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span><span class="sc">-</span>p)<span class="sc">^</span>K</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(K, s, q, <span class="at">registros =</span> s<span class="sc">*</span>psi<span class="sc">*</span>q,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">EE_referencia =</span> <span class="fu">sqrt</span>(psi<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>psi<span class="sc">*</span>q)<span class="sc">/</span>(s<span class="sc">*</span>q)))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>plan_vis <span class="ot">&lt;-</span> <span class="fu">presupuesto_visitas</span>(.<span class="dv">26</span>,.<span class="dv">59</span>,<span class="dv">300</span>,<span class="dv">3</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>k90 <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log</span>(.<span class="dv">1</span>)<span class="sc">/</span><span class="fu">log1p</span>(<span class="sc">-</span>.<span class="dv">26</span>))</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>plan_vis[plan_vis<span class="sc">$</span>K <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>,k90,<span class="dv">10</span>,<span class="dv">14</span>), ]</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     K  s         q registros EE_referencia</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   3 50 0.5947760 17.545892     0.1134786</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   5 37 0.7780993 16.985909     0.1052870</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7   8 27 0.9100805 14.497583     0.1054434</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9  10 23 0.9507601 12.901815     0.1088390</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13 14 17 0.9852346  9.881903     0.1214477</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>plan_vis[<span class="fu">which.min</span>(plan_vis<span class="sc">$</span>EE_referencia), ]</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   K  s         q registros EE_referencia</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 7 30 0.8784872  15.54922     0.1038443</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>¿De dónde procede el error estándar de referencia? Si <span class="math inline">\(X\)</span> cuenta los sitios con algún registro, bajo independencia entre sitios y ocupación homogénea, <span class="math inline">\(X\)</span> tiene distribución binomial con parámetros <span class="math inline">\(s\)</span> y <span class="math inline">\(\psi q\)</span>. Con <span class="math inline">\(q\)</span> conocido, <span class="math inline">\(\widehat\psi=X/(sq)\)</span>. Al dividir la varianza de <span class="math inline">\(X\)</span> por <span class="math inline">\(s^2q^2\)</span> resulta <span class="math inline">\(\psi(1-\psi q)/(sq)\)</span>. Se trata de un escenario favorable. Estimar la detectabilidad con las mismas historias exige incorporar su incertidumbre y la covarianza con la ocupación.</p>
+<p>Con cinco visitas, aproximadamente el 22 % de los sitios ocupados quedaría sin registro. Ocho visitas superan el 90 % de detección acumulada, pero reducen los sitios de 37 a 27 en el presupuesto propuesto. Compare el mínimo de la última columna con la fila que cumple la meta del 90 %. Si la prioridad fuera localizar una población concreta en un sitio conocido, probablemente elegiríamos otra asignación que para estimar una proporción regional.</p>
+</section>
+<section id="y-si-lo-escaso-son-los-reencuentros" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="y-si-lo-escaso-son-los-reencuentros"><span class="header-section-number">3.7.2</span> ¿Y si lo escaso son los reencuentros?</h3>
+<p>En dos ocasiones de captura cerrada, con <span class="math inline">\(M\)</span> individuos marcados, población de referencia <span class="math inline">\(N\)</span> y segunda muestra de tamaño <span class="math inline">\(n_2\)</span>, la media de recapturas es <span class="math inline">\(Mn_2/N\)</span>. Para aspirar a <span class="math inline">\(r\)</span> recapturas en promedio necesitamos <span class="math inline">\(M\ge rN/n_2\)</span>. La esperanza puede ocultar una probabilidad preocupante de obtener cero. Bajo mezcla uniforme y selección sin reemplazo esa probabilidad es <span class="math inline">\(\binom{N-M}{n_2}/\binom N{n_2}\)</span> <span class="citation" data-cites="ecoMethods7">(<a href="../references.html#ref-ecoMethods7" role="doc-biblioref">Alberto et&nbsp;al. 2015, 91-92</a>)</span>. Use <code>phyper(0, M, N-M, n2)</code> para cada tamaño poblacional defendible según el piloto. Redondee los enteros y descarte combinaciones que excedan la población. Un protocolo que modifica la conducta de los marcados exige revisar el cálculo.</p>
+<p><strong>Para P1.</strong> Registre qué valor del piloto utilizaría, cómo cambiaría la decisión si la detección fuera menor y qué parte del costo depende del acceso. Al llegar a las cámaras de zorro rojo volveremos a esta decisión con probabilidades diferentes para cada sitio.</p>
+</section>
+</section>
+<section id="incertidumbre-auditoría-y-decisiones" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="incertidumbre-auditoría-y-decisiones"><span class="header-section-number">3.8</span> Incertidumbre, auditoría y decisiones</h2>
 <p>Una auditoría previa al trabajo de campo debe conservar, al menos:</p>
 <ul>
 <li>versión de la fórmula, <span class="math inline">\(N\)</span>, <span class="math inline">\(d\)</span>, confianza, <span class="math inline">\(S\)</span> o <span class="math inline">\(P\)</span> y fuente del piloto;</li>
@@ -1041,10 +1094,10 @@ w_i=d_i(1+a_i^T\lambda),\qquad
 <p>El intervalo final debe usar el diseño realmente ejecutado, no el supuesto que produjo <span class="math inline">\(n\)</span>. Si la tasa de respuesta fue menor, cambiaron conglomerados o se calibraron pesos, la incertidumbre debe incorporar esos hechos. Alcanzar el tamaño nominal no repara cobertura incompleta, detección imperfecta o error de medición.</p>
 <p><strong>Hacia el siguiente paso.</strong> El plan ya tiene tamaño, costo y una precisión declarada, pero sigue siendo un plan sobre unidades abstractas. En ecología, esas unidades ocupan un territorio y su forma, tamaño y ubicación cambian lo que se observa. El siguiente capítulo baja del diseño al mapa: parcelas, cuadrantes e intercepción, y muestra por qué el soporte espacial es parte del estimando y no un detalle de campo.</p>
 </section>
-<section id="ejercicios" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">3.8</span> Ejercicios</h2>
-<section id="teóricos" class="level3" data-number="3.8.1">
-<h3 data-number="3.8.1" class="anchored" data-anchor-id="teóricos"><span class="header-section-number">3.8.1</span> Teóricos</h3>
+<section id="ejercicios" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">3.9</span> Ejercicios</h2>
+<section id="teóricos" class="level3" data-number="3.9.1">
+<h3 data-number="3.9.1" class="anchored" data-anchor-id="teóricos"><span class="header-section-number">3.9.1</span> Teóricos</h3>
 <ol type="1">
 <li>Explique por qué reducir <span class="math inline">\(d\)</span> de 4 a 2 aproximadamente cuadruplica <span class="math inline">\(n_0\)</span>, pero puede no cuadruplicar <span class="math inline">\(n_{CPF}\)</span>.</li>
 <li>Distinga <code>DEFF</code> por conglomeración, <code>DEFF_Kish</code> por pesos y pérdida por no respuesta. ¿Por qué no deben sustituirse sin más unos por otros?</li>
@@ -1052,16 +1105,16 @@ w_i=d_i(1+a_i^T\lambda),\qquad
 <li>Demuestre que cada animal aporta en total <span class="math inline">\(y_i\)</span> al sumar <span class="math inline">\(y_i/m_i\)</span> sobre sus <span class="math inline">\(m_i\)</span> enlaces.</li>
 </ol>
 </section>
-<section id="numéricos" class="level3" data-number="3.8.2">
-<h3 data-number="3.8.2" class="anchored" data-anchor-id="numéricos"><span class="header-section-number">3.8.2</span> Numéricos</h3>
+<section id="numéricos" class="level3" data-number="3.9.2">
+<h3 data-number="3.9.2" class="anchored" data-anchor-id="numéricos"><span class="header-section-number">3.9.2</span> Numéricos</h3>
 <ol type="1">
 <li>Para <span class="math inline">\(N=800\)</span>, <span class="math inline">\(S=12\)</span>, <span class="math inline">\(d=2\)</span>, confianza 95 %, <code>DEFF = 1.5</code> y respuesta 80 %, calcule <span class="math inline">\(n_0^*\)</span>, respuestas completas y contactos.</li>
 <li>Para una proporción esperada de 0.2, <span class="math inline">\(N=400\)</span> y <span class="math inline">\(d=0.04\)</span>, compare el tamaño con el cálculo conservador <span class="math inline">\(P=0.5\)</span>.</li>
 <li>Con <span class="math inline">\(C_0=1200\)</span>, <span class="math inline">\(c=45\)</span> y presupuesto 9000, determine el máximo de contactos y si alcanza el resultado del ejercicio 1.</li>
 </ol>
 </section>
-<section id="en-r" class="level3" data-number="3.8.3">
-<h3 data-number="3.8.3" class="anchored" data-anchor-id="en-r"><span class="header-section-number">3.8.3</span> En R</h3>
+<section id="en-r" class="level3" data-number="3.9.3">
+<h3 data-number="3.9.3" class="anchored" data-anchor-id="en-r"><span class="header-section-number">3.9.3</span> En R</h3>
 <ol type="1">
 <li>Compare el margen previsto con el obtenido al redondear hacia abajo las respuestas esperadas.</li>
 <li>Repita <code>rep_aux</code> con <code>x_aux = Girth</code>; compare sesgo, DE y RMSE.</li>
@@ -1070,52 +1123,55 @@ w_i=d_i(1+a_i^T\lambda),\qquad
 </ol>
 </section>
 </section>
-<section id="comprobación-reproducible" class="level2" data-number="3.9">
-<h2 data-number="3.9" class="anchored" data-anchor-id="comprobación-reproducible"><span class="header-section-number">3.9</span> Comprobación reproducible</h2>
+<section id="comprobación-reproducible" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="comprobación-reproducible"><span class="header-section-number">3.10</span> Comprobación reproducible</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  plan_media[<span class="st">"n_completa"</span>] <span class="sc">==</span> <span class="dv">24</span>,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  plan_media[<span class="st">"n_contactar"</span>] <span class="sc">==</span> <span class="dv">29</span>,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">sum</span>(w_cal) <span class="sc">-</span> N) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">sum</span>(w_cal <span class="sc">*</span> s<span class="sc">$</span>x_aux) <span class="sc">-</span> X_aux) <span class="sc">&lt;</span> <span class="fl">1e-6</span>,</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(Y_cal <span class="sc">-</span> estimadores[<span class="st">"regresion"</span>]) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">diagnostico_pesos</span>(w_cal)[<span class="st">"n_efectivo"</span>] <span class="sc">&lt;=</span> n <span class="sc">+</span> <span class="fl">1e-10</span>,</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">mean</span>(estimaciones_mult) <span class="sc">-</span> <span class="fu">sum</span>(y_animal)) <span class="sc">&lt;</span> <span class="fl">1e-12</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">datos =</span> <span class="fu">c</span>(<span class="st">"datasets::trees"</span>, <span class="st">"vegan::BCI"</span>, <span class="st">"red de enlaces simulada"</span>),</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">semillas =</span> <span class="fu">c</span>(<span class="at">piloto =</span> <span class="dv">2101</span>, <span class="at">auxiliar =</span> <span class="dv">2102</span>, <span class="at">multiplicidad =</span> <span class="dv">2103</span>,</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>                <span class="at">repeticion =</span> <span class="dv">2104</span>),</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">R =</span> R.version.string,</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">vegan =</span> <span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">"vegan"</span>))</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $datos</span></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "datasets::trees"         "vegan::BCI"             </span></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3] "red de enlaces simulada"</span></span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $semillas</span></span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        piloto      auxiliar multiplicidad    repeticion </span></span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          2101          2102          2103          2104 </span></span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $R</span></span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "R version 4.5.2 (2025-10-31)"</span></span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $vegan</span></span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2.7.5"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  plan_media[<span class="st">"n_completa"</span>] <span class="sc">==</span> <span class="dv">24</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  plan_media[<span class="st">"n_contactar"</span>] <span class="sc">==</span> <span class="dv">29</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">sum</span>(w_cal) <span class="sc">-</span> N) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">sum</span>(w_cal <span class="sc">*</span> s<span class="sc">$</span>x_aux) <span class="sc">-</span> X_aux) <span class="sc">&lt;</span> <span class="fl">1e-6</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(Y_cal <span class="sc">-</span> estimadores[<span class="st">"regresion"</span>]) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">diagnostico_pesos</span>(w_cal)[<span class="st">"n_efectivo"</span>] <span class="sc">&lt;=</span> n <span class="sc">+</span> <span class="fl">1e-10</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">mean</span>(estimaciones_mult) <span class="sc">-</span> <span class="fu">sum</span>(y_animal)) <span class="sc">&lt;</span> <span class="fl">1e-12</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">datos =</span> <span class="fu">c</span>(<span class="st">"datasets::trees"</span>, <span class="st">"vegan::BCI"</span>, <span class="st">"red de enlaces simulada"</span>),</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">semillas =</span> <span class="fu">c</span>(<span class="at">piloto =</span> <span class="dv">2101</span>, <span class="at">auxiliar =</span> <span class="dv">2102</span>, <span class="at">multiplicidad =</span> <span class="dv">2103</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>                <span class="at">repeticion =</span> <span class="dv">2104</span>),</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">R =</span> R.version.string,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">vegan =</span> <span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">"vegan"</span>))</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $datos</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "datasets::trees"         "vegan::BCI"             </span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3] "red de enlaces simulada"</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $semillas</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        piloto      auxiliar multiplicidad    repeticion </span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          2101          2102          2103          2104 </span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $R</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "R version 4.5.2 (2025-10-31)"</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $vegan</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2.7.5"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="interpretación" class="level2" data-number="3.10">
-<h2 data-number="3.10" class="anchored" data-anchor-id="interpretación"><span class="header-section-number">3.10</span> Interpretación</h2>
+<section id="interpretación" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="interpretación"><span class="header-section-number">3.11</span> Interpretación</h2>
 <p>En la población didáctica de 31 árboles, una DE piloto de 17.45, precisión de ±4, <code>DEFF = 1.3</code> y 85 % de respuesta conducen a 24 mediciones completas y 29 contactos. La incertidumbre sobre <span class="math inline">\(S\)</span>, el diseño y la respuesta es sustantiva; por eso el análisis de sensibilidad forma parte del resultado, no un apéndice. El presupuesto propuesto queda corto por 15 unidades monetarias.</p>
 <p>La información auxiliar reduce mucho el error de muestreo en <code>trees</code>, y la calibración reproduce GREG con restricciones verificables y pesos estables. Esa ganancia está limitada al marco y a la relación observada; no corrige el origen histórico desconocido de los datos. En BCI, la dependencia entre hectáreas de una franja eleva el esfuerzo aproximado. En la red simulada, la multiplicidad es una propiedad de los enlaces y debe entrar en el estimador. En los tres casos, una cifra final sin supuestos, unidad, diagnóstico y mecanismo de repetición resulta incompleta.</p>
 </section>
-<section id="actividad-propuesta-para-el-lector" class="level2" data-number="3.11">
-<h2 data-number="3.11" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">3.11</span> Actividad propuesta para el lector</h2>
+<section id="actividad-propuesta-para-el-lector" class="level2" data-number="3.12">
+<h2 data-number="3.12" class="anchored" data-anchor-id="actividad-propuesta-para-el-lector"><span class="header-section-number">3.12</span> Actividad propuesta para el lector</h2>
 <p>Diseñe un estudio para estimar la riqueza media por hectárea en <code>vegan::BCI</code> con una semiamplitud elegida y justificada. Use un subconjunto reproducible de diez hectáreas como piloto, pero evalúe retrospectivamente el plan contra las 50 solo después de fijarlo. Compare MAS y franjas como conglomerados; estime ICC y <code>DEFF</code>, imponga un mínimo de seis unidades primarias y explique por qué solo las diez columnas, entre las dos orientaciones de la cuadrícula de cinco filas, permiten cumplirlo. Añada tres escenarios de respuesta y una función de costo con viaje y medición. Antes de usar tallos totales como auxiliar, indique cómo se conocería su total antes del sorteo y qué costo tendría obtenerlo. Si está disponible, construya GREG y pesos calibrados en base R, diagnostique extremos y tamaño efectivo, y repita ambos diseños sobre el censo para comparar sesgo, RMSE y cobertura. Entregue una recomendación con magnitud, incertidumbre, supuestos, factibilidad y límites de generalización.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods7" class="csl-entry" role="listitem">
+Alberto, Jorge A. Navarro, Bryan Manly, y Roberto Barrientos-Medina. 2015. <span>«Introduction to Mark-Recapture Sampling and Closed-Population Models»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
 <div id="ref-condit2002beta" class="csl-entry" role="listitem">
 Condit, Richard, Nigel Pitman, Egbert G. Leigh, et&nbsp;al. 2002. <span>«Beta-Diversity in Tropical Forest Trees»</span>. <em>Science</em> 295 (5555): 666-69. <a href="https://doi.org/10.1126/science.1066854">https://doi.org/10.1126/science.1066854</a>.
 </div>
@@ -1127,6 +1183,9 @@ Lohr, Sharon L. 2022. <em>Sampling: Design and Analysis</em>. 3.ª ed. CRC Press
 </div>
 <div id="ref-lumley2010complex" class="csl-entry" role="listitem">
 Lumley, Thomas. 2010. <em>Complex Surveys: A Guide to Analysis Using R</em>. Wiley.
+</div>
+<div id="ref-ecoMethods9" class="csl-entry" role="listitem">
+MacKenzie, Darryl. 2015. <span>«Occupancy Models»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-oksanen2024vegan" class="csl-entry" role="listitem">
 Oksanen, Jari, Gavin L. Simpson, F. Guillaume Blanchet, et&nbsp;al. 2024. <em>vegan: Community Ecology Package</em>. <a href="https://CRAN.R-project.org/package=vegan">https://CRAN.R-project.org/package=vegan</a>.

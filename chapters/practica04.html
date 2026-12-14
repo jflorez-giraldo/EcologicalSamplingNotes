@@ -62,7 +62,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -446,7 +465,8 @@ window.Quarto = {
   <li><a href="#bloque-2.-caso-control-agregado-esoph" id="toc-bloque-2.-caso-control-agregado-esoph" class="nav-link" data-scroll-target="#bloque-2.-caso-control-agregado-esoph"><span class="header-section-number">20.4</span> Bloque 2. Caso-control agregado: <code>esoph</code></a></li>
   <li><a href="#bloque-3.-censura-y-kaplan-meier" id="toc-bloque-3.-censura-y-kaplan-meier" class="nav-link" data-scroll-target="#bloque-3.-censura-y-kaplan-meier"><span class="header-section-number">20.5</span> Bloque 3. Censura y Kaplan-Meier</a></li>
   <li><a href="#bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" id="toc-bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad" class="nav-link" data-scroll-target="#bloque-4.-cox-magnitud-diagnóstico-y-sensibilidad"><span class="header-section-number">20.6</span> Bloque 4. Cox: magnitud, diagnóstico y sensibilidad</a></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">20.7</span> Síntesis</a></li>
+  <li><a href="#transición-al-seguimiento-biológico" id="toc-transición-al-seguimiento-biológico" class="nav-link" data-scroll-target="#transición-al-seguimiento-biológico"><span class="header-section-number">20.7</span> Transición al seguimiento biológico</a></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">20.8</span> Síntesis</a></li>
   </ul>
 </nav>
     </div>
@@ -727,8 +747,13 @@ window.Quarto = {
 <li>Compare el HR de sexo en la misma muestra antes y después de ECOG. ¿Qué amenaza aborda y qué confusión puede permanecer?</li>
 </ol>
 </section>
-<section id="síntesis" class="level2" data-number="20.7">
-<h2 data-number="20.7" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">20.7</span> Síntesis</h2>
+<section id="transición-al-seguimiento-biológico" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="transición-al-seguimiento-biológico"><span class="header-section-number">20.7</span> Transición al seguimiento biológico</h2>
+<p>En el informe incorpore una línea temporal de <code>lung</code> para un paciente censurado antes del año y otra para una polilla con historia <code>10111</code> en los días 19, 20, 21, 22 y 24 de julio <span class="citation" data-cites="ecoMethods8">(<a href="../references.html#ref-ecoMethods8" role="doc-biblioref">Manly et&nbsp;al. 2015</a>, tabla 8.1)</span>. Marque qué observaciones certifican presencia, cuáles corresponden a una búsqueda sin reencuentro y dónde termina el seguimiento. El intervalo final de dos días debe conservar su longitud.</p>
+<p>Describa el error que cometería si convirtiera la primera ausencia de registro en una muerte. Compare la probabilidad de la historia observada bajo supervivencia aparente diaria y recaptura constante con la que resultaría si el día 20 no hubiera habido búsqueda. Identifique qué factor se elimina y qué tiempo sigue transcurriendo. No combine los individuos de ambos estudios ni traslade las tasas entre ellos.</p>
+</section>
+<section id="síntesis" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">20.8</span> Síntesis</h2>
 <p>Construya una tabla con RD, RR, IRR y OR del bloque 1; OR seleccionados e intervalos de <code>esoph</code>; <span class="math inline">\(S(365)\)</span> por sexo; y HR de Cox. Añada una columna que diga qué significa el denominador o la escala de cada medida.</p>
 <p>Escriba dos conclusiones separadas, una para <code>esoph</code> y otra para <code>lung</code>. Cada una debe contener magnitud, intervalo, diseño, supuesto crítico y límite de generalización.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
@@ -753,6 +778,11 @@ window.Quarto = {
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ecoMethods8" class="csl-entry" role="listitem">
+Manly, Bryan, Jorge A. Navarro Alberto, y Trent McDonald. 2015. <span>«Open-Population Mark-Recapture Models»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

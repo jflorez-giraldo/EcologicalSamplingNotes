@@ -478,8 +478,9 @@ window.Quarto = {
   <li><a href="#auditoría-y-kaplan-meier" id="toc-auditoría-y-kaplan-meier" class="nav-link" data-scroll-target="#auditoría-y-kaplan-meier"><span class="header-section-number">9.5.2</span> Auditoría y Kaplan-Meier</a></li>
   <li><a href="#cox-diagnóstico-y-sensibilidad" id="toc-cox-diagnóstico-y-sensibilidad" class="nav-link" data-scroll-target="#cox-diagnóstico-y-sensibilidad"><span class="header-section-number">9.5.3</span> Cox, diagnóstico y sensibilidad</a></li>
   </ul></li>
-  <li><a href="#ejercicios-y-actividad" id="toc-ejercicios-y-actividad" class="nav-link" data-scroll-target="#ejercicios-y-actividad"><span class="header-section-number">9.6</span> Ejercicios y actividad</a></li>
-  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">9.7</span> Síntesis</a></li>
+  <li><a href="#de-la-última-consulta-al-último-reencuentro" id="toc-de-la-última-consulta-al-último-reencuentro" class="nav-link" data-scroll-target="#de-la-última-consulta-al-último-reencuentro"><span class="header-section-number">9.6</span> De la última consulta al último reencuentro</a></li>
+  <li><a href="#ejercicios-y-actividad" id="toc-ejercicios-y-actividad" class="nav-link" data-scroll-target="#ejercicios-y-actividad"><span class="header-section-number">9.7</span> Ejercicios y actividad</a></li>
+  <li><a href="#síntesis" id="toc-síntesis" class="nav-link" data-scroll-target="#síntesis"><span class="header-section-number">9.8</span> Síntesis</a></li>
   </ul>
 </nav>
     </div>
@@ -848,8 +849,50 @@ OR=\frac{a/c}{b/d}=\frac{ad}{bc}.
 <p>La curva suavizada revisa si edad necesita otra forma funcional. Añadir ECOG es una sensibilidad a estado funcional. Los dos modelos se ajustan sobre las mismas 227 filas para no confundir el cambio por ajuste con el debido a excluir una observación; el HR de sexo cambia aproximadamente de 0.60 a 0.58. Esto no elimina confusión por variables no registradas.</p>
 </section>
 </section>
-<section id="ejercicios-y-actividad" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="ejercicios-y-actividad"><span class="header-section-number">9.6</span> Ejercicios y actividad</h2>
+<section id="de-la-última-consulta-al-último-reencuentro" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="de-la-última-consulta-al-último-reencuentro"><span class="header-section-number">9.6</span> De la última consulta al último reencuentro</h2>
+<p>Considere una persona atendida hasta el día 180 y cuyo estado vital posterior se desconoce. En Kaplan–Meier, si al día 180 seguía viva y concluyó allí el seguimiento, contribuye a los conjuntos en riesgo hasta ese momento. El análisis requiere que la censura sea independiente del futuro tiempo de evento dadas las variables pertinentes. Si el deterioro motiva el abandono, conviene investigar esa selección antes de interpretar la curva.</p>
+<p>Ahora piense en un individuo animal marcado, ausente en la segunda búsqueda y observado otra vez en la tercera. La historia <code>101</code> contiene evidencia que se perdería al cerrar el seguimiento en el primer cero. Bajo una supervivencia aparente constante <span class="math inline">\(\phi\)</span> por intervalo y una recaptura condicional <span class="math inline">\(p\)</span>, su probabilidad después del marcado es <span class="math inline">\(\phi(1-p)\phi p\)</span>. En cambio, la historia <code>100</code> admite salida definitiva antes de la segunda ocasión, salida posterior o permanencia sin registro. Los mecanismos de observación requieren términos distintos en la verosimilitud <span class="citation" data-cites="ecoMethods8">(<a href="../references.html#ref-ecoMethods8" role="doc-biblioref">Manly et&nbsp;al. 2015</a>)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Registro</th>
+<th>Información disponible</th>
+<th>Pregunta antes de ajustar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Muerte confirmada</td>
+<td>Evento y fecha o intervalo</td>
+<td>¿Qué definición de evento se aplicó?</td>
+</tr>
+<tr class="even">
+<td>Última consulta con vida</td>
+<td>Supervivencia documentada hasta esa fecha</td>
+<td>¿Qué explica la pérdida posterior?</td>
+</tr>
+<tr class="odd">
+<td>Búsqueda sin reencuentro</td>
+<td>Se buscó, pero no se registró al individuo</td>
+<td>¿Puede seguir presente y no ser detectado?</td>
+</tr>
+<tr class="even">
+<td>Ocasión sin búsqueda</td>
+<td>Falta información de observación</td>
+<td>¿Cómo se documentó el esfuerzo omitido?</td>
+</tr>
+</tbody>
+</table>
+<p>En P4 dibuje ambas líneas temporales. Explique por qué ni la censura clínica equivale a una muerte ni el primer cero ecológico fija una fecha de desaparición. En demografía retomaremos la diferencia entre la supervivencia de un individuo y su permanencia en el área de estudio.</p>
+</section>
+<section id="ejercicios-y-actividad" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="ejercicios-y-actividad"><span class="header-section-number">9.7</span> Ejercicios y actividad</h2>
 <ol type="1">
 <li>Clasifique cinco preguntas propias como transversal, cohorte, caso-control, ensayo o cuasi-experimento. Para cada una escriba población, comparador, horizonte y estimando.</li>
 <li>Recupere los denominadores de la cohorte cerrada y del registro abierto de la práctica 4. Distinga riesgo, tasa y odds. ¿Por qué no podría reconstruir esos mismos denominadores a partir de los controles de <code>esoph</code>?</li>
@@ -859,8 +902,8 @@ OR=\frac{a/c}{b/d}=\frac{ad}{bc}.
 </ol>
 <p><strong>Actividad integradora.</strong> Entregue una página reproducible sobre uno de los dos datos. Debe contener pregunta/diseño/estimando, auditoría, una exploración, estimación con intervalo, diagnóstico, sensibilidad y una conclusión de tres frases: magnitud, incertidumbre y límites. Una lista de valores <span class="math inline">\(p\)</span> no constituye análisis de resultados.</p>
 </section>
-<section id="síntesis" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">9.7</span> Síntesis</h2>
+<section id="síntesis" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">9.8</span> Síntesis</h2>
 <ul>
 <li>El mecanismo de selección determina qué frecuencia o efecto puede estimarse.</li>
 <li>Prevalencia, riesgo, tasa, RD, RR, IRR y OR no son intercambiables.</li>
@@ -881,6 +924,9 @@ Kleinbaum, David G., y Mitchel Klein. 2012. <em>Survival Analysis: A Self-Learni
 </div>
 <div id="ref-lash2021modern" class="csl-entry" role="listitem">
 Lash, Timothy L., Tyler J. VanderWeele, Sebastien Haneuse, y Kenneth J. Rothman. 2021. <em>Modern Epidemiology</em>. 4.ª ed. Wolters Kluwer.
+</div>
+<div id="ref-ecoMethods8" class="csl-entry" role="listitem">
+Manly, Bryan, Jorge A. Navarro Alberto, y Trent McDonald. 2015. <span>«Open-Population Mark-Recapture Models»</span>. En <em>Introduction to Ecological Sampling</em>, editado por Bryan F. J. Manly y Jorge A. Navarro Alberto. Chapman; Hall/CRC.
 </div>
 <div id="ref-therneau2024survival" class="csl-entry" role="listitem">
 Therneau, Terry M. 2024. <em>A Package for Survival Analysis in R</em>. <a href="https://CRAN.R-project.org/package=survival">https://CRAN.R-project.org/package=survival</a>.

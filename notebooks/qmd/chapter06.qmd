@@ -1,10 +1,11 @@
 ---
 references:
   - {"edition":"2","editor":[{"family":"Sutherland","given":"William J."}],"id":"sutherland2006census","issued":{"date-parts":[[2006]]},"publisher":"Cambridge University Press","publisher-place":"Cambridge","title":"Ecological census techniques: A handbook","title-short":"Ecological census techniques","type":"book"}
-  - {"author":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"manly2015ecological","issued":{"date-parts":[[2015]]},"publisher":"Chapman and Hall/CRC","publisher-place":"Boca Raton, FL","title":"Introduction to ecological sampling","type":"book"}
   - {"author":[{"family":"Henderson","given":"Peter A."},{"family":"Southwood","given":"T. R. E."}],"edition":"4","id":"henderson2016ecological","issued":{"date-parts":[[2016]]},"publisher":"Wiley-Blackwell","publisher-place":"Chichester","title":"Ecological methods","type":"book"}
   - {"DOI":"10.1111/2041-210X.14123","author":[{"family":"Kellner","given":"Kenneth F."},{"family":"Smith","given":"Adam D."},{"family":"Royle","given":"J. Andrew"},{"family":"Kéry","given":"Marc"},{"family":"Belant","given":"Jerrold L."},{"family":"Chandler","given":"Richard B."}],"container-title":"Methods in Ecology and Evolution","id":"kellner2023unmarked","issue":"6","issued":{"date-parts":[[2023]]},"page":"1408-1415","title":"The unmarked r package: Twelve years of advances in occurrence and abundance modelling in ecology","title-short":"The unmarked r package","type":"article-journal","volume":"14"}
   - {"DOI":"10.1525/auk.2009.08083","author":[{"family":"Chandler","given":"Richard B."},{"family":"King","given":"David I."},{"family":"DeStefano","given":"Stephen"}],"container-title":"The Auk","id":"chandler2009scrub","issue":"1","issued":{"date-parts":[[2009]]},"page":"186-197","title":"Scrub-shrub bird habitat associations at multiple spatial scales in beaver meadows in massachusetts","type":"article-journal","volume":"126"}
+  - {"author":[{"family":"McDonald","given":"Lyman"},{"family":"Manly","given":"Bryan"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods5","issued":{"date-parts":[[2015]]},"page":"63-74","publisher":"Chapman and Hall/CRC","title":"Removal and change-in-ratio methods","type":"chapter"}
+  - {"author":[{"family":"Alberto","given":"Jorge A. Navarro"},{"family":"Manly","given":"Bryan"},{"family":"Barrientos-Medina","given":"Roberto"}],"container-title":"Introduction to ecological sampling","editor":[{"family":"Manly","given":"Bryan F. J."},{"family":"Navarro Alberto","given":"Jorge A."}],"id":"ecoMethods7","issued":{"date-parts":[[2015]]},"page":"87-100","publisher":"Chapman and Hall/CRC","title":"Introduction to mark-recapture sampling and closed-population models","type":"chapter"}
 lang: es
 title: "Remoción, captura-recaptura e índices de abundancia"
 subtitle: "Estimación cerrada, esfuerzo y capturabilidad"
@@ -24,8 +25,7 @@ capturabilidad cambia, el índice no identifica abundancia. Este capítulo usa u
 fuente distinta de información, los reencuentros. Cuando los individuos pueden
 identificarse, las historias de captura contienen pistas sobre cuántos no fueron
 vistos. La secuencia va de la idea de población cerrada a los estimadores de
-captura-recaptura, remoción y cambio en razón, y termina con una aplicación al
-mosquero de alisos. La pregunta de fondo es siempre la misma: ¿qué supuesto
+captura-recaptura, remoción y cambio en razón, y contrasta la información que aportan los registros del mosquero de alisos, las extracciones de arañas y los recuentos de venados. La pregunta de fondo es siempre la misma: ¿qué supuesto
 permite convertir lo observado en una estimación de lo no observado, y qué ocurre
 si ese supuesto falla?
 
@@ -35,7 +35,7 @@ Capturas y detecciones repetidas contienen información sobre la fracción no
 observada. La inferencia requiere distinguir población $N$, número observado $n$,
 probabilidad de captura $p$ y esfuerzo. Un índice, en cambio, puede conservar solo
 $C=qN$: sin conocer o estabilizar $q$, no identifica $N$
-[@manly2015ecological; @sutherland2006census].
+[@ecoMethods7; @sutherland2006census].
 
 ## Captura-recaptura cerrada
 
@@ -62,7 +62,7 @@ historia con $k$ capturas tiene probabilidad $p^k(1-p)^{3-k}$ y la probabilidad 
 no observarlo es $(1-p)^3$. Para un $N$ candidato, la máxima verosimilitud usa
 $\widehat p=M/(3N)$, donde $M$ es el total de capturas. El perfil discreto de $N$
 vuelve visibles los supuestos y la asimetría de su incertidumbre
-[@manly2015ecological].
+[@ecoMethods7].
 
 La heterogeneidad de $p$ suele dejar individuos poco capturables fuera de la
 muestra y sesgar $N$ hacia abajo. Respuesta a la marca, diferencias temporales,
@@ -97,7 +97,7 @@ $$
 con signos y fórmula adaptados al tipo de cambio. Se requiere población cerrada
 salvo la intervención, clasificación correcta, mezcla rápida y muestras de
 composición representativas antes y después. Si $P_1\approx P_2$, la estimación es
-inestable [@manly2015ecological].
+inestable [@ecoMethods5].
 
 Captura por unidad de esfuerzo, conteos acústicos y tasas de huellas son índices.
 Son útiles para tendencia si esfuerzo, disponibilidad, área y detectabilidad son
@@ -351,6 +351,114 @@ data.frame(paquete = "unmarked",
            archivo_historias = basename(ruta_hist),
            archivo_covariables = basename(ruta_cov), R = R.version.string)
 ```
+
+## Ruta formativa A · Cuando cada captura retira un individuo
+
+Las historias anteriores aprovechan la posibilidad de volver a observar un ave. Imaginemos ahora que cada individuo registrado deja de pertenecer al conjunto expuesto. La disminución del conjunto disponible se convierte en la fuente de información. En seis ocasiones con arañas cangrejo se retiraron 46, 29, 36, 22, 26 y 23 individuos [@ecoMethods5, pp. 68–69]. La tercera captura supera a la segunda. ¿Invalida esto un modelo de agotamiento?
+
+### Dos formas de estimar la cola que falta
+
+En un modelo cerrado de probabilidad constante, la media de las primeras capturas en la ocasión $j$ es $Np(1-p)^{j-1}$. La recta de $\log E(C_j)$ frente a $j-1$ tiene pendiente $\log(1-p)$. Ajustar por mínimos cuadrados los logaritmos observados proporciona una aproximación rápida. El logaritmo de la esperanza y la esperanza del logaritmo difieren, los conteos tienen precisiones diferentes y un cero impide aplicar la transformación. Por eso conviene construir también la verosimilitud del proceso.
+
+Sea $C=\sum_j c_j$ y $A_j=N-\sum_{h<j}c_h$. En cada visita $C_j$ condicionado en lo retirado previamente es binomial de tamaño $A_j$ y probabilidad $p$. Al multiplicar las verosimilitudes se cancelan los factoriales de los conjuntos intermedios. Si $R(N)=\sum_j A_j$ es la exposición total en oportunidades de captura,
+
+$$
+L(N,p)=\frac{N!}{(N-C)!\prod_j c_j!}
+p^C(1-p)^{R(N)-C},\qquad
+\widehat p(N)=C/R(N).
+$$
+
+Esto permite buscar sobre enteros $N\ge C$. Dos candidatos con el mismo total observado dan oportunidades diferentes. Al crecer $N$, el ajuste reduce $p$. Una cola plana indica que cuesta distinguir una población grande y poco detectable de otra menor y más observable.
+
+```{r}
+#| label: ed-rem-0
+# Remociones observadas, en el orden de la tabla 5.2.
+retiros <- c(46,29,36,22,26,23)
+paso <- seq_along(retiros) - 1
+pend <- unname(coef(lm(log(retiros) ~ paso))[2])
+N_reg <- sum(retiros) / (1 - exp(length(retiros)*pend))
+perfil_rem <- function(y) {
+  C <- sum(y)
+  N <- C:(10*C)
+  riesgo <- length(y)*N - sum(cumsum(y)[-length(y)])
+  p <- C/riesgo
+  ll <- lgamma(N+1) - lgamma(N-C+1) + C*log(p) +
+    (riesgo-C)*log1p(-p)
+  im <- which.max(ll)
+  desv <- 2*(max(ll)-ll)
+  intervalo <- range(N[desv <= qchisq(.95,1)])
+  stopifnot(intervalo[2] < max(N))
+  list(N=N[im], p=p[im], IC=intervalo, rejilla=N, desv=desv)
+}
+rem <- perfil_rem(retiros)
+c(regresion=N_reg, maxima_verosimilitud=rem$N, p=rem$p,
+  rem$IC, sin_ultima=perfil_rem(head(retiros,-1))$N)
+```
+
+Los 182 individuos retirados son una cota inferior. La regresión da cerca de 350 y el máximo del perfil se alcanza en 324 con $p$ de 0,128. Con ese ajuste quedarían 142 individuos sin capturar al terminar. El procedimiento de regresión infiere una pendiente menos pronunciada y, por tanto, más individuos todavía disponibles.
+
+```{r}
+#| label: ed-rem-1
+esp_rem <- rem$N * rem$p * (1-rem$p)^paso
+data.frame(visita=paso+1, observado=retiros, esperado=esp_rem,
+           diferencia=retiros-esp_rem)
+plot(rem$rejilla, rem$desv, type="l", xlim=c(180,700), ylim=c(0,10),
+     xlab="Abundancia inicial", ylab="Desviación relativa")
+abline(h=qchisq(.95,1), lty=2)
+```
+
+El agotamiento se refiere a la esperanza. La secuencia puede subir ocasionalmente. Observe el contraste entre las ocasiones segunda y tercera y la contribución de las dos últimas. Al terminar en la quinta, el máximo cambia a 291. Esa omisión modifica el horizonte de observación y sirve como sensibilidad, no como sexto conjunto independiente de datos.
+
+El conjunto de enteros que satisface $2[\ell(\widehat N)-\ell(N)]\leq\chi^2_{1;0,95}$ va de 242 a 691. El estudio de referencia informa un intervalo aproximado de 240 a 532 con CAPTURE. Coincidir en el máximo y diferir en el límite superior es posible porque los procedimientos de construcción del intervalo son distintos. La inversión de una razón de verosimilitudes usa aquí una aproximación asintótica para un parámetro discreto. Sin las especificaciones del programa histórico no deberíamos presentar nuestro intervalo como reproducción del suyo.
+
+**Comprobación de ajuste.** En el modelo original cada individuo tiene una categoría de primera captura, incluida la de no capturado. Por ello las frecuencias de las ocasiones no son réplicas gaussianas independientes. Examine si los residuos cambian con el esfuerzo, si se buscaron zonas nuevas y si una visita modificó la disponibilidad posterior. Para evaluar heterogeneidad hacen falta información auxiliar o una estructura parsimoniosa. Dejar libre una probabilidad por ocasión con un único conteo en cada una compromete la identificación de $N$.
+
+## Una pérdida selectiva como fuente de información
+
+Cerca de Logan, Utah, un invierno produjo pérdidas conocidas de 248 crías y 60 adultos de venado. La proporción de crías pasó de 0,4536 a 0,3464 [@ecoMethods5, pp. 71–72]. Si $R$ es la pérdida total y $R_x$ la de crías, el balance $N P_1-R_x=(N-R)P_2$ implica
+
+$$
+\widehat N=\frac{R_x-R\widehat P_2}{\widehat P_1-\widehat P_2}.
+$$
+
+La fórmula inicial del capítulo se recupera cuando $R_x=R$. Aquí también hubo pérdidas de adultos. Tratarlas como pérdidas de crías modificaría el numerador y el mecanismo biológico representado.
+
+Para $\delta=P_1-P_2$, el gradiente respecto de las dos proporciones es $(-N/\delta,(N-R)/\delta)$. La aproximación delta utiliza $\nabla^\top V\nabla$. Si se vuelve a medir a los mismos individuos, la covarianza entra en $V$. Para ilustrar el cálculo adoptamos los dos tamaños hipotéticos de 400 del libro y muestras simples independientes, con corrección finita aproximada. Los tamaños son supuestos de precisión y no datos recuperados de las fichas históricas.
+
+```{r}
+#| label: ed-ven-0
+# Las proporciones son históricas. Los dos tamaños de 400 son un supuesto.
+antes <- .4536; despues <- .3464
+dif <- antes - despues
+N_ven <- (248 - 308*despues)/dif
+p_ven <- c(antes,despues)
+v_ven <- p_ven*(1-p_ven)/400 * (1-400/c(N_ven,N_ven-308))
+grad <- c(-N_ven, N_ven-308)/dif
+ee_ven <- sqrt(sum(grad^2*v_ven))
+c(inicial=N_ven, restante=N_ven-308, EE=ee_ven,
+  cambio_por_punto=grad/100)
+```
+
+Obtenemos unos 1318 animales antes de las pérdidas y 1010 después. El EE de referencia ronda 309. Un cambio de un punto porcentual en la primera proporción movería la estimación en unos 123 animales en sentido opuesto, según la derivada local. Si la diferencia de proporciones fuera comparable con su error estándar, un intervalo simétrico para el cociente podría resultar muy engañoso. Conviene examinar el denominador y considerar la inversión de un contraste para el cociente antes de presentar límites finitos.
+
+## ¿Qué explica que algunos individuos reaparezcan?
+
+En el modelo de Otis, cada subíndice representa una hipótesis sobre la observación [@ecoMethods7, pp. 92–99]. La tabla orienta la selección de modelos candidatos antes de consultar un criterio de información.
+
+| Familia | Qué cambia | Evidencia necesaria |
+|---|---|---|
+| $M_0$ | Probabilidad común | Reencuentros suficientes y protocolo estable |
+| $M_t$ | Ocasión de captura | Esfuerzo y condiciones por visita |
+| $M_b$ | Respuesta después de la primera captura | Orden de los encuentros y seguimiento posterior |
+| $M_h$ | Propensión individual persistente | Frecuencia de capturas repetidas y estructura para la mezcla |
+| $M_{tb}$ | Tiempo y respuesta conductual | Individuos nuevos y previamente capturados en varias ocasiones |
+| $M_{th}$ | Tiempo y heterogeneidad | Réplicas que distingan cambios comunes de propensiones persistentes |
+| $M_{bh}$ | Conducta y heterogeneidad | Información anterior y posterior al marcado y variación individual |
+| $M_{tbh}$ | Los tres mecanismos | Historias extensas y restricciones identificables |
+
+En las liebres americanas del ejemplo 7.2, el análisis de heterogeneidad produjo una estimación jackknife de 87 animales con EE de 6,76. La evidencia para $M_h$ motivó comparar estimadores. En el mosquero hay únicamente tres intervalos por visita y siete historias positivas posibles. Interpretar una abundancia distinta de otro modelo exigiría comprobar si la diferencia procede de información observada o de una restricción sobre la cola de los individuos difíciles de detectar.
+
+**Defensa de la ruta A.** Compare las 182 arañas vistas con el número de aves distintas registradas. Señale en qué caso se observa la disminución del conjunto disponible, en cuál se observan reencuentros y dónde se oculta la categoría nunca vista. Cierre con las polillas de demografía. ¿Qué término de cada verosimilitud cerrada perdería su interpretación si hubiera entradas entre ocasiones?
 
 ## Síntesis
 
